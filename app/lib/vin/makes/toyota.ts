@@ -24,7 +24,10 @@ const TOYOTA_VDS: Record<string, [model: string, series: string]> = {
   BD3FK: ["Camry", "AVV50 (hybrid, Altona-built)"],
   BZ3FH: ["Kluger", "GSU55 (US-built)"],
   FZ22G: ["HiLux", "N70 (dual cab 4x4, 3.0 D-4D)"],
-  JW133: ["Echo", "NCP12 (sold in Australia as the Echo)"],   // renamed 2026-11-28: Pickles 'Echo NCP10R' listings; AU name
+  // Corrected 2026-12-02: JW133/KW133 = NCP10R hatch (2NZ-FE 1.3) — Pickles 'NCP10R' ×2 + Partsouq JTDJW133000198092 'NCP10R 2NZFE'.
+  JW133: ["Echo", "NCP10R hatch (2NZ-FE 1.3)"],
+  KW133: ["Echo", "NCP10R hatch (2NZ-FE 1.3)"],
+  BT133: ["Echo", "NCP12R sedan (1NZ-FE 1.5)"],
   // Corrected 2026-11-22: KW3D3 is the NCP130R 1.3 (2NZ-FE) — 12 Pickles engine numbers 2NZ + 31 autotrader rows.
   KW3D3: ["Yaris", "XP130 1.3 (2NZ-FE) (NCP130R)"],
   // Added 2026-11-09 (two sources each: dealer stock pages / auction listings / wrecker donor VINs
@@ -141,7 +144,51 @@ const TOYOTA_VDS: Record<string, [model: string, series: string]> = {
   "KA3CD": ["HiLux", "N80 (GUN126R)"],
   "KE3CD": ["HiLux", "N80 (GUN126R)"],
   "PEBHV": ["HiLux", "2025 generation (RAV 'HILUX AN2') (GUN227R)"],
+  // Added 2026-12-02 (round 2): each confirmed by a Pickles/Grays listing or recall list AND a Partsouq Toyota-catalogue
+  // VIN decode or NHTSA vPIC (evidence: scratchpad round2/toyota_findings.md).
+  DV696: ["HiLux", "N70 (KZN165R, 1KZ-TE 3.0 turbo diesel)"],
+  FU29G: ["HiLux", "N70 (GGN25R, 1GR-FE 4.0 V6)"],
+  EB3CD: ["HiLux", "N80"],
+  EB3DD: ["HiLux", "N80"],
+  KA3FS: ["Fortuner", "GUN156R (1GD-FTV 2.8 diesel)"],
+  DA3FS: ["Fortuner", "GUN156R (1GD-FTV 2.8 diesel)"],
+  BK3FK: ["Aurion", "GSV50R (2GR-FE 3.5 V6)"],
+  SS22P: ["HiAce", "H200 Commuter (KDH222, 3.0 diesel)"],
+  KW963: ["Yaris", "XP90 5-door (NCP90R, 2NZ-FE 1.3)"],
+  KAAA3: ["Yaris", "XP210 (MXPA10R, petrol)"],
+  KBAB3: ["Yaris Cross", "MXPJ10R (hybrid 2WD)"],
+  KB20U: ["Prius", "NHW20R"],
+  KB22U: ["Prius", "NHW20R"],
+  KN36U: ["Prius", "ZVW30R"],
+  KB3FU: ["Prius", "ZVW50"],
+  EP21A: ["Kluger", "MCU28R (3MZ-FE 3.3 V6)"],
+  ES41A: ["Kluger", "GSU45R (2GR-FE 3.5 V6)"],
+  KY3BX: ["C-HR", "NGX10R (2WD)"],
+  LY3FX: ["C-HR", "NGX50R (AWD)"],
+  K93BX: ["C-HR", "ZYX10R (hybrid)"],
+  GD52M: ["Tarago", "ACR50R (2AZ-FE 2.4)"],
 };
+// Pre-2000-format VINs (JT7, MR03x, 6T15x/6T16x): no check digit; positions 6–9 spell the Toyota model code with a letter
+// for the tens (A=10, B=11 … G=16, J=18), e.g. VJ95 = VZJ95, LNG7 = LN167, UNE9 = RZN149. The letter at position 6 is only
+// meaningful together with the line, so only whole confirmed groups are decoded. Evidence 2026-12-02: Pickles listings +
+// Partsouq decodes + ih8mud (JT711UJA5 = FZJ105R); scratchpad round2/toyota_findings.md.
+const OLD_MODEL: Record<string, [model: string, series: string]> = {
+  VJ95: ["LandCruiser Prado", "90 Series (VZJ95R, 5VZ-FE 3.4 V6)"],
+  TJ80: ["LandCruiser", "80 Series (HDJ80R, 1HD-T)"],
+  PJ75: ["LandCruiser", "70 Series (HZJ75, 1HZ)"],
+  RN85: ["HiLux", "RN85 (2WD)"],
+  LNG7: ["HiLux", "LN167R (5L diesel)"],
+  UNE9: ["HiLux", "RZN149R (3RZ-FE)"],
+  AEB2: ["Corolla", "AE112R (7A-FE)"],
+};
+// HiAce H100 RZH113 appears as both UHB1 and UHB3 (Pickles ×3 + Partsouq), so position 9 is not read there.
+function oldToyota(vin: string): [string, string, string] | null {
+  if (!/^(JT7|MR03|6T1[56])/.test(vin)) return null;
+  const g = vin.slice(5, 9);
+  if (OLD_MODEL[g]) return [...OLD_MODEL[g], g];
+  if (vin.startsWith("JT7") && g.startsWith("UHB")) return ["HiAce", "H100 van (RZH113, 2RZ 2.4)", g];
+  return null;
+}
 // Altona-built (6T1) codes that need position 9 as well (positions 4–9).
 const ALTONA_6: Record<string, [model: string, series: string]> = {
   "53BK36": ["Camry", "ACV36 (2AZ-FE 2.4)"],
@@ -180,6 +227,21 @@ function toyotaFamily(make: string, table: Record<string, [string, string]>, lin
   return (vin: string) => {
     const s: Partial<VinSummary> = { make };
     const vds = vin.slice(3, 8);
+    const old = table === TOYOTA_VDS ? oldToyota(vin) : null;
+    if (old) {
+      s.model = old[0]; s.series = old[1];
+      return {
+        segments: [
+          seg(4, 5, vin, "Body / destination", null, { note: "Pre-2000 Toyota layout — not decoded." }),
+          seg(6, 9, vin, "Toyota model code", `${old[2]} — ${old[0]} ${old[1]}`, {
+            note: "Pre-2000 Toyota layout: positions 6–9 spell the model code (a letter stands for the tens). There is no check digit.",
+          }),
+          seg(10, 10, vin, "Model year", null, { status: "filler", note: "Not a model year on Australian-delivered Toyotas. The build date is on the compliance plate." }),
+          seg(11, 11, vin, "Assembly plant", vin.startsWith("6T1") ? "Altona, Victoria" : null, vin.startsWith("6T1") ? {} : { note: "Not yet confirmed." }),
+        ],
+        summary: s,
+      };
+    }
     let hit = (vin.startsWith("6T1") ? ALTONA_6[vin.slice(3, 9)] : undefined) ?? table[vds];
     if (!hit && vin.startsWith("MR0") && vds.startsWith("FZ")) hit = ["HiLux", "N70"];
     const line = lineTable[vin[7]] ?? null;
@@ -315,6 +377,49 @@ export const privateImport: MakeRule = {
         seg(4, 5, vin, "Padding", vin.slice(3, 5) === "00" ? "00 — padding before the Japanese frame number" : null, { status: "filler" }),
         seg(6, 17, vin, "Original Japanese frame number", code ? `${code}-${m![2]}${hit ? ` — ${hit[0]} ${hit[1]}` : ""}` : null, {
           note: "Australian-issued VIN for a privately imported vehicle: the rest is the car's original frame number.",
+        }),
+      ],
+      summary: s,
+    };
+  },
+};
+
+// ── 6ZZ: surrogate VIN generated by the Australian Government (Department of Infrastructure) when an imported vehicle
+// has no recognised VIN, e.g. only a Japanese chassis number. Since the change, position 4 is the original year of
+// manufacture (ISO year letters, 30-year cycle; 0 on older surrogate VINs) and positions 5–17 carry the frame number.
+// Sources 2026-12-02: infrastructure.gov.au "Vehicle identification numbers" page + nine Toyota HiAce Mobility recall VIN
+// lists on vehiclerecalls.gov.au (e.g. 6ZZCTRH2000166438) + Pickles listings.
+const SURROGATE_FRAME: Record<string, [make: string, model: string, from: number]> = {
+  TRH2: ["Toyota", "HiAce (H200)", 2004], KDH2: ["Toyota", "HiAce (H200)", 2004], GDH2: ["Toyota", "HiAce (H200)", 2004],
+};
+export const surrogateVin: MakeRule = {
+  id: "au-surrogate-vin", make: "Australian surrogate VIN", wmis: ["6ZZ"],
+  checkDigit: "no", modelYear: "no",
+  decode(vin) {
+    // The VIN itself was issued in Australia; the car's build country is not encoded.
+    const s: Partial<VinSummary> = { country: "Australia (VIN issued by the Australian Government)" };
+    const frameRaw = vin.slice(4);
+    const known = SURROGATE_FRAME[frameRaw.slice(0, 4)];
+    const frame = known ? `${frameRaw.slice(0, 6)}-${frameRaw.slice(6)}` : frameRaw;
+    if (known) { s.make = known[0]; s.model = known[1].replace(/\s*\(.*\)$/, ""); s.series = known[1].match(/\((.*)\)/)?.[1] ?? null; }
+    else s.make = null;
+    const yc = vin[3];
+    let yearText: string | null = null;
+    if (yc !== "0") {
+      const y = resolveModelYear(yc, known ? known[2] : 1980, new Date().getFullYear());
+      if (y && known) { s.modelYear = y; yearText = `${y} (original year of manufacture)`; }
+      else {
+        const later = resolveModelYear(yc, 2010, new Date().getFullYear());
+        yearText = later ? `${later - 30} or ${later} (original year of manufacture)` : null;
+      }
+    }
+    return {
+      segments: [
+        seg(4, 4, vin, "Original year of manufacture", yearText, yc === "0"
+          ? { status: "filler", note: "Older surrogate VINs were padded with 0 here." }
+          : { note: "Added by the Department to surrogate VINs it generates." }),
+        seg(5, 17, vin, "Original frame / chassis number", `${frame}${known ? ` — ${known[0]} ${known[1]}` : ""}`, {
+          note: "6ZZ is a VIN generated by the Australian Government for an import without a recognised VIN; the rest is the car's own frame number.",
         }),
       ],
       summary: s,

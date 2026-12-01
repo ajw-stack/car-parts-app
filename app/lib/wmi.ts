@@ -145,7 +145,7 @@ const WMI_MAP: Record<string, string> = {
   "6F5": "Kenworth Australia", "6FP": "Ford Australia",
   "6G1": "General Motors Holden (post-Nov 2002)", "6G2": "Pontiac Australia",
   "6H8": "General Motors Holden (pre-Nov 2002)", "6MM": "Mitsubishi Australia",
-  "6T1": "Toyota Australia", "6U9": "Privately imported car in Australia",
+  "6T1": "Toyota Australia", "6U9": "Privately imported car in Australia", "6ZZ": "Australian Government surrogate VIN (import)",
   // South America
   "8AF": "Ford Argentina", "8AG": "Chevrolet Argentina",
   "8AJ": "Toyota Argentina", "8AW": "Volkswagen Argentina",
