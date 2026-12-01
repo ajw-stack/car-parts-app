@@ -220,3 +220,123 @@ export const holdenZB: MakeRule = {
   checkDigit: "yes", modelYear: "yes", years: [2017, 2020],
   decode: decodeZB,
 };
+
+// ── Added 2026-12-02 (round 2). Evidence: scratchpad round2/gm_mitsu_findings.md — Holden owner's handbooks (ISOVIN
+// pages), GM VIN cards, Wikibooks WMI list, NHTSA vPIC, and Pickles / Grays / dealer listings with series + engine numbers.
+
+// MMM = Colorado RC (GM Thailand). Positions 4–5 TF; 7–8 engine (27 = 3.6 V6 petrol, 85 = 3.0 4JJ1 diesel); no check
+// digit; 10 = model year. Position 6 (drive) and 9 (wheelbase) are in the MY10 handbook only, so they are not decoded.
+const RC_ENGINE: Record<string, { name: string; litres: string; cyl: string; fuel: string }> = {
+  "27": { name: "3.6L V6 petrol", litres: "3.6", cyl: "6", fuel: "Petrol" },
+  "85": { name: "3.0L turbo diesel (4JJ1)", litres: "3.0", cyl: "4", fuel: "Diesel" },
+};
+export const holdenColoradoRC: MakeRule = {
+  id: "holden-colorado-rc", make: "Holden", wmis: ["MMM"], match: (v) => v.slice(3, 5) === "TF",
+  checkDigit: "no", modelYear: "yes", years: [2008, 2012],
+  decode(vin) {
+    const s: Partial<VinSummary> = { make: "Holden", model: "Colorado", series: "RC" };
+    const e = RC_ENGINE[vin.slice(6, 8)];
+    if (e) Object.assign(s, { engine: e.name, engineLitres: e.litres, engineCylinders: e.cyl, fuel: e.fuel });
+    const y = resolveModelYear(vin[9], 2008, 2012); s.modelYear = y;
+    return {
+      segments: [
+        seg(4, 5, vin, "Model", "Colorado RC"),
+        seg(6, 6, vin, "Drive", null, { note: "Holden's handbook lists R = 2WD, S = 4WD; not yet confirmed by a second source." }),
+        seg(7, 8, vin, "Engine", e?.name ?? null, e ? {} : { note: "Not yet confirmed." }),
+        seg(9, 9, vin, "Wheelbase", null, { note: "Not a check digit. Holden's handbook lists H = long, J = extra long; not yet confirmed by a second source." }),
+        seg(10, 10, vin, "Model year", y ? String(y) : null),
+      ],
+      summary: s,
+    };
+  },
+};
+
+// MMU 14 = Colorado RG (GM Thailand). 6 = cab/body, 7 = trim (+ drive where confirmed), 8 not decoded, 9 always 0
+// (no check digit), 10 = Holden model year (tracks the MY badge, not the build date).
+const RG_BODY: Record<string, string> = { "8": "Crew cab pickup", "7": "Crew cab chassis" };
+const RG_TRIM: Record<string, [trim: string, drive: string | null]> = {
+  M: ["LTZ", "4x4"], D: ["LS", "4x4"], E: ["LT", "4x2"], P: ["Z71", null], L: ["LTZ", null],
+  C: ["LS (MY15 on) / LX (MY13–14)", null],   // one dealer listing calls a C VIN 4x4, so drive is not decoded
+};
+export const holdenColoradoRG: MakeRule = {
+  id: "holden-colorado-rg", make: "Holden", wmis: ["MMU"], match: (v) => v.slice(3, 5) === "14",
+  checkDigit: "no", modelYear: "yes", years: [2012, 2020],
+  decode(vin) {
+    const s: Partial<VinSummary> = { make: "Holden", model: "Colorado", series: "RG" };
+    const b = RG_BODY[vin[5]] ?? null; if (b) s.body = b;
+    const t = RG_TRIM[vin[6]];
+    if (t) { s.trim = t[0]; if (t[1]) s.drive = t[1]; }
+    const y = resolveModelYear(vin[9], 2012, 2020); s.modelYear = y;
+    return {
+      segments: [
+        seg(4, 5, vin, "Model", "Colorado RG"),
+        seg(6, 6, vin, "Cab / body", b, b ? {} : { note: "Not yet confirmed by two sources." }),
+        seg(7, 7, vin, "Trim / drive", t ? [t[0], t[1]].filter(Boolean).join(", ") : null, t ? {} : { note: "Not yet confirmed." }),
+        seg(8, 8, vin, "Descriptor", null, { note: "Meaning not established — not decoded." }),
+        seg(9, 9, vin, "Check digit", null, { status: "filler", note: "Always 0 on the RG — not a check digit." }),
+        seg(10, 10, vin, "Model year", y ? String(y) : null, { note: "Holden model year (MY badge), not the build date." }),
+      ],
+      summary: s,
+    };
+  },
+};
+
+// Opel-built Holdens (W0L / W0V).
+// Pre-2010 layout (Holden Astra TS, AH and Barina XC handbooks): 4 = 0, 5 = series, 6 = variant, 7–9 = body code
+// (no check digit), 10 = model year.
+const OPEL_OLD: Record<string, { model: string; series: string; bodies: Record<string, string>; years: [number, number] }> = {
+  TG: { model: "Astra", series: "TS", bodies: { F48: "5-door hatch", F69: "Sedan" }, years: [1998, 2006] },
+  AH: { model: "Astra", series: "AH", bodies: { L08: "3-door hatch", L35: "Wagon", L48: "5-door hatch", L67: "Convertible (TwinTop)" }, years: [2004, 2010] },
+  XC: { model: "Barina", series: "XC", bodies: { F08: "3-door hatch", F68: "5-door hatch" }, years: [2001, 2006] },
+  SB: { model: "Barina", series: "SB", bodies: {}, years: [1994, 2001] },   // body code read from the XC convention only
+};
+export const holdenOpel: MakeRule = {
+  id: "holden-opel", make: "Holden", wmis: ["W0L", "W0V"],
+  match: (v) => (v.startsWith("W0L0") && !!OPEL_OLD[v.slice(4, 6)]) || (v.startsWith("W0LPF")) || /^W0[LV]BF/.test(v),
+  checkDigit: "mixed", modelYear: "yes", years: [1994, 2020],
+  decode(vin) {
+    const s: Partial<VinSummary> = { make: "Holden" };
+    if (vin[3] === "0") {
+      const o = OPEL_OLD[vin.slice(4, 6)];
+      s.model = o.model; s.series = o.series;
+      const b = o.bodies[vin.slice(6, 9)] ?? null; if (b) s.body = b;
+      const y = resolveModelYear(vin[9], o.years[0], o.years[1]); s.modelYear = y;
+      return {
+        segments: [
+          seg(4, 4, vin, "Filler", null, { status: "filler" }),
+          seg(5, 6, vin, "Model series / variant", `${o.model} ${o.series}`),
+          seg(7, 9, vin, "Body style", b, { note: b ? "Positions 7–9 are the body code, so there is no check digit." : "Body code not yet confirmed for this model. Positions 7–9 are the body code (no check digit)." }),
+          seg(10, 10, vin, "Model year", y ? String(y) : null),
+          seg(11, 11, vin, "Assembly plant", null, { note: "Not yet confirmed." }),
+        ],
+        summary: s,
+      };
+    }
+    // Post-2010 GM-Europe layout (GM VIN cards): 4–5 line, 6 body, 7 restraint, 8 engine, 9 check digit, 10 year, 11 plant.
+    const y = resolveModelYear(vin[9], 2010, 2020); s.modelYear = y;
+    const plant = vin[10] === "G" ? "Gliwice, Poland" : null; if (plant) s.plant = plant;
+    let line: string | null = null, body: string | null = null, eng: string | null = null;
+    if (vin[3] === "P") {
+      // Astra J GTC: badged Holden Astra PJ from 2015 (earlier GTCs were sold here as Opels).
+      if (y && y >= 2015) { s.model = "Astra"; s.series = "PJ GTC"; line = "Astra PJ (Opel Astra J)"; }
+      else s.make = "Opel";
+      body = vin[5] === "2" ? "3-door hatch (GTC)" : null;
+    } else {
+      s.model = "Astra"; s.series = "BK"; line = "Astra BK (Opel Astra K)";
+      body = vin[5] === "6" ? "5-door hatch" : null;
+      if (vin[7] === "H") { eng = "1.6L turbo petrol"; Object.assign(s, { engine: eng, engineLitres: "1.6", engineCylinders: "4", fuel: "Petrol" }); }
+    }
+    if (body) s.body = body;
+    return {
+      segments: [
+        seg(4, 5, vin, "Vehicle line", line, line ? {} : { note: "Not decoded for this year." }),
+        seg(6, 6, vin, "Body style", body, body ? {} : { note: "Not yet confirmed." }),
+        seg(7, 7, vin, "Restraint system", null, { note: "Not decoded." }),
+        seg(8, 8, vin, "Engine", eng, eng ? {} : { note: "Not yet confirmed." }),
+        seg(10, 10, vin, "Model year", y ? String(y) : null),
+        seg(11, 11, vin, "Assembly plant", plant, plant ? {} : { note: "Not yet confirmed." }),
+      ],
+      summary: s,
+    };
+  },
+};

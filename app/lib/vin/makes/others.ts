@@ -15,6 +15,14 @@ const KL3_LINE: Record<string, [model: string, series: string]> = {
   D: ["Captiva", "CG (C100/C140)"],
   C: ["Captiva", "CG (C100/C140) — Captiva 7 / Series I"],   // Supercharge catalogue + listings (2026-11-12)
   T: ["Barina", "TM (T300)"],
+  S: ["Barina", "TK (T200/T250)"],   // added 2026-12-02: Pickles ×5 + Grays + Carlins, all F16D3 1.6
+};
+// KL3 B is shared: Trax TJ = KL3BA76…, position 9 always 9 (Pickles ×9 + dealer listings); Astra BL sedan = KL3B[D/J]5EM
+// with a real check digit — not decoded yet, so only the Trax signature is matched (round 2, 2026-12-02).
+const TRAX: [string, string] = ["Trax", "TJ"];
+const KL3_OTHER_ENGINE: Record<string, Record<string, { name: string; litres: string; cyl: string; fuel: string }>> = {
+  S: { "6": { name: "1.6L petrol (F16D3)", litres: "1.6", cyl: "4", fuel: "Petrol" } },
+  B: { "8": { name: "1.4L turbo petrol", litres: "1.4", cyl: "4", fuel: "Petrol" } },
 };
 // KL3J (Korean-built Cruze) engine letter, position 8. Two sources agree: Cruze recall VIN
 // ranges (diesel R: "KL3JA69RJAK501774 to KL3JF69RJAK774710") and donor VIN + engine pairs
@@ -32,7 +40,7 @@ export const holdenKorea: MakeRule = {
   checkDigit: "no", modelYear: "yes", years: [2002, 2020],
   decode(vin) {
     const s: Partial<VinSummary> = { make: "Holden" };
-    const l = KL3_LINE[vin[3]];
+    const l = vin[3] === "B" ? (vin.slice(4, 7) === "A76" ? TRAX : undefined) : KL3_LINE[vin[3]];
     if (l) { s.model = l[0]; s.series = l[1]; }
     const y = resolveModelYear(vin[9], 2002, 2020); s.modelYear = y;
     const plant = GM_KOREA_PLANT[vin[10]] ?? null; s.plant = plant;
@@ -53,12 +61,14 @@ export const holdenKorea: MakeRule = {
     // Position 5 = drive + transmission on KL3 (≈200 AU listings + Supercharge drive labels): A FWD auto,
     // F FWD manual, D AWD auto. Position 6 = 2 SUV on Captiva (same two sources).
     const KL3_DRIVE: Record<string, [string, string]> = { A: ["FWD", "Automatic"], F: ["FWD", "Manual"], D: ["AWD", "Automatic"] };
-    const dt = KL3_DRIVE[vin[4]];
+    // D = AWD only on the Captiva: on the Astra BL sedan (KL3BD5EM…) D is a front-drive car (round 2, 2026-12-02).
+    const dt = vin[4] === "D" && vin[3] !== "D" && vin[3] !== "C" ? undefined : KL3_DRIVE[vin[4]];
     if (dt) { s.drive = dt[0]; s.transmission = dt[1]; }
     const captiva = vin[3] === "D" || vin[3] === "C";
     const kbody = captiva && vin[5] === "2" ? "SUV" : null; if (kbody) s.body = kbody;
     const ce = vin[3] === "J" ? KL3_CRUZE_ENGINE[vin[7]]
       : vin[3] === "D" || vin[3] === "C" ? CAPTIVA_ENGINE[vin[7]]
+      : l ? KL3_OTHER_ENGINE[vin[3]]?.[vin[7]]
       : undefined;
     if (ce) Object.assign(s, { engine: ce.name, engineLitres: ce.litres, engineCylinders: ce.cyl, fuel: ce.fuel });
     const detail = [

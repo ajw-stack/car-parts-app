@@ -2,7 +2,7 @@
 // WMI matches positions 1–3 (and whose optional `match` test passes).
 
 import type { MakeRule } from "../engine";
-import { holden6G1, holden6H8, holdenZB } from "./holden";
+import { holden6G1, holden6H8, holdenColoradoRC, holdenColoradoRG, holdenOpel, holdenZB } from "./holden";
 import { audi, volkswagen } from "./volkswagen";
 import { mercedes } from "./mercedes";
 import { honda, landRover, subaru } from "./japan-uk";
@@ -21,7 +21,7 @@ import { chevrolet, fordEurope, fordRangerEverest, fordUSCar, ram } from "./ford
 import { bentley, lamborghini, porsche, seat, skoda } from "./vag-extra";
 
 export const MAKE_RULES: MakeRule[] = [
-  holden6H8, holden6G1, holdenZB,
+  holden6H8, holden6G1, holdenZB, holdenOpel, holdenColoradoRC, holdenColoradoRG,
   volkswagen, audi,
   mercedes,
   subaru, honda, landRover,

@@ -279,8 +279,25 @@ const JMF_LINE: Record<string, { model: string; series: string; engines: Record<
   GF: { model: "Outlander", series: "GF", engines: {
     "2": ME("2.0L petrol (4B11)", "2.0", "Petrol", "4"), "3": ME("2.4L petrol (4B12)", "2.4", "Petrol", "4"),
     "7": ME("2.0L petrol (4J11)", "2.0", "Petrol", "4"), "8": ME("2.4L petrol (4J12 MIVEC)", "2.4", "Petrol", "4") } },
+  // Added 2026-12-02 (round 2): Pickles listings (series + engine numbers) + Schaeffler/tc-v/goo-net model-code catalogues,
+  // Wikipedia model-code tables and the Mitsubishi PHEV emergency-response guide (scratchpad round2/gm_mitsu_findings.md).
+  CU: { model: "Outlander", series: "ZE/ZF (CU)", engines: { "5": ME("2.4L petrol (4G69)", "2.4", "Petrol", "4") } },
+  CS: { model: "Lancer", series: "CG/CH (CS)", engines: {
+    "6": ME("2.0L petrol (4G94)", "2.0", "Petrol", "4"), "7": ME("2.4L petrol (4G69)", "2.4", "Petrol", "4") } },
+  // CJ = Lancer CE coupe and Mirage CE 3-door hatch; the body letters (D / M) have one source only, so both names show.
+  CJ: { model: "Lancer / Mirage", series: "CE (CJ)", engines: { "2": ME("1.5L petrol (4G15)", "1.5", "Petrol", "4") } },
+  GG: { model: "Outlander", series: "ZJ–ZL PHEV (GG)", engines: {
+    "2": ME("2.0L petrol plug-in hybrid (4B11)", "2.0", "Plug-in hybrid", "4"), "3": ME("2.4L petrol plug-in hybrid (4B12)", "2.4", "Plug-in hybrid", "4") } },
+  GM: { model: "Outlander", series: "ZM (GM)", engines: { "4": ME("2.5L petrol (PR25DD)", "2.5", "Petrol", "4") } },
+  GN: { model: "Outlander", series: "ZM PHEV (GN)", engines: { "0": ME("2.4L petrol plug-in hybrid (4B12)", "2.4", "Plug-in hybrid", "4") } },
+  GK: { model: "Eclipse Cross", series: "YA/YB (GK)", engines: { "1": ME("1.5L turbo petrol (4B40)", "1.5", "Petrol", "4") } },
+  GL: { model: "Eclipse Cross", series: "YB PHEV (GL)", engines: { "3": ME("2.4L petrol plug-in hybrid (4B12)", "2.4", "Plug-in hybrid", "4") } },
+  // Thai-built (MMA) Mirage: A03A = 5-door hatch, A13A = sedan (UAE Attrage brochure model codes + Pickles + carfromjapan).
+  A0: { model: "Mirage", series: "LA/LB hatch (A03A)", engines: { "3": ME("1.2L 3-cyl petrol (3A92)", "1.2", "Petrol", "3") } },
+  A1: { model: "Mirage", series: "LA/LB sedan (A13A)", engines: { "3": ME("1.2L 3-cyl petrol (3A92)", "1.2", "Petrol", "3") } },
 };
-const JMF_TRANS: Record<string, string> = { N: "5-speed manual", R: "4-speed automatic", Y: "5-speed automatic", T: "CVT" };
+// D = PHEV single-speed drive (Mitsubishi PHEV emergency-response guide model codes GG2WXD/GG3WXD + Pickles, 2026-12-02).
+const JMF_TRANS: Record<string, string> = { N: "5-speed manual", R: "4-speed automatic", Y: "5-speed automatic", T: "CVT", D: "Single-speed (PHEV)" };
 const JMF_SORT: Record<string, string> = { A: "Passenger car", W: "Station wagon" };
 function jmfBody(vin: string, line: string): string | null {
   const b = vin[3];
@@ -371,7 +388,7 @@ export const mitsubishi: MakeRule = {
       s.plant = MITSU_PLANT[vin[10]] ?? null;
       return tail(decodePajeroSport(vin, s));
     }
-    if (/^JM[FYB]/.test(vin)) {
+    if (/^JM[FYB]/.test(vin) || (/^MM[AB]/.test(vin) && vin[5] === "A")) {
       const j = decodeJmf(vin, s);
       if (j) { s.plant = MITSU_PLANT[vin[10]] ?? null; return tail(j); }
     }

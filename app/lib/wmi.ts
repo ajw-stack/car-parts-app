@@ -40,7 +40,7 @@ const WMI_MAP: Record<string, string> = {
   MLH: "Honda Thailand", MMA: "Mitsubishi Thailand", MMB: "Mitsubishi Thailand", MMC: "Mitsubishi Thailand",
   MMT: "Mitsubishi Thailand", MM0: "Mazda Thailand", MM8: "Mazda Thailand",
   MNA: "Ford Thailand (Aus/NZ)", MNB: "Ford Thailand", MPB: "Ford Thailand", MNT: "Nissan Thailand",
-  MPA: "Isuzu Thailand", MP2: "Isuzu Thailand (Mazda BT-50)", MRH: "Honda Thailand", MR0: "Toyota Thailand",
+  MPA: "Isuzu Thailand", MP2: "Isuzu Thailand (Mazda BT-50)", MMM: "GM Thailand (Holden Colorado RC)", MMU: "GM Thailand (Holden Colorado RG)", MRH: "Honda Thailand", MR0: "Toyota Thailand",
   // Turkey
   NLA: "Honda Turkey", NLE: "Mercedes-Benz Türk", NLH: "Hyundai Assan",
   NM0: "Ford Turkey", NM4: "Tofaş", NMT: "Toyota Turkey",
@@ -88,7 +88,7 @@ const WMI_MAP: Record<string, string> = {
   WJM: "Iveco Magirus", WMA: "MAN Germany",
   WME: "smart", WMW: "MINI", WMX: "Mercedes-AMG",
   WP0: "Porsche", WP1: "Porsche SUV",
-  W0L: "Opel", WUA: "quattro GmbH",
+  W0L: "Opel", W0V: "Opel Automobile GmbH", WUA: "quattro GmbH",
   WVG: "Volkswagen MPV / SUV", WVW: "Volkswagen",
   WV1: "Volkswagen Commercial", WV2: "Volkswagen Bus / Van",
   WV3: "Volkswagen Trucks", WV4: "Volkswagen Commercial (2nd gen Amarok)",
