@@ -289,6 +289,11 @@ const MINI_TYPE: Record<string, [string, string, string, string]> = {
   "52GD": ["Cooper", "F65, 150 kW, 5 seats", "", ""],
   "12GX": ["Cooper Convertible", "F67, 120 kW", "", "Convertible"],
   "22GX": ["Cooper Convertible", "F67, 150 kW", "", "Convertible"],
+  // Added 2026-12-02: Pickles listings + minifans.info (BMW catalogue data, build month matched) or RAV (series + kW).
+  SV32: ["Cooper S", "Hatch R56 LCI (N18)", "Petrol", "3-door hatch"],
+  XM52: ["Cooper", "Hatch F56 (B38)", "Petrol", "3-door hatch"],
+  XU92: ["Cooper S", "Hatch F55 (B48)", "Petrol", "5-door hatch"],
+  "32DH": ["Cooper", "Hatch F56 LCI2, 100 kW, 4 seats", "", "3-door hatch"],
 };
 
 export const mini: MakeRule = {
@@ -302,7 +307,7 @@ export const mini: MakeRule = {
       segments: [
         seg(4, 7, vin, "Type code", t ? `${t[0]} (${t[1]})` : `Type ${vin.slice(3, 7)}`, {
           status: t ? "decoded" : "not-decoded",
-          note: t ? "Australian recall lists + the Register of Approved Vehicles." : "BMW does not publish the MINI type-code table — look this code up in the MINI parts catalogue.",
+          note: t ? "Confirmed on Australian VINs (listings, recall lists, the Register of Approved Vehicles, BMW catalogue data)." : "BMW does not publish the MINI type-code table — look this code up in the MINI parts catalogue.",
         }),
         seg(8, 8, vin, "Type code extension", null, { status: "filler", note: "Always 0 on Australian MINIs (1,529 of 1,529 recall VINs), as on Australian BMWs." }),
         seg(9, 9, vin, "Check digit", "Real check digit", { status: "standard" }),

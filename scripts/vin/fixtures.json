@@ -13219,5 +13219,248 @@
     "year": 2016,
     "description": "Mitsubishi Mirage LA MY16 ES; compliance 2016-03",
     "user_supplied": false
+  },
+  {
+    "vin": "WBAFB32000LN89288",
+    "make": "BMW",
+    "source": "grays.com listing '2003 BMW X5  Petrol' https://www.grays.com/lot/0034-23503120/motor-vehicles-motor-cycles/2003-bmw-x5-petrol",
+    "model": "X5",
+    "year": 2003,
+    "description": "BMW X5 Petrol; built 2003; compliance 12/2003",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAFF02080L293308",
+    "make": "BMW",
+    "source": "grays.com listing '2009 BMW X5 xDrive35d AWD SUV' https://www.grays.com/lot/0037-23503070/motor-vehicles-motor-cycles/2009-bmw-x5-xdrive35d-awd-suv",
+    "model": "X5",
+    "year": 2009,
+    "description": "BMW X5 xDrive35d AWD SUV; built 2009; compliance 2010",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAKT420200W35125",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2017 BMW X5' https://www.pickles.com.au/used/details/cars/2017-bmw-x5/62489203 (listing text: CP: 06/2017,Built: 03/2017,BMW,X5,F15 sDrive25d,Wagon,5 doors,Automatic,Engine #: 72379894,2 Ltr,4 Cyl,Diesel,Direct Injection,8 Gears,Odometer not visible,Colo)",
+    "model": "X5",
+    "year": 2017,
+    "description": "BMW X5 F15 sDrive25d; built 2017-03; compliance 2017-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAKR620100M99547",
+    "make": "BMW",
+    "source": "grays.com listing '2015 BMW X5 xDrive50i AWD 7 Seat SUV' https://www.grays.com/lot/0022-23503120/motor-vehicles-motor-cycles/2015-bmw-x5-xdrive50i-awd-7-seat-suv",
+    "model": "X5",
+    "year": 2015,
+    "description": "BMW X5 xDrive50i AWD 7 Seat SUV; built 2015; compliance 05/2015",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBACR620509R66937",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2024 BMW X5' https://www.pickles.com.au/used/details/cars/2024-bmw-x5/62456360 (listing text: CP: 07/2024,Built: 02/2023,BMW,X5,G05 xDrive40i M Sport,Wagon,5 seats,5 doors,Sports Automatic,Engine #: 24757035,3 Ltr,6 Cyl,Petrol - Premium ULP,Direct Inject)",
+    "model": "X5",
+    "year": 2023,
+    "description": "BMW X5 G05 xDrive40i M Sport; built 2023-02; compliance 2024-07",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBATA620009D18027",
+    "make": "BMW",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-005071 (AU Government recall VIN list REC-005071-VIN-List-1.csv; recall title 'REC-005071 - BMW Australia Limited - BMW X5 2020')",
+    "model": "X5",
+    "year": null,
+    "description": "BMW X5 2020 (recall VIN list; build range per recall title 2020-2020; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAPE12080WJ86304",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2008 BMW X3' https://www.pickles.com.au/used/details/cars/2008-bmw-x3/62487504 (listing text: CP: 12/2008,BMW,X3,E83 MY09 xDrive20d Lifestyle,Wagon,5 doors,Automatic,Engine #: 81556973,2 Ltr,4 Cyl,Diesel,Direct Injection,6 Gears,213275 (Kms. Showing on O)",
+    "model": "X3",
+    "year": 2008,
+    "description": "BMW X3 E83 MY09 xDrive20d Lifestyle; compliance 2008-12",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAPE12050WJ87829",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2009 BMW X3' https://www.pickles.com.au/used/details/cars/2009-bmw-x3/62489621 (listing text: CP: 09/2009,BMW,X3,E83 MY09 xDrive20d Lifestyle,Wagon,5 doors,Automatic,Engine #: 80957190N47D20A,2 Ltr,4 Cyl,Diesel,Direct Injection,6 Gears,265367 (Kms. Showi)",
+    "model": "X3",
+    "year": 2009,
+    "description": "BMW X3 E83 MY09 xDrive20d Lifestyle; compliance 2009-09",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAPA72000WB65884",
+    "make": "BMW",
+    "source": "grays.com listing '2004 BMW X3  Petrol' https://www.grays.com/lot/0002-23503120/motor-vehicles-motor-cycles/2004-bmw-x3-petrol",
+    "model": "X3",
+    "year": 2004,
+    "description": "BMW X3 Petrol; built 2004; compliance 09/2005",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAWZ520300T61181",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2017 BMW X3' https://www.pickles.com.au/used/details/cars/2017-bmw-x3/62485996 (listing text: CP: 04/2017,BMW,X3,F25 LCI xDrive20d,Wagon,5 doors,Automatic,Engine #: 60329793,2 Ltr,4 Cyl,Diesel,Direct Injection,8 Gears,187148 (Kms. Showing on Odometer),Co)",
+    "model": "X3",
+    "year": 2017,
+    "description": "BMW X3 F25 LCI xDrive20d; compliance 2017-04",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAWY32000L685551",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2012 BMW X3' https://www.pickles.com.au/used/details/cars/2012-bmw-x3/62480137 (listing text: CP: 07/2012,Built: 05/2012,BMW,X3,F25 MY12 xDrive20d,Wagon,5 doors,Automatic,Engine #: 72368137,2 Ltr,4 Cyl,Diesel,Direct Injection,8 Gears,158591 (Kms. Showing)",
+    "model": "X3",
+    "year": 2012,
+    "description": "BMW X3 F25 MY12 xDrive20d; built 2012-05; compliance 2012-07",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBATY56080N116976",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2021 BMW X3' https://www.pickles.com.au/used/details/cars/2021-bmw-x3/62463766 (listing text: CP: 09/2021,Built: 07/2021,BMW,X3,G01 xDrive30i M Sport,Wagon,5 seats,5 doors,Sports Automatic,Engine #: 12946442,2 Ltr,4 Cyl,Petrol - Premium ULP,Direct Inject)",
+    "model": "X3",
+    "year": 2021,
+    "description": "BMW X3 G01 xDrive30i M Sport; built 2021-07; compliance 2021-09",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBA32GP0009Y53979",
+    "make": "BMW",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-006396 (AU Government recall VIN list REC-006396-VIN-List-1.csv; recall title 'REC-006396 - B M W AUSTRALIA LTD. - BMW X3 2024 - 2025')",
+    "model": "X3",
+    "year": null,
+    "description": "BMW X3 2024 - 2025 (recall VIN list; build range per recall title 2024-2025; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAVL92030VX84821",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2013 BMW X1' https://www.pickles.com.au/used/details/cars/2013-bmw-x1/62471319 (listing text: CP: 06/2013,Built: 04/2013,BMW,X1,E84 LCI sDrive20i,Wagon,5 seats,5 doors,Sports Automatic,Engine #: A5850502N20B20A,2 Ltr,4 Cyl,Petrol - Premium ULP,Direct Inj)",
+    "model": "X1",
+    "year": 2013,
+    "description": "BMW X1 E84 LCI sDrive20i; built 2013-04; compliance 2013-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBA32AA0505U82248",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2022 BMW X1' https://www.pickles.com.au/used/details/cars/2022-bmw-x1/62472747 (listing text: CP: 03/2022,Built: 12/2021,BMW,X1,F48 LCI sDrive18i,Wagon,5 doors,Sports Automatic Dual Clutch,Engine #: 30996650,1.5 Ltr,3 Cyl,Petrol - Premium ULP,Direct Inje)",
+    "model": "X1",
+    "year": 2021,
+    "description": "BMW X1 F48 LCI sDrive18i; built 2021-12; compliance 2022-03",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAHT720705J93750",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2017 BMW X1' https://www.pickles.com.au/used/details/cars/2017-bmw-x1/62472600 (listing text: CP: 06/2017,Built: 05/2017,BMW,X1,F48 sDrive18d,Wagon,5 seats,5 doors,Sports Automatic,Engine #: 63829974,2 Ltr,4 Cyl,Diesel,Direct Injection,8 Gears,117100 (Km)",
+    "model": "X1",
+    "year": 2017,
+    "description": "BMW X1 F48 sDrive18d; built 2017-05; compliance 2017-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAHU320005G13597",
+    "make": "BMW",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-000135 (AU Government recall VIN list REC-000135-VIN-List-1.xlsx; recall title 'REC-000135 - BMW Group Australia Ltd - BMW X1 WAGON 2016 - 2017')",
+    "model": "X1",
+    "year": null,
+    "description": "BMW X1 WAGON 2016 - 2017 (recall VIN list; build range per recall title 2016-2017; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBA22EE0505088665",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2024 BMW X1' https://www.pickles.com.au/used/details/cars/2024-bmw-x1/62456989 (listing text: CP: 10/2024,Built: 08/2024,BMW,X1,U11 sDrive18i,Wagon,5 seats,5 doors,Sports Automatic Dual Clutch,Engine #: 32167618,1.5 Ltr,3 Cyl,Petrol - Premium ULP,Direct )",
+    "model": "X1",
+    "year": 2024,
+    "description": "BMW X1 U11 sDrive18i; built 2024-08; compliance 2024-10",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBA22EE0405039800",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2024 BMW X1' https://www.pickles.com.au/used/details/cars/2024-bmw-x1/62447743 (listing text: CP: 10/2024,Built: 07/2024,BMW,X1,U11 sDrive18i,Wagon,5 seats,5 doors,Sports Automatic Dual Clutch,Engine #: 35807580,1.5 Ltr,3 Cyl,Petrol - Premium ULP,Direct )",
+    "model": "X1",
+    "year": 2024,
+    "description": "BMW X1 U11 sDrive18i; built 2024-07; compliance 2024-10",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBA52EE0705V02378",
+    "make": "BMW",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-005748 (AU Government recall VIN list REC-005748-VIN-List-1.csv; recall title 'REC-005748 - B M W AUSTRALIA LTD. - BMW X1 2022')",
+    "model": "X1",
+    "year": null,
+    "description": "BMW X1 2022 (recall VIN list; build range per recall title 2022-2022; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAVG76080NL62756",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2008 BMW 3 Series' https://www.pickles.com.au/used/details/cars/2008-bmw-3-series/62482922 (listing text: CP: 04/2008,BMW,3 Series,E90 MY08 320i Executive,Sedan,4 doors,Sports Automatic,Engine #: A102110N4B20BD,2 Ltr,4 Cyl,Petrol - Premium ULP,Multi-Point Injection,)",
+    "model": "3 Series",
+    "year": 2008,
+    "description": "BMW 3 Series E90 MY08 320i Executive; compliance 2008-04",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBA5F300208C75764",
+    "make": "BMW",
+    "source": "pickles.com.au listing '2022 BMW 3 Series' https://www.pickles.com.au/used/details/cars/2022-bmw-3-series/62426222 (listing text: CP: 11/2022,Built: 06/2022,BMW,3 Series,G20 320i M Sport,Sedan,4 doors,Sports Automatic,Engine #: 18306755,2 Ltr,4 Cyl,Petrol - Premium ULP,Direct Injection,8 G)",
+    "model": "3 Series",
+    "year": 2022,
+    "description": "BMW 3 Series G20 320i M Sport; built 2022-06; compliance 2022-11",
+    "user_supplied": false
+  },
+  {
+    "vin": "WMWSV32070T671976",
+    "make": "Mini",
+    "source": "pickles.com.au listing '2013 Mini Hatch' https://www.pickles.com.au/used/details/cars/2013-mini-hatch/62484494 (listing text: CP: 07/2013,Built: 05/2013,Mini,Hatch,R56 LCI Cooper S,Hatchback,4 seats,3 doors,Sports Automatic,Engine #: B073J505N18B16A,1.6 Ltr,4 Cyl,Petrol - Premium ULP,M)",
+    "model": "Hatch",
+    "year": 2013,
+    "description": "Mini Hatch R56 LCI Cooper S; built 2013-05; compliance 2013-07",
+    "user_supplied": false
+  },
+  {
+    "vin": "WMWSV32080TY80224",
+    "make": "Mini",
+    "source": "pickles.com.au listing '2010 Mini Hatch' https://www.pickles.com.au/used/details/cars/2010-mini-hatch/62487656 (listing text: CP: 05/2010,Built: 03/2010,Mini,Hatch,R56 MY10 Cooper S,Hatchback,3 doors,Sports Automatic,Engine #: B269I690N18B16A,1.6 Ltr,4 Cyl,Petrol - Premium ULP,Multi-Po)",
+    "model": "Hatch",
+    "year": 2010,
+    "description": "Mini Hatch R56 MY10 Cooper S; built 2010-03; compliance 2010-05",
+    "user_supplied": false
+  },
+  {
+    "vin": "WMWXM520703A55413",
+    "make": "Mini",
+    "source": "pickles.com.au listing '2015 Mini Hatch' https://www.pickles.com.au/used/details/cars/2015-mini-hatch/62485869 (listing text: CP: CIRCA 2015,Mini,Hatch,F56 LCI Cooper,Hatchback,3 doors,Sports Automatic Dual Clutch,Engine #: F2261178,1.5 Ltr,3 Cyl,Petrol - Premium ULP,Direct Injection,7)",
+    "model": "Hatch",
+    "year": 2015,
+    "description": "Mini Hatch F56 LCI Cooper",
+    "user_supplied": false
+  },
+  {
+    "vin": "WMWXU92020TX53383",
+    "make": "Mini",
+    "source": "pickles.com.au listing '2019 Mini Hatch' https://www.pickles.com.au/used/details/cars/2019-mini-hatch/62409877 (listing text: CP: 05/2019,Built: 03/2019,Mini,Hatch,F55 LCI Cooper S,Hatchback,5 doors,Sports Automatic Dual Clutch,Engine #: H341K111,2 Ltr,4 Cyl,Petrol - Premium ULP,Direct)",
+    "model": "Hatch",
+    "year": 2019,
+    "description": "Mini Hatch F55 LCI Cooper S; built 2019-03; compliance 2019-05",
+    "user_supplied": false
+  },
+  {
+    "vin": "WMW32DH0402S70465",
+    "make": "Mini",
+    "source": "pickles.com.au listing '2022 Mini Hatch' https://www.pickles.com.au/used/details/cars/2022-mini-hatch/62446727 (listing text: CP: 07/2022,Built: 04/2022,Mini,Hatch,F56 LCI-2 Cooper Classic,Hatchback,4 seats,3 doors,Sports Automatic Dual Clutch,Engine #: H230P090,1.5 Ltr,3 Cyl,Petrol - )",
+    "model": "Hatch",
+    "year": 2022,
+    "description": "Mini Hatch F56 LCI-2 Cooper Classic; built 2022-04; compliance 2022-07",
+    "user_supplied": false
   }
 ]

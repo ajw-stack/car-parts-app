@@ -104,6 +104,30 @@ const BMW_TYPE: Record<string, [model: string, series: string]> = {
   "3D36": ["3 Series", "F30 320d (N47)"],
   PN36: ["3 Series", "E90 LCI 320d (N47)"],
   JU42: ["X5", "X5 (listing; generation unconfirmed)"],
+  // Added 2026-12-02 (round 2): each code on a Pickles/Grays listing AND a second source — bmwfans.info (BMW parts-catalogue
+  // data, accepted only where its build month matched the listing), the Register of Approved Vehicles (series + kW) or a
+  // recall list naming the variant. Evidence: scratchpad round2/bmw_findings.md.
+  FB32: ["X5", "E53 4.4i (M62)"],
+  FF02: ["X5", "E70 xDrive35d (M57N2)"],
+  KT42: ["X5", "F15 sDrive25d (B47)"],
+  KR62: ["X5", "F15 xDrive50i (N63N)"],
+  CR62: ["X5", "G05 xDrive40i (250 kW, pre-facelift)"],
+  TA62: ["X5", "G05 xDrive45e (plug-in hybrid)"],
+  PE12: ["X3", "E83 LCI xDrive20d (N47)"],
+  PA72: ["X3", "E83 2.5i (M54)"],
+  WY32: ["X3", "F25 xDrive20d (N47N)"],
+  WZ52: ["X3", "F25 LCI xDrive20d (B47)"],
+  TY56: ["X3", "G01 xDrive30i (B48)"],
+  "32GP": ["X3", "G45 20 xDrive (140 kW)"],
+  "36GP": ["X3", "G45 20 xDrive (140 kW)"],
+  VL92: ["X1", "E84 LCI sDrive20i (N20)"],
+  "32AA": ["X1", "F48 LCI sDrive18i (103 kW)"],
+  HT72: ["X1", "F48 sDrive18d (B47)"],
+  HU32: ["X1", "F48 (variant not yet confirmed by two sources)"],
+  "22EE": ["X1", "U11 sDrive18i (115 kW)"],
+  "52EE": ["X1", "U11 xDrive20i (150 kW)"],
+  VG76: ["3 Series", "E90 320i sedan (N46N)"],
+  "5F30": ["3 Series", "G20 320i sedan (135 kW)"],
 };
 const BMW_PLANT: Record<string, string> = {
   A: "Munich, Germany", F: "Munich, Germany", G: "Munich, Germany", K: "Munich, Germany",
