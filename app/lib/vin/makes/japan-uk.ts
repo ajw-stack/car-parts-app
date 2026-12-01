@@ -20,11 +20,16 @@ function chassisDecode(
     s.modelYear = y;
     const plant = plants(vin);
     s.plant = plant;
+    const mid = detail ? detail(vin, s) : [seg(6, 8, vin, pos6to8Label, null, { note: "Grade and engine block — no published table; not decoded." })];
+    // A detail function may withdraw the year when position 10 is not a reliable model year on that model.
+    const yearSeg = y && s.modelYear === null
+      ? seg(10, 10, vin, "Model-year label", null, { note: "On this model the character is the maker's model-year label, which can run years ahead of the build date — check the build plate." })
+      : seg(10, 10, vin, "Model year", y ? String(y) : null, { note: "Cars built late in a calendar year often carry the next year's code." });
     return {
       segments: [
         seg(4, 5, vin, "Chassis code (model / generation)", c ? `${c[0]} (${c[1]})` : null),
-        ...(detail ? detail(vin, s) : [seg(6, 8, vin, pos6to8Label, null, { note: "Grade and engine block — no published table; not decoded." })]),
-        seg(10, 10, vin, "Model year", y ? String(y) : null, { note: "Cars built late in a calendar year often carry the next year's code." }),
+        ...mid,
+        yearSeg,
         seg(11, 11, vin, "Assembly plant", plant),
       ],
       summary: s,
@@ -113,12 +118,19 @@ const HONDA: Chassis = {
   GM: ["City", "GM"], CL: ["Accord Euro", "CL (7th gen)"], CU: ["Accord Euro", "CU (8th gen)"],
   RA: ["Odyssey", "RA"], RB: ["Odyssey", "RB"], RC: ["Odyssey", "RC"],
   GH: ["HR-V", "GH (1st gen)"], RU: ["HR-V", "RU (2nd gen)"],
+  // Added 2026-12-02 (round 2): Pickles listings + recall lists / Honda NHTSA Part 565 filing / Wikipedia model codes
+  // (scratchpad round2/hhk_findings.md).
+  RS: ["CR-V", "RS (6th gen)"], RV: ["HR-V", "RV (3rd gen)"],
+  CY: ["Accord", "CY (11th gen)"], CV: ["Accord", "CV (10th gen)"], CR: ["Accord", "CR (9th gen)"],
+  CM: ["Accord", "CM (7th gen)"], CD: ["Accord", "CD (5th gen)"],
+  EG: ["Civic", "EG (5th gen)"], EK: ["Civic", "EK (6th gen)"],
 };
 // Honda plant letters (2026-11-09): P = Ayutthaya (Honda City 3A Thai service manual); C = Sayama,
 // S = Suzuka, X = Yorii (Honda NHTSA Part 565 letters). T on MRH VINs is a Thai plant whose
 // location is not documented.
 function hondaPlant(vin: string): string | null {
   if (vin.startsWith("MRH")) return vin[10] === "P" ? "Ayutthaya, Thailand" : vin[10] === "T" ? "Thailand (Honda Automobile Thailand)" : null;
+  if (vin.startsWith("SHH")) return "Swindon, UK";
   if (vin.startsWith("JH")) return ({ C: "Sayama, Japan", S: "Suzuka, Japan", X: "Yorii, Japan" } as Record<string, string>)[vin[10]] ?? null;
   return null;
 }
@@ -163,6 +175,9 @@ function hondaUsesCheckDigit(vin: string, year: number | null): boolean {
 }
 function hondaDetail(vin: string, s: Partial<VinSummary>): VinSegment[] {
   const chassis = vin.slice(3, 5);
+  // HR-V RV: position 10 tracks Honda Australia's MY label, not the build (Pickles: an "N" (2022) car built 02/2024,
+  // a "V" (2027) car built 04/2026), so no year is given (2026-12-02).
+  if (chassis === "RV") s.modelYear = null;
   const bt = HONDA_BODY_TRANS[vin[6]] ?? null;
   if (bt) s.transmission = /manual/.test(bt) ? "Manual" : "Automatic / CVT";
   const g = HONDA_GRADE[chassis]?.[vin.slice(5, 8)];
@@ -204,7 +219,8 @@ export const subaru: MakeRule = {
   decode: chassisDecode("Subaru", SUBARU, (v) => (v[10] === "G" ? "Gunma, Japan" : null), "Body / engine / restraint", subaruDetail),
 };
 export const honda: MakeRule = {
-  id: "honda", make: "Honda", wmis: ["JHM", "JHL", "MRH"], checkDigit: "mixed", modelYear: "yes",
+  // SHH = Honda of the UK (Swindon): Civic FK hatch (Honda NHTSA Part 565 filing + Pickles + recall lists, 2026-12-02).
+  id: "honda", make: "Honda", wmis: ["JHM", "JHL", "MRH", "SHH"], checkDigit: "mixed", modelYear: "yes",
   decode: chassisDecode("Honda", HONDA, hondaPlant, "Grade / engine", hondaDetail),
 };
 // Land Rover positions 6-8 (added 2026-11-09). Modern rest-of-world layout: 6 = doors, 8 = engine.

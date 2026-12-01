@@ -613,8 +613,14 @@ function hyundaiLine(vin: string): Hit | null {
       return /[A-Z]/.test(vin[4]) ? ["i30", "FD"] : /[0-9]/.test(vin[4]) ? ["i30", "GD"] : ["i30", "FD / GD"];
     }
     // KMHH is shared (fixed 2026-11-28): body 5 = i30 PD hatch; body 8 = Kona SX2 (2023 on) — 15 Pickles listings
-    // + recall lists REC-005931 / REC-006734 (16,000+ Kona VINs, all KMHH…8…). Body 6 (Tiburon GK) single-source: not decoded.
-    if (l === "H") return body === "5" ? ["i30", "PD"] : body === "8" && (resolveModelYear(vin[9], 1980) ?? 0) >= 2023 ? ["Kona", "SX2"] : null;
+    // + recall lists REC-005931 / REC-006734 (16,000+ Kona VINs, all KMHH…8…). Body 6 = Tiburon GK coupe (Grays +
+    // freevindecoder.eu + US Tiburon VIN pages, 2026-12-02).
+    if (l === "H") return body === "5" ? ["i30", "PD"] : body === "8" && (resolveModelYear(vin[9], 1980) ?? 0) >= 2023 ? ["Kona", "SX2"]
+      : body === "6" ? ["Tiburon", "GK"] : null;
+    // Added 2026-12-02 (round 2; scratchpad round2/hhk_findings.md): KMHP = Santa Fe MX5 (recall REC-006072: 2,065 VINs,
+    // all KMHP; Ioniq 6 is KMHM, so KMHP is not shared); KMHB + T = Getz TB (Pickles + partsworld.co.nz + carsbat).
+    if (l === "P") return ["Santa Fe", "MX5"];
+    if (l === "B" && vin[4] === "T") return ["Getz", "TB"];
     if (l === "J") return ["Tucson / ix35", "Tucson family"];
     if (l === "K") return ["Kona", "OS"];
     if (l === "C") return ["Accent", "Accent"];
@@ -625,6 +631,14 @@ function hyundaiLine(vin: string): Hit | null {
   // KMFY = Staria Load US4 (Cranbourne Hyundai KMFYFX71MVU279859 "STARIA LOAD US4"; Pennant Hills
   // Hyundai KMFYFX71MVU281286 "Staria Load Diesel").
   if (vin.startsWith("KMF") && vin[3] === "Y") return ["Staria Load", "US4"];
+  // KMFW = iLoad TQ van (the iMax people mover is KMHW…: both in recall REC-006247).
+  if (vin.startsWith("KMFW")) return ["iLoad", "TQ"];
+  // TMAJ (Nošovice, Czech Republic): position 5 U = ix35 LM, 2 / 3 = Tucson TL (Pickles + Grays + recalls REC-000603,
+  // REC-005583, REC-006298).
+  if (vin.startsWith("TMAJ")) return vin[4] === "U" ? ["ix35", "LM"] : vin[4] === "2" || vin[4] === "3" ? ["Tucson", "TL"] : null;
+  // MALB = i20 PB (Chennai); NLHB = i20 BC3 (İzmit, Turkey) — Pickles + recall lists.
+  if (vin.startsWith("MALB")) return ["i20", "PB"];
+  if (vin.startsWith("NLHB")) return ["i20", "BC3"];
   return null;
 }
 // Kia lines added / corrected 2026-11-09 from 235 VINs on two independent dealers' stock pages
@@ -633,11 +647,25 @@ function hyundaiLine(vin: string): Hit | null {
 // KNAP is shared: Sportage (QL, NQ5) and, with position 5 = H, the Sorento UM.
 function kiaLine(vin: string): Hit | null {
   if (vin.startsWith("KNCS")) return ["Tasman", "TK"];
+  // U5YP (Žilina, Slovakia): in Australia only the Sportage SL, MY2013–2015; European NQ5s share the prefix, so other
+  // years are not decoded (Pickles + recalls REC-005597, REC-006109; 2026-12-02).
+  if (vin.startsWith("U5YP")) {
+    const y = resolveModelYear(vin[9], 2010);
+    return y !== null && y >= 2013 && y <= 2015 ? ["Sportage", "SL"] : null;
+  }
   if (!vin.startsWith("KNA")) return null;
   const l = vin[3];
   if (l === "F") return ["Cerato", "Cerato / Forte"];
   if (l === "D") return ["Rio / Stonic", "YB family"];
-  if (l === "P") return vin[4] === "H" ? ["Sorento", "UM"] : ["Sportage", "Sportage (Korean-built)"];
+  // European Sorento UMs are KNAPK / KNAPS (carsbat), so those letters are not read as Sportage (2026-12-02).
+  if (l === "P") return vin[4] === "H" ? ["Sorento", "UM"] : vin[4] === "K" || vin[4] === "S" ? null : ["Sportage", "Sportage (Korean-built)"];
+  // Added 2026-12-02 (round 2): KNAJ is shared — A = Sportage JA (recall REC-000773 + US KNDJA), C = Sorento BL
+  // (Pickles + REC-000791 + carsbat), E = Sportage KM (REC-000781 / REC-005603 + vininspect).
+  if (l === "J") return ({ A: ["Sportage", "JA"], C: ["Sorento", "BL"], E: ["Sportage", "KM"] } as Record<string, Hit>)[vin[4]] ?? null;
+  // KNAK: U = Sorento XM (Pickles + REC-006104 / REC-005589); H = Sportage KM, MY2010 (REC-006112 + Pickles).
+  if (l === "K") return vin[4] === "U" ? ["Sorento", "XM"] : vin[4] === "H" ? ["Sportage", "KM"] : null;
+  // KNAU + P = Carnival UP (recalls REC-000771 / REC-000796 + US KNDUP Sedona).
+  if (l === "U" && vin[4] === "P") return ["Carnival", "UP"];
   // KNAM: Carnival VQ to MY2014, YP from MY2015 (Wikibooks Kia "Sedona [YP] 2015-2021" + Grays
   // KNAMB811MF6065233 "2015 Kia Carnival S YP", build 2015-01) — added 2026-11-20.
   if (l === "M") {
@@ -808,7 +836,9 @@ function koreanDecode(
     const s: Partial<VinSummary> = { make };
     const h = line(vin);
     if (h) { s.model = h[0]; s.series = h[1]; }
-    const body = BODY_HK[vin[5]] ?? null; s.body = body;
+    // Body 5 = five doors; on SUV-only model lines it is the SUV body, not a hatch (Sorento BL "5", 2026-12-02).
+    const suv = !!h && /^(Sorento|Sportage|Santa Fe|Tucson|ix35|Kona|Venue|Seltos)/.test(h[0]);
+    const body = vin[5] === "5" && suv ? "5-door SUV" : BODY_HK[vin[5]] ?? null; s.body = body;
     const rs = RESTRAINT_HK[vin[6]] ?? null; s.restraint = rs;
     const y = resolveModelYear(vin[9], 1981); s.modelYear = y;
     const plant = plants[vin[10]] ?? null; s.plant = plant;
