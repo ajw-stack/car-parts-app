@@ -14290,5 +14290,32 @@
     "year": 2025,
     "description": "Hyundai Tucson NX4 (engine round 2026-12-03)",
     "user_supplied": false
+  },
+  {
+    "vin": "KMHLN41GMPU490462",
+    "make": "Hyundai",
+    "source": "Pickles 'Hyundai,i30,CN7.V1 MY23 Active,Sedan' engine G4NL",
+    "model": "i30 Sedan",
+    "year": 2023,
+    "description": "i30 Sedan CN7 (2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHLN41JVRU107676",
+    "make": "Hyundai",
+    "source": "Pickles 'Hyundai,i30,CN7.V2 MY24 Hybrid,Sedan' engine G4LE",
+    "model": "i30 Sedan",
+    "year": 2024,
+    "description": "i30 Sedan CN7 (2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHLR41FVPU547108",
+    "make": "Hyundai",
+    "source": "Pickles 'Hyundai,i30,CN7.V1 MY23 N Line,Sedan' engine G4FP",
+    "model": "i30 Sedan",
+    "year": 2023,
+    "description": "i30 Sedan CN7 (2026-12-03)",
+    "user_supplied": false
   }
 ]
