@@ -14218,5 +14218,59 @@
     "year": 2008,
     "description": "Honda Accord (round 2026-12-03 no-model gaps)",
     "user_supplied": false
+  },
+  {
+    "vin": "KMHJB811SSU272795",
+    "make": "Hyundai",
+    "source": "Ralph D'Silva Hyundai listing '1.6 T-GDi Hybrid'",
+    "model": "Tucson",
+    "year": 2025,
+    "description": "Hyundai Tucson (engine round 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "MRHRS5886RP022399",
+    "make": "Honda",
+    "source": "drive.com.au listing 'CR-V RS e:HEV'",
+    "model": "CR-V",
+    "year": 2024,
+    "description": "Honda CR-V (engine round 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JHMRZ4835RX202113",
+    "make": "Honda",
+    "source": "drive.com.au listing 'ZR-V e:HEV LX'",
+    "model": "ZR-V",
+    "year": 2024,
+    "description": "Honda ZR-V (engine round 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHTC61DVDU082602",
+    "make": "Hyundai",
+    "source": "recall VIN corpus + catcar factory record (Veloster FS 1.6 GDi)",
+    "model": "Veloster",
+    "year": 2013,
+    "description": "Hyundai Veloster (engine round 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNADN512ME6873916",
+    "make": "Kia",
+    "source": "recall REC-006108 'KIA UB Rio 2011 - 2016' VIN list",
+    "model": "Rio",
+    "year": 2014,
+    "description": "Kia Rio (engine round 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAKU814SE5440157",
+    "make": "Kia",
+    "source": "recall VIN corpus + catcar factory record (Sorento XM 2.2 CRDi)",
+    "model": "Sorento",
+    "year": 2014,
+    "description": "Kia Sorento (engine round 2026-12-03)",
+    "user_supplied": false
   }
 ]

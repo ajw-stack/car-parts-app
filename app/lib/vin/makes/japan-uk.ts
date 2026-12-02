@@ -123,6 +123,9 @@ const HONDA: Chassis = {
   GH: ["HR-V", "GH (1st gen)"], RU: ["HR-V", "RU (2nd gen)"],
   // Added 2026-12-02 (round 2): Pickles listings + recall lists / Honda NHTSA Part 565 filing / Wikipedia model codes
   // (scratchpad round2/hhk_findings.md).
+  // RZ = ZR-V (added 2026-12-03): Cmi Toyota used stock URL ".../Honda/Zr-V/Rz/JHMRZ4830PX201349" + drive.com.au listing
+  // JHMRZ4835RX202113 + carexpert VIN pattern "JHMRZ483*PX200001" (e:HEV).
+  RZ: ["ZR-V", "RZ"],
   RS: ["CR-V", "RS (6th gen)"], RV: ["HR-V", "RV (3rd gen)"],
   CY: ["Accord", "CY (11th gen)"], CV: ["Accord", "CV (10th gen)"], CR: ["Accord", "CR (9th gen)"],
   CM: ["Accord", "CM (7th gen)"],
@@ -161,7 +164,7 @@ const HONDA_GRADE: Record<string, Record<string, [grade: string, engine: string 
   RU: { "583": ["VTi", "1.8L petrol"], "585": ["VTi-S", "1.8L petrol"], "587": ["VTi-L / VTi-LX", "1.8L petrol"],
         "588": ["RS", "1.8L petrol"], "589": ["RS", "1.8L petrol"] },
   RS: { "382": ["VTi X", null], "383": ["VTi X7", null], "385": ["VTi L", null], "386": ["VTi L7", null],
-        "485": ["VTi L AWD", null], "488": ["VTi LX AWD", null], "588": ["e:HEV RS", null] },
+        "485": ["VTi L AWD", null], "488": ["VTi LX AWD", null], "588": ["e:HEV RS", "2.0L petrol hybrid (e:HEV)"] },  // engine added 2026-12-03: carexpert VIN pattern MRHRS588* + drive.com.au MRHRS5886RP022399 "RS e:HEV"
   CU: { "254": ["Accord Euro (base)", "2.4L petrol (K24Z3)"], "264": ["Accord Euro (base)", "2.4L petrol (K24Z3)"],
         "268": ["Luxury", "2.4L petrol (K24Z3)"] },
   // RC 183 removed 2026-11-20: a cars24 listing shows a 183 VIN as VTi-L, contradicting "VTi".
@@ -170,6 +173,7 @@ const HONDA_GRADE: Record<string, Record<string, [grade: string, engine: string 
   RW: { "184": ["VTi / VTi-L7 (2WD)", "1.5L turbo petrol"], "185": ["VTi-S / VTi X / VTi 7 / +Sport (2WD)", "1.5L turbo petrol"],
         "285": ["VTi-S / VTi-L / VTi-LX (AWD)", "1.5L turbo petrol"], "382": ["Vi (2WD)", "2.0L petrol"] },
   // City GM (added 2026-11-20; Autotrader + cars24): 654 VTi manual, 664 VTi, 668 VTi-L.
+  RZ: { "483": ["LX (e:HEV)", "2.0L petrol hybrid (e:HEV)"] },
   GM: { "654": ["VTi", "1.5L petrol"], "664": ["VTi", "1.5L petrol"], "668": ["VTi-L", "1.5L petrol"] },
 };
 // Position 9 became a real ISO check digit on newer lines (verified on recall VIN lists REC-006151,

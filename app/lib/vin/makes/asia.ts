@@ -655,6 +655,9 @@ function hyundaiLine(vin: string): Hit | null {
     if (l === "S") return ["Santa Fe", "Santa Fe"];
     // KMHR = Venue (QX): recall REC-005535 (all KMHR...812) + Cars4Us listings (2026-11-09).
     if (l === "R") return ["Venue", "QX"];
+    // KMHT = Veloster FS, MY2012–2017 (added 2026-12-03): catcar.info factory records for KMHTC61DVDU082602 / KMHTC61EMDU088041
+    // + Wikibooks Hyundai VIN (Veloster). Later years not confirmed.
+    if (l === "T") { const y = resolveModelYear(vin[9], 1980) ?? 0; return y >= 2012 && y <= 2017 ? ["Veloster", "FS"] : null; }
   }
   // KMFY = Staria Load US4 (Cranbourne Hyundai KMFYFX71MVU279859 "STARIA LOAD US4"; Pennant Hills
   // Hyundai KMFYFX71MVU281286 "Staria Load Diesel").
@@ -693,6 +696,9 @@ function kiaLine(vin: string): Hit | null {
   // earlier years leave the series undecoded (demoted 2026-12-03 — 2012–2016 Rios were wrongly labelled YB).
   if (l === "D") {
     const y = resolveModelYear(vin[9], 1981) ?? 0;
+    // Position 5 N = Rio UB: recall REC-006108 "KIA UB Rio 2011 - 2016" (40,325 VINs, every one KNADN…, MY C–G) + catcar
+    // factory record KNADN512ME6873916 (added 2026-12-03).
+    if (vin[4] === "N" && y >= 2011 && y <= 2017) return ["Rio", "UB"];
     return y >= 2018 ? ["Rio / Stonic", "YB family"] : y === 2017 ? ["Rio", "UB or YB"] : ["Rio", ""];
   }
   // European Sorento UMs are KNAPK / KNAPS (carsbat), so those letters are not read as Sportage (2026-12-02).
@@ -743,6 +749,9 @@ function kiaEngine(vin: string, year: number | null): Eng | null {
       // australiancar.reviews TD review) — added 2026-11-20.
       if (y >= 2009) return c === "2" ? E("2.0L petrol (G4KD)", "2.0", "Petrol") : null;
       return null;
+    // Sorento XM (KNAKU): 4 = 2.2 CRDi D4HB (catcar factory record KNAKU814SE5440157 + AU listings with KNAKU814 VINs all
+    // diesel: shopforcars, carsguide, caradvice), added 2026-12-03.
+    case "KNAK": return vin[4] === "U" && c === "4" ? E("2.2L turbo diesel (CRDi, D4HB)", "2.2", "Diesel") : null;
     case "KNAN": return ({ A: E("1.6L turbo petrol hybrid", "1.6", "Hybrid"), B: E("2.2L turbo diesel", "2.2", "Diesel"), "3": E("3.5L V6 petrol", "3.5", "Petrol") } as Record<string, Eng>)[c] ?? null;
     case "KNAP":
       // Sorento UM: B 2.2 diesel, 4 3.3 V6 (MY15–17), 5 3.5 V6 (MY18 on) — Autotrader + drive.com.au listings (2026-11-20).
@@ -770,11 +779,15 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
   const c = vin[7], y = year ?? 0;
   const pre = vin.slice(0, 4);
   if (pre === "KMHD" && vin[5] !== "4") {                       // i30 FD / GD
-    if (/[A-Z]/.test(vin[4])) return c === "E" ? E("2.0L petrol (Beta)", "2.0", "Petrol") : null;
+    // FD T = 1.6 CRDi diesel D4FB (added 2026-12-03: catcar factory records KMHDC51TR8U140365 / KMHDB51TLAU269114 + youcanic
+    // i30 VIN table "T: 1.6 diesel CRDI").
+    if (/[A-Z]/.test(vin[4])) return c === "E" ? E("2.0L petrol (Beta)", "2.0", "Petrol") : c === "T" ? E("1.6L turbo diesel (CRDi, D4FB)", "1.6", "Diesel") : null;
     // GD H = 2.0 GDi (Hyundai GD shop manual "H : Gasoline engine 2.0 (Nu GDI)" + SR / SR Premium listings).
     if (/[0-9]/.test(vin[4])) return c === "E" ? E("1.8L petrol (Nu MPi)", "1.8", "Petrol") : c === "H" ? E("2.0L petrol (Nu GDi)", "2.0", "Petrol") : null;
     return null;
   }
+  // Elantra HD (to MY2010): D = 2.0 Beta G4GC (catcar KMHDT41DR7U266620 + Wikibooks + youcanic), added 2026-12-03.
+  if (pre === "KMHD" && vin[5] === "4" && y > 0 && y <= 2010) return c === "D" ? E("2.0L petrol (Beta, G4GC)", "2.0", "Petrol") : null;
   if (pre === "KMHD" && vin[5] === "4" && y >= 2016) {          // Elantra AD
     return ({ F: E("2.0L petrol (Nu)", "2.0", "Petrol"), B: E("1.6L turbo petrol", "1.6", "Petrol") } as Record<string, Eng>)[c] ?? null;
   }
@@ -785,6 +798,10 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
   // D = 1.5 petrol (Pickles TMAH151D… "1.5 Ltr" + catalogue Czech N Line 1.5).
   if (pre === "TMAH") return vin[4] === "C" && c === "A" ? E("2.0L turbo petrol (i30 N)", "2.0", "Petrol") : vin[4] !== "C" && c === "D" ? E("1.5L petrol", "1.5", "Petrol") : null;
   if (pre === "KMHR") return c === "2" ? E("1.6L petrol", "1.6", "Petrol") : null;   // Venue
+  // Tucson NX4 hybrid: 1 = 1.6 T-GDi hybrid (Ralph D'Silva Hyundai KMHJB811SSU272795 + Morley Ford KMHJB811MTU410351), 2026-12-03.
+  if (pre === "KMHJ" && y >= 2022) return c === "1" ? E("1.6L turbo petrol hybrid (T-GDi)", "1.6", "Hybrid") : null;
+  // ix35 / Tucson LM to MY2015: B = 2.0 Theta II G4KD (catcar KMHJT81BLDU531807 + TMAJU81BMDJ376056 + Wikibooks), 2026-12-03.
+  if ((pre === "KMHJ" || pre === "TMAJ") && y > 0 && y <= 2015 && c === "B") return E("2.0L petrol (Theta II, G4KD)", "2.0", "Petrol");
   if (pre === "KMHJ" || pre === "TMAJ") {                        // ix35 (to 2015) / Tucson TL
     return ({
       C: E("2.4L petrol", "2.4", "Petrol"), V: E("2.0L turbo diesel (CRDi)", "2.0", "Diesel"), F: E("2.0L petrol (GDi)", "2.0", "Petrol"),
@@ -795,6 +812,8 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
       "3": E("2.0L petrol (MPi, G4NA)", "2.0", "Petrol"), "2": E("1.6L turbo petrol (G4FJ)", "1.6", "Petrol"),
     } as Record<string, Eng>)[c] ?? null;
   }
+  // Veloster FS: D = 1.6 GDi G4FD, E = 1.6 turbo GDi G4FJ (catcar factory records + Wikibooks), 2026-12-03.
+  if (pre === "KMHT" && y >= 2012 && y <= 2017) return c === "D" ? E("1.6L petrol (GDi, G4FD)", "1.6", "Petrol") : c === "E" ? E("1.6L turbo petrol (GDi, G4FJ)", "1.6", "Petrol") : null;
   if (pre === "KMHK") {                                           // Kona OS / SX2
     return ({
       A: E("2.0L petrol", "2.0", "Petrol"), "5": E("1.6L turbo petrol", "1.6", "Petrol"), G: E("Electric", "", "Electric"),
