@@ -14344,5 +14344,131 @@
     "year": 2008,
     "description": "Kia Sorento (round 4, 2026-12-03)",
     "user_supplied": false
+  },
+  {
+    "vin": "KNAMB763376177263",
+    "make": "Kia",
+    "source": "carbids.com.au 'Grand Carnival (EX) VQ 3.8L V6'",
+    "model": "Carnival",
+    "year": 2007,
+    "description": "Kia Carnival (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAPC812SD7498430",
+    "make": "Kia",
+    "source": "Pickles 62472883 engine no. G4KEDH422190",
+    "model": "Sportage",
+    "year": 2013,
+    "description": "Kia Sportage (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "U5YPC813SDL363304",
+    "make": "Kia",
+    "source": "Pickles 62482468 engine no. D4HADZ021730 + catcar",
+    "model": "Sportage",
+    "year": 2013,
+    "description": "Kia Sportage (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAPB811MB7143370",
+    "make": "Kia",
+    "source": "partsclub.com.au Sportage SL 2.0",
+    "model": "Sportage",
+    "year": 2011,
+    "description": "Kia Sportage (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHJU81CSBU234486",
+    "make": "Hyundai",
+    "source": "Pickles 62482495 engine no. G4KEAU235740",
+    "model": "Tucson / ix35",
+    "year": 2011,
+    "description": "Hyundai Tucson / ix35 (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHJU81GSEU841665",
+    "make": "Hyundai",
+    "source": "catcar 2.4 GDi + machter JU81G G4KJ",
+    "model": "Tucson / ix35",
+    "year": 2014,
+    "description": "Hyundai Tucson / ix35 (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHWH81RMFU753588",
+    "make": "Hyundai",
+    "source": "geoffkingmotors.com.au 2015 iMax 2.4 petrol",
+    "model": "iMax",
+    "year": 2015,
+    "description": "Hyundai iMax (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHLC41UMFU065383",
+    "make": "Hyundai",
+    "source": "catcar 1700 CC U2 TCI diesel",
+    "model": "i40",
+    "year": 2015,
+    "description": "Hyundai i40 (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHSU81EMJU860784",
+    "make": "Hyundai",
+    "source": "woodleys.com.au Active X 3.3L V6",
+    "model": "Santa Fe",
+    "year": 2018,
+    "description": "Hyundai Santa Fe (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "MRHRS3857RP011308",
+    "make": "Honda",
+    "source": "wagroup.au 2024 CR-V VTi L FWD 1.5",
+    "model": "CR-V",
+    "year": 2024,
+    "description": "Honda CR-V (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JHMFL1860NX200901",
+    "make": "Honda",
+    "source": "cars4us.com.au 2022 Civic VTi LX hatch",
+    "model": "Civic",
+    "year": 2022,
+    "description": "Honda Civic (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JHMRA3870WC200588",
+    "make": "Honda",
+    "source": "NHTSA vPIC 1998 Odyssey F23A7 2.3",
+    "model": "Odyssey",
+    "year": 1998,
+    "description": "Honda Odyssey (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "MRHCF8650XP010434",
+    "make": "Honda",
+    "source": "recall REC-006208 + Honda 1998 Thai Accord export release",
+    "model": "Accord",
+    "year": 1999,
+    "description": "Honda Accord (round 5, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAAE8151R6012826",
+    "make": "Kia",
+    "source": "finn.no listing 'Kia EV9 2023'",
+    "model": "EV9",
+    "year": 2024,
+    "description": "Kia EV9 (round 5, 2026-12-03)",
+    "user_supplied": false
   }
 ]

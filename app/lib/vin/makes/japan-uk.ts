@@ -132,6 +132,9 @@ const HONDA: Chassis = {
   // CP = 8th-gen Accord (non-Euro), Thai-built, added 2026-12-03: Tony Lahood Motors MRHCP36408P061750 '2008 Accord V6
   // Luxury' + machter.com.au fitment (CP2 2.4 K24Z2, CP3 3.5 V6 J35Z2) + Wikibooks Honda.
   CP: ["Accord", "CP (8th gen)"], CD: ["Accord", "CD (5th gen)"],
+  // CK / CF = 6th-gen Accord (Thai-built for AU from late 1998): Honda press release 1998-08-19 (Ayutthaya exports to AU/NZ)
+  // + recall REC-000587 (4,409 MRHCK VINs; every other model in it has its own prefix) — 2026-12-03. Engine not decoded.
+  CK: ["Accord", "6th gen"], CF: ["Accord", "6th gen"],
   EG: ["Civic", "EG (5th gen)"], EK: ["Civic", "EK (6th gen)"],
 };
 // Honda plant letters (2026-11-09): P = Ayutthaya (Honda City 3A Thai service manual); C = Sayama,
@@ -163,7 +166,7 @@ const HONDA_GRADE: Record<string, Record<string, [grade: string, engine: string 
   GK: { "575": ["VTi", "1.5L petrol"], "585": ["VTi", "1.5L petrol"], "586": ["VTi-S", "1.5L petrol"], "587": ["VTi-L", "1.5L petrol"] },
   RU: { "583": ["VTi", "1.8L petrol"], "585": ["VTi-S", "1.8L petrol"], "587": ["VTi-L / VTi-LX", "1.8L petrol"],
         "588": ["RS", "1.8L petrol"], "589": ["RS", "1.8L petrol"] },
-  RS: { "382": ["VTi X", null], "383": ["VTi X7", null], "385": ["VTi L", null], "386": ["VTi L7", null],
+  RS: { "382": ["VTi X", null], "383": ["VTi X7", null], "385": ["VTi L", "1.5L turbo petrol"], "386": ["VTi L7", null],
         "485": ["VTi L AWD", null], "488": ["VTi LX AWD", null], "588": ["e:HEV RS", "2.0L petrol hybrid (e:HEV)"] },  // engine added 2026-12-03: carexpert VIN pattern MRHRS588* + drive.com.au MRHRS5886RP022399 "RS e:HEV"
   CU: { "254": ["Accord Euro (base)", "2.4L petrol (K24Z3)"], "264": ["Accord Euro (base)", "2.4L petrol (K24Z3)"],
         "268": ["Luxury", "2.4L petrol (K24Z3)"] },
@@ -174,6 +177,8 @@ const HONDA_GRADE: Record<string, Record<string, [grade: string, engine: string 
         "285": ["VTi-S / VTi-L / VTi-LX (AWD)", "1.5L turbo petrol"], "382": ["Vi (2WD)", "2.0L petrol"] },
   // City GM (added 2026-11-20; Autotrader + cars24): 654 VTi manual, 664 VTi, 668 VTi-L.
   RZ: { "483": ["LX (e:HEV)", "2.0L petrol hybrid (e:HEV)"] },
+  // Civic FL 186 = VTi LX hatch 1.5 turbo (Cars4Us JHMFL1860NX200901 + Noosa Mazda JHMFL1860NX200790), 2026-12-03.
+  FL: { "186": ["VTi LX", "1.5L turbo petrol"] },
   GM: { "654": ["VTi", "1.5L petrol"], "664": ["VTi", "1.5L petrol"], "668": ["VTi-L", "1.5L petrol"] },
 };
 // Position 9 became a real ISO check digit on newer lines (verified on recall VIN lists REC-006151,
@@ -192,6 +197,9 @@ function hondaDetail(vin: string, s: Partial<VinSummary>): VinSegment[] {
   if (bt) s.transmission = /manual/.test(bt) ? "Manual" : "Automatic / CVT";
   const g = HONDA_GRADE[chassis]?.[vin.slice(5, 8)];
   if (chassis === "RC" && vin[5] === "1") Object.assign(s, { engine: "2.4L petrol (K24W)", engineLitres: "2.4", fuel: "Petrol", drive: "FWD" });
+  // Odyssey RA 387 / 388 = 2.3L F23A (vPIC JHMRA3870WC200588 "F23A7 2.3" + carsales: AU 1st-gen Odyssey = 2.3i only);
+  // the 7 vs 8 grade difference is unknown, so no trim — 2026-12-03.
+  if (chassis === "RA" && (vin.slice(5, 8) === "387" || vin.slice(5, 8) === "388")) Object.assign(s, { engine: "2.3L petrol (F23A)", engineLitres: "2.3", fuel: "Petrol" });
   if (g) {
     s.trim = g[0];
     if (g[1]) { s.engine = g[1]; s.engineLitres = g[1].slice(0, 3); s.fuel = /hybrid/i.test(g[1]) ? "Hybrid" : "Petrol"; }
