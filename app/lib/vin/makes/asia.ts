@@ -689,7 +689,12 @@ function kiaLine(vin: string): Hit | null {
   if (!vin.startsWith("KNA")) return null;
   const l = vin[3];
   if (l === "F") return ["Cerato", "Cerato / Forte"];
-  if (l === "D") return ["Rio / Stonic", "YB family"];
+  // KNAD also covers the earlier Rio UB (2011–2017): 'YB family' is only shown from MY2018; MY2017 straddles UB/YB;
+  // earlier years leave the series undecoded (demoted 2026-12-03 — 2012–2016 Rios were wrongly labelled YB).
+  if (l === "D") {
+    const y = resolveModelYear(vin[9], 1981) ?? 0;
+    return y >= 2018 ? ["Rio / Stonic", "YB family"] : y === 2017 ? ["Rio", "UB or YB"] : ["Rio", ""];
+  }
   // European Sorento UMs are KNAPK / KNAPS (carsbat), so those letters are not read as Sportage (2026-12-02).
   if (l === "P") return vin[4] === "H" ? ["Sorento", "UM"] : vin[4] === "K" || vin[4] === "S" ? null : ["Sportage", "Sportage (Korean-built)"];
   // Added 2026-12-02 (round 2): KNAJ is shared — A = Sportage JA (recall REC-000773 + US KNDJA), C = Sorento BL
@@ -872,7 +877,7 @@ function koreanDecode(
   return (vin: string) => {
     const s: Partial<VinSummary> = { make };
     const h = line(vin);
-    if (h) { s.model = h[0]; s.series = h[1]; }
+    if (h) { s.model = h[0]; s.series = h[1] || null; }
     // Body 5 = five doors; on SUV-only model lines it is the SUV body, not a hatch (Sorento BL "5", 2026-12-02).
     const suv = !!h && /^(Sorento|Sportage|Santa Fe|Tucson|ix35|Kona|Venue|Seltos)/.test(h[0]);
     // TMAH body H = i30 N Fastback (Pickles TMAHCH… "N Fastback" + catalogue i30 PD N Fastback, Czech-built).
@@ -890,7 +895,7 @@ function koreanDecode(
     if (tr) { s.transmission = tr[0]; s.drive = tr[1]; }
     return {
       segments: [
-        seg(4, 4, vin, "Model line", h ? `${h[0]} (${h[1]})` : null, {
+        seg(4, 4, vin, "Model line", h ? (h[1] ? `${h[0]} (${h[1]})` : h[0]) : null, {
           note: h?.[1].includes("pattern") ? "Identified by matching other Australian VINs; not yet two-sourced." : undefined,
         }),
         seg(5, 5, vin, "Trim / specification", grade, grade ? { note: "A grade band: one letter can cover several adjacent trims." } : { note: "Varies by model and year — not decoded." }),
