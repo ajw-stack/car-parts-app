@@ -14164,5 +14164,59 @@
     "year": 2025,
     "description": "i30 PD N Line 1.5 hatch, Czech-built MY25",
     "user_supplied": false
+  },
+  {
+    "vin": "LSFAM11A0JA043280",
+    "make": "LDV",
+    "source": "carma.com.au/product-detail/631032 'LDV T60 Luxe 4x4'",
+    "model": "T60",
+    "year": 2018,
+    "description": "LDV T60 (round 2026-12-03 no-model gaps)",
+    "user_supplied": false
+  },
+  {
+    "vin": "LSFAM11A5JA108110",
+    "make": "LDV",
+    "source": "volvocarsberwick.com.au used stock 'LDV T60 Pro 2018'",
+    "model": "T60",
+    "year": 2018,
+    "description": "LDV T60 (round 2026-12-03 no-model gaps)",
+    "user_supplied": false
+  },
+  {
+    "vin": "WBAPP16060NM98163",
+    "make": "BMW",
+    "source": "Grays 0001-9058664 'BMW 320d Lifestyle E90'",
+    "model": "3 Series",
+    "year": null,
+    "description": "BMW 3 Series (round 2026-12-03 no-model gaps)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JTEGS52M507021998",
+    "make": "Toyota",
+    "source": "Jags Melbourne '2017 Tarago GLi V6'",
+    "model": "Tarago",
+    "year": 2017,
+    "description": "Toyota Tarago (round 2026-12-03 no-model gaps)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JTEGS54M10A012294",
+    "make": "Toyota",
+    "source": "Grays 0001-10349929 'Tarago Ultima V6' + REC-001296",
+    "model": "Tarago",
+    "year": null,
+    "description": "Toyota Tarago (round 2026-12-03 no-model gaps)",
+    "user_supplied": false
+  },
+  {
+    "vin": "MRHCP36408P061750",
+    "make": "Honda",
+    "source": "tonylahoodmotors.com.au '2008 Honda Accord V6 Luxury'",
+    "model": "Accord",
+    "year": 2008,
+    "description": "Honda Accord (round 2026-12-03 no-model gaps)",
+    "user_supplied": false
   }
 ]

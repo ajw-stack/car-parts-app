@@ -125,7 +125,10 @@ const HONDA: Chassis = {
   // (scratchpad round2/hhk_findings.md).
   RS: ["CR-V", "RS (6th gen)"], RV: ["HR-V", "RV (3rd gen)"],
   CY: ["Accord", "CY (11th gen)"], CV: ["Accord", "CV (10th gen)"], CR: ["Accord", "CR (9th gen)"],
-  CM: ["Accord", "CM (7th gen)"], CD: ["Accord", "CD (5th gen)"],
+  CM: ["Accord", "CM (7th gen)"],
+  // CP = 8th-gen Accord (non-Euro), Thai-built, added 2026-12-03: Tony Lahood Motors MRHCP36408P061750 '2008 Accord V6
+  // Luxury' + machter.com.au fitment (CP2 2.4 K24Z2, CP3 3.5 V6 J35Z2) + Wikibooks Honda.
+  CP: ["Accord", "CP (8th gen)"], CD: ["Accord", "CD (5th gen)"],
   EG: ["Civic", "EG (5th gen)"], EK: ["Civic", "EK (6th gen)"],
 };
 // Honda plant letters (2026-11-09): P = Ayutthaya (Honda City 3A Thai service manual); C = Sayama,

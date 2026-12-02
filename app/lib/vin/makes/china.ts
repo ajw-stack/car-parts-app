@@ -133,6 +133,9 @@ export const mg = chinaRule({ id: "mg", make: "MG", wmis: ["LSJ"], years: [2008,
 
 // ── LDV (SAIC Maxus, WMIs LSF, LSH, LSK) — Code Rule 34C. Group = positions 4–8. ──
 const LDV: Record<string, Group> = {
+  // LSFAM11A = first T60 (SK8C), MY2018 (added 2026-12-03): carma.com.au LSFAM11A0JA043280 'T60 Luxe 4x4' + Volvo Cars
+  // Berwick used stock LSFAM11A5JA108110 'LDV T60 Pro 2018'. Luxe and Pro share '11A', so grade/drive are not in 4–8.
+  LSFAM11A: { model: "T60", series: "SK8C", body: "Ute" },
   LSFAM11C: { model: "T60", body: "Ute", single: true, note: "Seen only on T60 and T60 Max listings echoed by search results." },
   LSFA431J: { model: "D90", body: "SUV" },
   LSFAL11: { model: "Deliver 9", note: "On Deliver 9 recall lists; which Deliver 9 body this family is has not been published." },

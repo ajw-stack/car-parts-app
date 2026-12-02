@@ -103,6 +103,9 @@ const BMW_TYPE: Record<string, [model: string, series: string]> = {
   VA76: ["3 Series", "E90 320i (N46)"],
   "3D36": ["3 Series", "F30 320d (N47)"],
   PN36: ["3 Series", "E90 LCI 320d (N47)"],
+  // PP16 (added 2026-12-03): Grays WBAPP16060NM98163 '320d Lifestyle' + Carbids WBAPP16020NM67976 (N47) + BMW Fanatics
+  // type-code decode 'PP16, 320D (EUR), N47T, prod 2010-10'.
+  PP16: ["3 Series", "E90 LCI 320d (N47)"],
   JU42: ["X5", "X5 (listing; generation unconfirmed)"],
   // Added 2026-12-02 (round 2): each code on a Pickles/Grays listing AND a second source — bmwfans.info (BMW parts-catalogue
   // data, accepted only where its build month matched the listing), the Register of Approved Vehicles (series + kW) or a

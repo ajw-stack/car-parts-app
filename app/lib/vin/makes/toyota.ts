@@ -167,6 +167,10 @@ const TOYOTA_VDS: Record<string, [model: string, series: string]> = {
   LY3FX: ["C-HR", "NGX50R (AWD)"],
   K93BX: ["C-HR", "ZYX10R (hybrid)"],
   GD52M: ["Tarago", "ACR50R (2AZ-FE 2.4)"],
+  // Tarago GSR50R 3.5 V6 (added 2026-12-03): 52 = GLi V6 (karumaautohaus JTEGS52M407013262, Jags Melbourne JTEGS52M507021998,
+  // Carbids JTEGS52M607013800); 54 = Ultima V6 (Grays JTEGS54M10A012294 + recall REC-001296 VIN range JTEGS54M…).
+  GS52M: ["Tarago", "GSR50R (2GR-FE 3.5 V6) GLi"],
+  GS54M: ["Tarago", "GSR50R (2GR-FE 3.5 V6) Ultima"],
 };
 // Pre-2000-format VINs (JT7, MR03x, 6T15x/6T16x): no check digit; positions 6–9 spell the Toyota model code with a letter
 // for the tens (A=10, B=11 … G=16, J=18), e.g. VJ95 = VZJ95, LNG7 = LN167, UNE9 = RZN149. The letter at position 6 is only
