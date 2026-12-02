@@ -151,6 +151,12 @@ const FCA_LINE: Record<string, [make: string, model: string, series: string]> = 
   JW: ["Jeep", "Wrangler Unlimited", "JK"],
   JF: ["Jeep", "Grand Cherokee", "WK2"],
   CA: ["Chrysler", "300", "LX"],
+  // Added 2026-12-02 (NHTSA vPIC + RAV + WL / JL recall lists + Pickles): positions 4–5 "RJ" are shared by WK2 and WL, so
+  // only these position 5–6 pairs are read.
+  JK: ["Jeep", "Grand Cherokee L", "WL (3-row, 7 seats)"],
+  JH: ["Jeep", "Grand Cherokee", "WL (2-row)"],
+  JY: ["Jeep", "Grand Cherokee 4xe", "WL (plug-in hybrid)"],
+  JX: ["Jeep", "Wrangler", "JL"],
 };
 const FCA_PLANT: Record<string, string> = { L: "Toledo, Ohio", C: "Jefferson North, Detroit", H: "Brampton, Ontario" };
 // Added 2026-11-09 from FCA / Chrysler Group NHTSA Part 565 VIN guides (2018 Truck/MPV, 2013 Truck/MPV,
@@ -172,17 +178,59 @@ const FCA_SERIES: Record<string, string> = {
 };
 const FCA_ENGINE: Record<string, Record<string, string>> = {
   JW: { G: "3.6L V6 petrol (Pentastar)" },
+  JK: { G: "3.6L V6 petrol (Pentastar)" }, JH: { G: "3.6L V6 petrol (Pentastar)" },
+  JX: { N: "2.0L turbo petrol", G: "3.6L V6 petrol (Pentastar)" },
   JF: { M: "3.0L V6 turbo diesel (EXF)" },
   CA: { G: "3.6L V6 petrol (Pentastar, ERB)" },
 };
+
+// 1999–2004 Chrysler layout (different from 2011 on): 5 = line, 6 = series / gearbox, 7 = body, 8 = engine.
+// WG = Graz-built RHD export Grand Cherokee: jeepspecs WJ/WG VIN guide + recall REC-000721 (all 1J8G8 / 1J4G8) + vPIC (Graz).
+// XJ = Cherokee RHD export 2000–2001: jeepfan XJ chart + Pickles + vPIC. 1J8G with position 5 M is the KJ Cherokee (not decoded).
+function oldJeep(vin: string) {
+  if (!/^1J[48]/.test(vin)) return null;
+  const y = resolveModelYear(vin[9], 1990, 2006);
+  const s: Partial<VinSummary> = { make: "Jeep", modelYear: y };
+  let line: string | null = null, eng: [string, string, string] | null = null, extra: string | null = null;
+  if (vin[3] === "G" && vin[4] === "8" && y && y >= 1999 && y <= 2004) {
+    Object.assign(s, { model: "Grand Cherokee", series: "WG", drive: "4WD", body: "4-door SUV" });
+    line = "Grand Cherokee WG (right-hand-drive export)";
+    eng = ({ N: ["4.7L V8 petrol", "4.7", "Petrol"], J: ["4.7L V8 petrol (H.O.)", "4.7", "Petrol"], A: ["2.7L turbo diesel", "2.7", "Diesel"] } as Record<string, [string, string, string]>)[vin[7]] ?? null;
+    if (vin[10] === "Y") s.plant = "Graz, Austria (Magna Steyr)";
+  } else if (vin[3] === "F" && vin[4] === "J" && y && y >= 2000 && y <= 2001) {
+    Object.assign(s, { model: "Cherokee", series: "XJ", drive: "4WD", body: "4-door SUV" });
+    line = "Cherokee XJ 4x4 (right-hand-drive export)";
+    if (vin[5] === "B") { s.transmission = "4-speed automatic"; extra = "4-speed automatic"; }
+    eng = vin[7] === "S" ? ["4.0L 6-cyl petrol", "4.0", "Petrol"] : null;
+    if (vin[10] === "L") s.plant = "Toledo, Ohio";
+  } else return null;
+  if (eng) Object.assign(s, { engine: eng[0], engineLitres: eng[1], fuel: eng[2] });
+  return {
+    segments: [
+      seg(5, 5, vin, "Vehicle line", line, { note: "1999–2004 Chrysler layout." }),
+      seg(6, 6, vin, "Series / transmission", extra, extra ? {} : { note: "Not decoded." }),
+      seg(7, 7, vin, "Body", "4-door SUV"),
+      seg(8, 8, vin, "Engine", eng?.[0] ?? null, eng ? {} : { note: "Not yet confirmed." }),
+      seg(10, 10, vin, "Model year", y ? String(y) : null),
+      seg(11, 11, vin, "Assembly plant", s.plant ?? null, s.plant ? {} : { note: "Not yet confirmed." }),
+    ],
+    summary: s,
+  };
+}
 
 export const fcaNorthAmerica: MakeRule = {
   id: "fca-north-america", make: "Jeep", wmis: ["1C4", "1J4", "1J8", "2C3", "1C3", "1C6", "3C4"],
   checkDigit: "yes", modelYear: "yes",
   decode(vin) {
-    const l = FCA_LINE[vin.slice(4, 6)];
+    const old = oldJeep(vin);
+    if (old) return old;
+    const key = vin.slice(4, 6);
+    const l = ["JK", "JH", "JY", "JX"].includes(key) && !vin.startsWith("1C4") ? undefined : FCA_LINE[key];
     const s: Partial<VinSummary> = { make: l?.[0] ?? (vin.startsWith("2C3") || vin.startsWith("1C3") ? "Chrysler" : "Jeep") };
     if (l) { s.model = l[1]; s.series = l[2]; }
+    // Wrangler JL position 7: J = 2-door, M = 4-door Unlimited (Pickles doors + vPIC doors + RAV seats).
+    if (l && key === "JX") { const b = ({ J: "2-door", M: "4-door (Unlimited)" } as Record<string, string>)[vin[6]]; if (b) s.body = b; }
+    if (l && key === "JY") s.fuel = "Plug-in hybrid";
     const plant = FCA_PLANT[vin[10]] ?? null; s.plant = plant;
     const fe = FCA_ENGINE[vin.slice(4, 6)]?.[vin[7]];
     if (fe) { s.engine = fe; s.fuel = /diesel/i.test(fe) ? "Diesel" : "Petrol"; s.engineLitres = fe.slice(0, 3); }

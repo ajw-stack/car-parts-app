@@ -163,7 +163,12 @@ export const bmw: MakeRule = {
 };
 
 // ── Renault (VF1) — positions 4–6 carry the Renault model code. ───────────────────
-const RENAULT: Record<string, [model: string, series: string]> = { RFB: ["Megane", "RFB (Megane IV)"] };
+const RENAULT: Record<string, [model: string, series: string]> = {
+  RFB: ["Megane", "RFB (Megane IV)"],
+  // Added 2026-12-02: VY0 = Koleos H45 (Pickles + Russian dismantler VINs), RZG = Koleos HZG (Pickles + recall REC-005786,
+  // 6,467 VINs all VF1RZG00).
+  VY0: ["Koleos", "H45"], RZG: ["Koleos", "HZG"],
+};
 
 export const renault: MakeRule = {
   id: "renault", make: "Renault", wmis: ["VF1", "VF2"],
@@ -173,7 +178,7 @@ export const renault: MakeRule = {
     const m = RENAULT[vin.slice(3, 6)];
     if (m) { s.model = m[0]; s.series = m[1]; }
     return {
-      segments: [seg(4, 6, vin, "Model code", m ? `${m[0]} (${m[1]})` : null, { note: m ? "Single source (parts catalogue); not yet two-sourced." : undefined })],
+      segments: [seg(4, 6, vin, "Model code", m ? `${m[0]} (${m[1]})` : null, { note: m && vin.slice(3, 6) === "RFB" ? "Single source (parts catalogue); not yet two-sourced." : undefined })],
       summary: s,
     };
   },

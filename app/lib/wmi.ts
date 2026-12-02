@@ -83,7 +83,7 @@ const WMI_MAP: Record<string, string> = {
   WBA: "BMW", WBS: "BMW M",
   WDA: "Daimler", WDB: "Mercedes-Benz", WDC: "DaimlerChrysler",
   WDD: "Mercedes-Benz", WDF: "Mercedes-Benz Commercial",
-  W1N: "Mercedes-Benz SUV",
+  W1N: "Mercedes-Benz SUV", W1K: "Mercedes-Benz",
   WEB: "Evobus (Mercedes-Bus)", WF0: "Ford Germany",
   WJM: "Iveco Magirus", WMA: "MAN Germany",
   WME: "smart", WMW: "MINI", WMX: "Mercedes-AMG",

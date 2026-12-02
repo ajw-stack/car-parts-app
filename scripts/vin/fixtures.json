@@ -13777,5 +13777,365 @@
     "year": 2007,
     "description": "Hyundai Tiburon Petrol; built 2007; compliance 06/2007",
     "user_supplied": false
+  },
+  {
+    "vin": "WAUZZZF82MN019623",
+    "make": "Audi",
+    "source": "automarkets.com.au (seller: collectingcars), https://www.automarkets.com.au/listing/2021-audi-s8-ba89425e-93e4-41ad-9055-e91852044ae8",
+    "model": "A8",
+    "year": 2021,
+    "description": "A8 D5 (F8) -- listing: 2021 Audi S8 - WAUZZZF82MN019623 Canterbury, VIC",
+    "user_supplied": false
+  },
+  {
+    "vin": "WAUZZZFWXT7900930",
+    "make": "Audi",
+    "source": "autosportsgroup.com.au (dealer group), https://autosportsgroup.com.au/867200-1881690-audi-rsetrongt-2026/",
+    "model": "e-tron GT",
+    "year": 2026,
+    "description": "e-tron GT (FW) -- listing: 2026 Audi RS e-tron GT (No Badge) series F83 build 04/2026 MY26",
+    "user_supplied": false
+  },
+  {
+    "vin": "WAUZZZGF3SA081971",
+    "make": "Audi",
+    "source": "autosportsgroup.com.au (dealer group), https://autosportsgroup.com.au/53553-1875160-audi-q6etron-2025/",
+    "model": "Q6 e-tron",
+    "year": 2025,
+    "description": "Q6 e-tron (GF) -- listing: 2025 Audi Q6 e-tron (No Badge) series GF build 07/2025 MY25",
+    "user_supplied": false
+  },
+  {
+    "vin": "WV1ZZZEB4SH025473",
+    "make": "Volkswagen",
+    "source": "autosportsgroup.com.au (dealer group), https://autosportsgroup.com.au/f025473-1632411-volkswagen-idbuzzcargo-2024/",
+    "model": "ID. Buzz Cargo",
+    "year": 2025,
+    "description": "ID. Buzz Cargo (EB) -- listing: 2025 Volkswagen ID. Buzz Cargo BEV550 series EBN build 01/2025 MY25",
+    "user_supplied": false
+  },
+  {
+    "vin": "WV2ZZZ7HZ6H071272",
+    "make": "Volkswagen",
+    "source": "automarkets.com.au (seller: burnsandco), https://www.automarkets.com.au/listing/x-d528d59d-7634-458c-a01c-eea1d4b03f22",
+    "model": "Multivan / Kombi",
+    "year": null,
+    "description": "T5/T6.1 Multivan/Kombi (7H) -- listing: 2008 Volkswagen Kombi Beach Diesel Automatic Van Melbourne, VIC [2026-12-02: listing year 2008 is the import year; VIN year code 6 = 2006 per VW]",
+    "user_supplied": false
+  },
+  {
+    "vin": "WV2ZZZEB2SH053963",
+    "make": "Volkswagen",
+    "source": "autosportsgroup.com.au (dealer group), https://autosportsgroup.com.au/v438628-1688181-volkswagen-idbuzz-2025/",
+    "model": "ID. Buzz",
+    "year": 2025,
+    "description": "ID. Buzz (EB) -- listing: 2025 Volkswagen ID. Buzz GTX series EB build 05/2025 MY25",
+    "user_supplied": false
+  },
+  {
+    "vin": "JN1T33TB6A0001709",
+    "make": "Nissan",
+    "source": "pickles.com.au listing '2023 Nissan X-Trail' https://www.pickles.com.au/used/details/cars/2023-nissan-x-trail/62489680 (listing text: CP: 08/2023,Built: 05/2023,Nissan,X-Trail,Wagon,Automatic,Engine #: 107924C,4 Cyl,Hybrid,43410 (Kms. Showing on Odometer),Colour: Blue,Rego. No: NP(DPC33H), Unr)",
+    "model": "X-Trail",
+    "year": 2023,
+    "description": "Nissan X-Trail Wagon; built 2023-05; compliance 2023-08",
+    "user_supplied": false
+  },
+  {
+    "vin": "JF2SLGKW5TG031961",
+    "make": "Subaru",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-006737 (AU Government recall VIN list REC-006737-VIN-List-1.csv; recall title 'REC-006737 - SUBARU (AUST) PTY LTD - SUBARU SUBARU FORESTER HYBRID AWD 2026')",
+    "model": "Forester",
+    "year": null,
+    "description": "SUBARU SUBARU FORESTER HYBRID AWD 2026 (recall VIN list; build range per recall title 2026-2026; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JM0DY10Y100111787",
+    "make": "Mazda",
+    "source": "grays.com listing '2004 Mazda 2 Neo Man Petrol Hatch' https://www.grays.com/lot/0032-23503070/motor-vehicles-motor-cycles/2004-mazda-2-neo-man-petrol-hatch",
+    "model": "Mazda2",
+    "year": 2004,
+    "description": "Mazda 2 Neo Man Petrol Hatch; built 2004; compliance 11/2004",
+    "user_supplied": false
+  },
+  {
+    "vin": "JSAZCEDS300119632",
+    "make": "Suzuki",
+    "source": "pickles.com.au listing '2024 Suzuki Swift' https://www.pickles.com.au/used/details/cars/2024-suzuki-swift/62454470 (listing text: CP: 06/2024,Built: 03/2024,Suzuki,Swift,Hatchback,Automatic,Petrol,13712 (Kms. Showing on Odometer),Colour: White,Rego. No: 2AJ2ZC VIC,VIN: JSAZCEDS300119632,So)",
+    "model": "Swift",
+    "year": 2024,
+    "description": "Suzuki Swift Hatchback; built 2024-03; compliance 2024-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "SJNTAAJ12A1144719",
+    "make": "Nissan",
+    "source": "pickles.com.au listing '2023 Nissan QASHQAI' https://www.pickles.com.au/used/details/cars/2023-nissan-qashqai/62478914 (listing text: CP: 01/2023,Built: 07/2022,Nissan,QASHQAI,J12 MY23 ST-L,Wagon,5 seats,5 doors,Constantly Variable Transmission,Engine #: HR13473172A,1.3 Ltr,4 Cyl,Petrol - Prem)",
+    "model": "QASHQAI",
+    "year": 2022,
+    "description": "Nissan QASHQAI J12 MY23 ST-L; built 2022-07; compliance 2023-01",
+    "user_supplied": false
+  },
+  {
+    "vin": "SJNTAAJ12A1347559",
+    "make": "Nissan",
+    "source": "pickles.com.au listing '2023 Nissan QASHQAI' https://www.pickles.com.au/used/details/cars/2023-nissan-qashqai/62482430 (listing text: CP: 11/2023,Built: 09/2023,Nissan,QASHQAI,J12 MY23 ST+,Wagon,5 seats,5 doors,Constantly Variable Transmission,Engine #: HR13DDT622138A,1.3 Ltr,4 Cyl,Petrol - Pr)",
+    "model": "QASHQAI",
+    "year": 2023,
+    "description": "Nissan QASHQAI J12 MY23 ST+; built 2023-09; compliance 2023-11",
+    "user_supplied": false
+  },
+  {
+    "vin": "SJNTAAJ12A1465575",
+    "make": "Nissan",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-006308 (AU Government recall VIN list REC-006308-VIN-List-1.csv; recall title 'REC-006308 - NISSAN MOTOR CO. (AUSTRALIA) PTY. LTD. - NISSAN J12 Qashqai 2022 - 2024')",
+    "model": "Qashqai",
+    "year": null,
+    "description": "NISSAN J12 Qashqai 2022 - 2024 (recall VIN list; build range per recall title 2022-2024; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "1J8G858N74Y151728",
+    "make": "Jeep",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-000721 (AU Government recall VIN list REC-000721-VIN-List-1.csv; recall title 'REC-000721 - Chrysler Australia Pty Ltd - JEEP Grand Cherokee (WG) 2000 - 2004')",
+    "model": "Grand Cherokee",
+    "year": null,
+    "description": "JEEP Grand Cherokee (WG) 2000 - 2004 (recall VIN list; build range per recall title 2000-2004; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "1C4RJKNG7P8726178",
+    "make": "Jeep",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-005696 (AU Government recall VIN list REC-005696-VIN-List-1.csv; recall title 'REC-005696 - STELLANTIS (AUSTRALIA AND NEW ZEALAND) PTY LTD - JEEP WL Grand Cherokee 2021 - 2023')",
+    "model": "Grand Cherokee",
+    "year": null,
+    "description": "JEEP WL Grand Cherokee 2021 - 2023 (recall VIN list; build range per recall title 2021-2023; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JN1BCAN15A0544551",
+    "make": "Nissan",
+    "source": "pickles.com.au listing '1999 Nissan Pulsar' https://www.pickles.com.au/used/details/cars/1999-nissan-pulsar/62388073 (listing text: CP: 10/1999,Nissan,Pulsar,N15 S2 LX,Sedan,4 doors,Automatic,Engine #: GA16111733C,1.6 Ltr,4 Cyl,Petrol - Unleaded ULP,Multi-Point Injection,4 Gears,Odometer not)",
+    "model": "Pulsar",
+    "year": 1999,
+    "description": "Nissan Pulsar N15 S2 LX; compliance 1999-10",
+    "user_supplied": false
+  },
+  {
+    "vin": "JM0DM2W7A00257952",
+    "make": "Mazda",
+    "source": "pickles.com.au listing '2024 Mazda CX-30' https://www.pickles.com.au/used/details/cars/2024-mazda-cx-30/62484559 (listing text: CP: 06/2024,Built: 05/2024,Mazda,CX-30,DM2W7A G20 Evolve,Wagon,5 seats,5 doors,Sports Automatic,Engine #: PE21992074,2 Ltr,4 Cyl,Petrol,Direct Injection,6 Gears)",
+    "model": "CX-30",
+    "year": 2024,
+    "description": "Mazda CX-30 DM2W7A G20 Evolve; built 2024-05; compliance 2024-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "JM0DM2W7A00221587",
+    "make": "Mazda",
+    "source": "pickles.com.au listing '2023 Mazda CX-30' https://www.pickles.com.au/used/details/cars/2023-mazda-cx-30/62421167 (listing text: CP: 04/2023,Built: 04/2023,Mazda,CX-30,DM2W7A G20 Evolve,Wagon,5 seats,5 doors,Sports Automatic,Engine #: PE21848189,2 Ltr,4 Cyl,Petrol,Direct Injection,6 Gears)",
+    "model": "CX-30",
+    "year": 2023,
+    "description": "Mazda CX-30 DM2W7A G20 Evolve; built 2023-04; compliance 2023-04",
+    "user_supplied": false
+  },
+  {
+    "vin": "W1K2060422R035425",
+    "make": "Mercedes-Benz",
+    "source": "pickles.com.au listing '2022 Mercedes-Benz C-Class' https://www.pickles.com.au/used/details/cars/2022-mercedes-benz-c-class/62490073 (listing text: CP: 10/2022,Built: 03/2022,Mercedes-Benz,C-Class,W206 C200,Sedan,4 doors,Sports Automatic,Engine #: 254915V0031280,1.5 Ltr,4 Cyl,Petrol - Premium ULP,Direct Inj)",
+    "model": "C-Class",
+    "year": 2022,
+    "description": "Mercedes-Benz C-Class W206 C200; built 2022-03; compliance 2022-10",
+    "user_supplied": false
+  },
+  {
+    "vin": "W1K2060422R041431",
+    "make": "Mercedes-Benz",
+    "source": "pickles.com.au listing '2022 Mercedes-Benz C-Class' https://www.pickles.com.au/used/details/cars/2022-mercedes-benz-c-class/62424837 (listing text: CP: 06/2022,Built: 03/2022,Mercedes-Benz,C-Class,W206 C200,Sedan,4 doors,Sports Automatic,Engine #: 254915V0057341,1.5 Ltr,4 Cyl,Petrol - Premium ULP,Direct Inj)",
+    "model": "C-Class",
+    "year": 2022,
+    "description": "Mercedes-Benz C-Class W206 C200; built 2022-03; compliance 2022-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "LGWFFVA5XSH852481",
+    "make": "GWM",
+    "source": "pickles.com.au listing '2026 GWM Haval H6' https://www.pickles.com.au/used/details/cars/2026-gwm-haval-h6/62449868 (listing text: CP: 02/2026,Built: 12/2025,GWM,Haval H6,B01 Ultra PHEV,Wagon,5 doors,Constantly Variable Transmission,Engine #: 2538A560788,1.5 Ltr,4 Cyl,Petrol - Unleaded ULP,)",
+    "model": "Haval H6",
+    "year": 2025,
+    "description": "GWM Haval H6 B01 Ultra PHEV; built 2025-12; compliance 2026-02",
+    "user_supplied": false
+  },
+  {
+    "vin": "JSAGJB74V00107591",
+    "make": "Suzuki",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-001621 (AU Government recall VIN list REC-001621-VIN-List-1.xlsx; recall title 'REC-001621 - Suzuki Australia Pty Ltd - SUZUKI JIMNY 2018')",
+    "model": "Jimny",
+    "year": null,
+    "description": "SUZUKI JIMNY 2018 (recall VIN list; build range per recall title 2018-2018; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JSAGJB74V00170071",
+    "make": "Suzuki",
+    "source": "pickles.com.au listing '2021 Suzuki Jimny' https://www.pickles.com.au/used/details/cars/2021-suzuki-jimny/62472524 (listing text: CP: 06/2021,Built: 04/2021,Suzuki,Jimny,JB74,Hardtop,4 seats,3 doors,Automatic,Engine #: K15B1133165,1.5 Ltr,4 Cyl,Petrol - Unleaded ULP,Multi-Point Injection,4)",
+    "model": "Jimny",
+    "year": 2021,
+    "description": "Suzuki Jimny JB74; built 2021-04; compliance 2021-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "JSAGJB74V00147430",
+    "make": "Suzuki",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-001611 (AU Government recall VIN list REC-001611-VIN-List-1.xlsx; recall title 'REC-001611 - Suzuki Australia Pty Ltd - SUZUKI JIMNY 2020 - 2021')",
+    "model": "Jimny",
+    "year": null,
+    "description": "SUZUKI JIMNY 2020 - 2021 (recall VIN list; build range per recall title 2020-2021; trim/year not stated per VIN)",
+    "user_supplied": false
+  },
+  {
+    "vin": "MNTFBAC11A0022557",
+    "make": "Nissan",
+    "source": "pickles.com.au listing '2012 Nissan Tiida' https://www.pickles.com.au/used/details/cars/2012-nissan-tiida/62479733 (listing text: CP: 03/2012,Built: 02/2012,Nissan,Tiida,C11 S3 ST,Hatchback,5 doors,Automatic,Engine #: MR18083801R,1.8 Ltr,4 Cyl,Petrol - Unleaded ULP,Multi-Point Injection,4 )",
+    "model": "Tiida",
+    "year": 2012,
+    "description": "Nissan Tiida C11 S3 ST; built 2012-02; compliance 2012-03",
+    "user_supplied": false
+  },
+  {
+    "vin": "MNTFBAC11A0008737",
+    "make": "Nissan",
+    "source": "pickles.com.au listing '2008 Nissan Tiida' https://www.pickles.com.au/used/details/cars/2008-nissan-tiida/62492695 (listing text: CP: 04/2008,Nissan,Tiida,C11 MY07 ST,Hatchback,5 doors,Automatic,Engine #: MR18028231R,1.8 Ltr,4 Cyl,Petrol - Unleaded ULP,Multi-Point Injection,4 Gears,179509 )",
+    "model": "Tiida",
+    "year": 2008,
+    "description": "Nissan Tiida C11 MY07 ST; compliance 2008-04",
+    "user_supplied": false
+  },
+  {
+    "vin": "YV1DZ8256C2326986",
+    "make": "Volvo",
+    "source": "pickles.com.au listing '2012 Volvo XC60' https://www.pickles.com.au/used/details/cars/2012-volvo-xc60/62460639 (listing text: CP: 06/2012,Built: 03/2012,Volvo,XC60,DZ MY12 D5 R-Design,Wagon,5 doors,Sports Automatic,Engine #: 1135504,2.4 Ltr,5 Cyl,Diesel,Direct Injection,6 Gears,187165 )",
+    "model": "XC60",
+    "year": 2012,
+    "description": "Volvo XC60 DZ MY12 D5 R-Design; built 2012-03; compliance 2012-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "1C4PJXJN3SW588555",
+    "make": "Jeep",
+    "source": "pickles.com.au listing '2025 Jeep Wrangler' https://www.pickles.com.au/used/details/cars/2025-jeep-wrangler/62444810 (listing text: CP: 08/2025,Built: 03/2025,Jeep,Wrangler,JL MY25 Rubicon,Hardtop,2 doors,Automatic,Engine #: NSW588555,2 Ltr,4 Cyl,Petrol - Premium ULP,Multi-Point Injection,8 )",
+    "model": "Wrangler",
+    "year": 2025,
+    "description": "Jeep Wrangler JL MY25 Rubicon; built 2025-03; compliance 2025-08",
+    "user_supplied": false
+  },
+  {
+    "vin": "1C4HJXMG3PW660654",
+    "make": "Jeep",
+    "source": "pickles.com.au listing '2023 Jeep Wrangler' https://www.pickles.com.au/used/details/cars/2023-jeep-wrangler/62460496 (listing text: CP: 07/2023,Built: 03/2023,Jeep,Wrangler,JL MY23 Unlimited Rubicon,Hardtop,4 doors,Automatic,Engine #: GPW660654,3.6 Ltr,6 Cyl,Petrol - Unleaded ULP,Multi-Point)",
+    "model": "Wrangler",
+    "year": 2023,
+    "description": "Jeep Wrangler JL MY23 Unlimited Rubicon; built 2023-03; compliance 2023-07",
+    "user_supplied": false
+  },
+  {
+    "vin": "LSJW94U99RG032903",
+    "make": "MG",
+    "source": "pickles.com.au listing '2024 MG HS' https://www.pickles.com.au/used/details/cars/2024-mg-hs/62466591 (listing text: CP: 12/2024,Built: 05/2024,MG,HS,Wagon,4 Cyl,Petrol,27355 (Kms. Showing on Odometer),Colour: Black,Rego. No: 016MA5 NSW,VIN: LSJW94U99RG032903,Serial No: Y,Sold)",
+    "model": "HS",
+    "year": 2024,
+    "description": "MG HS Wagon; built 2024-05; compliance 2024-12",
+    "user_supplied": false
+  },
+  {
+    "vin": "WF0EXXTTFE5U47815",
+    "make": "Ford",
+    "source": "pickles.com.au listing '2005 Ford Transit' https://www.pickles.com.au/used/details/cars/2005-ford-transit/62430578 (listing text: CP: 04/2005,Built: 04/2005,Ford,Transit,VJ,Bus,3 seats,5 doors,Seq. Manual Auto-Single Clutch,Engine #: DOFA5U47815,2.4 Ltr,4 Cyl,Diesel,Multi-Point Injection,5)",
+    "model": "Transit",
+    "year": 2005,
+    "description": "Ford Transit VJ; built 2005-04; compliance 2005-04",
+    "user_supplied": false
+  },
+  {
+    "vin": "WF0EXXGBFE2B31648",
+    "make": "Ford",
+    "source": "pickles.com.au listing '2002 Ford Transit' https://www.pickles.com.au/used/details/cars/2002-ford-transit/62431178 (listing text: CP: 11/2002,Ford,Transit,Bus,12 seats,Manual,4 Cyl,5 Gears,189347 (Kms. Showing on Odometer),Colour: White,Unregistered NSW,VIN: WF0EXXGBFE2B31648,Sold with No )",
+    "model": "Transit",
+    "year": 2002,
+    "description": "Ford Transit Bus; compliance 2002-11",
+    "user_supplied": false
+  },
+  {
+    "vin": "WF0DXXTTFDCT24606",
+    "make": "Ford",
+    "source": "pickles.com.au listing '2013 Ford Transit' https://www.pickles.com.au/used/details/cars/2013-ford-transit/62407223 (listing text: CP: 02/2013,Built: 01/2013,Ford,Transit,VM MY13,Bus,12 seats,5 doors,Manual,Engine #: CVRDCT24606,2.2 Ltr,4 Cyl,Diesel,Direct Injection,6 Gears,173084 (Kms. Sho)",
+    "model": "Transit",
+    "year": 2013,
+    "description": "Ford Transit VM MY13; built 2013-01; compliance 2013-02",
+    "user_supplied": false
+  },
+  {
+    "vin": "JM0KG2WLA00405786",
+    "make": "Mazda",
+    "source": "pickles.com.au listing '2023 Mazda CX-8' https://www.pickles.com.au/used/details/cars/2023-mazda-cx-8/62380343 (listing text: CP: 11/2023,Built: 11/2023,Mazda,CX-8,KG2WLA G25 Sport,Wagon,7 seats,5 doors,Sports Automatic,Engine #: PY22254095,2.5 Ltr,4 Cyl,Petrol - Unleaded ULP,Direct In)",
+    "model": "CX-8",
+    "year": 2023,
+    "description": "Mazda CX-8 KG2WLA G25 Sport; built 2023-11; compliance 2023-11",
+    "user_supplied": false
+  },
+  {
+    "vin": "JM0KG2WLA00352728",
+    "make": "Mazda",
+    "source": "pickles.com.au listing '2021 Mazda CX-8' https://www.pickles.com.au/used/details/cars/2021-mazda-cx-8/62211763 (listing text: CP: 05/2021,Mazda,CX-8,KG2WLA Touring,Wagon,5 doors,Sports Automatic,Engine #: PY31310999,2.5 Ltr,4 Cyl,Petrol - Unleaded ULP,Direct Injection,6 Gears,Odometer )",
+    "model": "CX-8",
+    "year": 2021,
+    "description": "Mazda CX-8 KG2WLA Touring; compliance 2021-05",
+    "user_supplied": false
+  },
+  {
+    "vin": "VF1VY0C0VFC561756",
+    "make": "Renault",
+    "source": "pickles.com.au listing '2015 Renault Koleos' https://www.pickles.com.au/used/details/cars/2015-renault-koleos/62444946 (listing text: CP: 06/2015,Built: 04/2015,Renault,Koleos,H45 PHASE III MY15 Bose Premium,Wagon,5 seats,5 doors,Constantly Variable Transmission,Engine #: 2TRA703F026628,2.5 Lt)",
+    "model": "Koleos",
+    "year": 2015,
+    "description": "Renault Koleos H45 PHASE III MY15 Bose Premium; built 2015-04; compliance 2015-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "VF1VY0C0VBC353608",
+    "make": "Renault",
+    "source": "pickles.com.au listing '2011 Renault Koleos' https://www.pickles.com.au/used/details/cars/2011-renault-koleos/62492903 (listing text: CP: 06/2011,Built: 01/2011,Renault,Koleos,H45 MY11 Dynamique,Wagon,5 doors,Constantly Variable Transmission,Engine #: P062301,2.5 Ltr,4 Cyl,Petrol - Premium ULP)",
+    "model": "Koleos",
+    "year": 2011,
+    "description": "Renault Koleos H45 MY11 Dynamique; built 2011-01; compliance 2011-06",
+    "user_supplied": false
+  },
+  {
+    "vin": "VF1RZG003H0271540",
+    "make": "Renault",
+    "source": "pickles.com.au listing '2018 Renault Koleos' https://www.pickles.com.au/used/details/cars/2018-renault-koleos/62459151 (listing text: CP: 01/2018,Renault,Koleos,HZG Zen,Wagon,5 doors,Constantly Variable Transmission,Engine #: F018699,2.5 Ltr,4 Cyl,Petrol,Multi-Point Injection,1 Gears,234356 (K)",
+    "model": "Koleos",
+    "year": 2018,
+    "description": "Renault Koleos HZG Zen; compliance 2018-01",
+    "user_supplied": false
+  },
+  {
+    "vin": "1J4FJB8S21L527900",
+    "make": "Jeep",
+    "source": "pickles.com.au listing '2001 Jeep Cherokee' https://www.pickles.com.au/used/details/cars/2001-jeep-cherokee/62466114 (listing text: CP: 07/2001,Jeep,Cherokee,Wagon,Automatic,Engine #: 1L527900,6 Cyl,Petrol,Odometer not visible,Colour: Black,Rego. No: NP(DO49WV), Unregistered NSW,VIN: 1J4FJB8)",
+    "model": "Cherokee",
+    "year": 2001,
+    "description": "Jeep Cherokee Wagon; compliance 2001-07",
+    "user_supplied": false
+  },
+  {
+    "vin": "SALYA2AY9RA372551",
+    "make": "Land Rover",
+    "source": "https://www.vehiclerecalls.gov.au/recalls/rec-005802 (AU Government recall VIN list REC-005802-VIN-List-1.csv; recall title 'REC-005802 - JAGUAR LAND ROVER AUSTRALIA PTY LTD - LAND ROVER RANGE ROVER VELAR AND DEFENDER 2022 - 2023')",
+    "model": "Range Rover Velar",
+    "year": null,
+    "description": "LAND ROVER RANGE ROVER VELAR AND DEFENDER 2022 - 2023 (recall VIN list; build range per recall title 2022-2023; trim/year not stated per VIN) [2026-12-02: listing said Defender; SALYA = Velar per Pickles x9 + Velar-only recall + RAV; Defenders are SALEA]",
+    "user_supplied": false
   }
 ]

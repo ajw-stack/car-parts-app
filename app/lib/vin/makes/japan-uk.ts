@@ -45,7 +45,7 @@ const SUBARU: Chassis = {
   GJ: ["Impreza", "GJ (4th gen sedan)"], GP: ["XV / Impreza", "GP (4th gen hatch / XV)"],
   GK: ["Impreza", "GK (5th gen sedan)"], GT: ["XV / Impreza", "GT (5th gen hatch / XV)"],
   VA: ["WRX", "VA"], VB: ["WRX", "VB"],
-  SF: ["Forester", "SF"], SG: ["Forester", "SG"], SH: ["Forester", "SH"], SJ: ["Forester", "SJ"], SK: ["Forester", "SK"],
+  SF: ["Forester", "SF"], SG: ["Forester", "SG"], SH: ["Forester", "SH"], SJ: ["Forester", "SJ"], SK: ["Forester", "SK"], SL: ["Forester", "SL (6th gen, AU S6)"],
   BD: ["Liberty", "BD (2nd gen sedan)"], BG: ["Liberty / Outback", "BG (2nd gen wagon)"],
   BE: ["Liberty", "BE (3rd gen sedan)"], BH: ["Liberty / Outback", "BH (3rd gen wagon)"],
   BL: ["Liberty", "BL (4th gen sedan)"], BP: ["Liberty / Outback", "BP (4th gen wagon)"],
@@ -61,6 +61,9 @@ const SUBARU: Chassis = {
 // variant pairs (CarsGuide, Cars24, Grays). Position 6 means different engines on different
 // chassis, so it is keyed by chassis. Only codes with two agreeing sources are listed.
 const SUBARU_ENGINE: Record<string, Record<string, string>> = {
+  // Forester SL (2025 on): 9 = 2.5 petrol (Pickles ×4 + RAV "ICE - Petrol" 136 kW); G = petrol hybrid (recall REC-006737
+  // "Forester Hybrid" + RAV "HEV - Petrol" 121 kW; displacement not two-sourced) — added 2026-12-02.
+  SL: { "9": "2.5L petrol", G: "Petrol hybrid" },
   GC: { "8": "2.0L petrol (EJ20)" },
   GD: { "9": "2.0L petrol", A: "2.0L turbo petrol (WRX)", B: "2.0L turbo petrol (WRX STI)", E: "2.5L petrol (RS)" },
   GG: { "9": "2.0L petrol", A: "2.0L turbo petrol (WRX)", B: "2.0L turbo petrol (WRX STI)", E: "2.5L petrol (RS)" },
@@ -206,7 +209,8 @@ function hondaDetail(vin: string, s: Partial<VinSummary>): VinSegment[] {
 const LAND_ROVER: Chassis = {
   CA: ["Discovery Sport", "L550"], RA: ["Discovery", "L462"], LA: ["Discovery", "L319 (Discovery 3/4)"],
   WA: ["Range Rover Sport", "L494"], LS: ["Range Rover Sport", "L320"],
-  VA: ["Range Rover Evoque", "L538"], GA: ["Range Rover", "L405"], ZA: ["Range Rover Velar", "L560"],
+  VA: ["Range Rover Evoque", "L538"], GA: ["Range Rover", "L405"], ZA: ["Range Rover Evoque", "L551"],   // corrected 2026-12-02 (was Velar): Pickles L551 listings + Evoque-only recalls REC-001174 / REC-001656
+  YA: ["Range Rover Velar", "L560"],   // Pickles ×9 + Velar-only recall + RAV
   FA: ["Freelander 2", "L359"], LD: ["Defender", "Classic 90/110"],
   // Added 2026-11-22 (Pickles listings + Register of Approved Vehicles).
   EA: ["Defender", "L663"], "1A": ["Range Rover Sport", "L461"],

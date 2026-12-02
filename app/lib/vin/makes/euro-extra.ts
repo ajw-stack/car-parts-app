@@ -132,6 +132,7 @@ const VOLVO_MODEL: Record<string, VModel[]> = {
     { model: "V40", series: "Second generation (2013–2019)", years: [2013, 2020], note: "AU REC-001436 (V40-only list) + epicvin V40 VIN" },
   ],
   // Newer letters: [AU] single-model recall lists + [CBT] VIN records.
+  D: [{ model: "XC60", series: "First generation (DZ)", years: [2009, 2017], note: "AU REC-001452 (XC60-only list, 712 VINs all YV1DZ) + Pickles DZ listings (2026-12-02)" }],
   U: [{ model: "XC60", series: "Second generation (2017 on)", years: [2017, NOW], note: "AU REC-001437 (XC60-only list) + carsbat/easyauto123 XC60 VINs" }],
   X: [{ model: "XC40", series: "XC40 (2018 on)", years: [2018, NOW], note: "AU REC-001441, REC-005877 (XC40-only lists) + carsbat XC40 VIN" }],
   "2": [{ model: "EX30", series: "EX30 (2024 on)", years: [2023, NOW], note: "AU REC-005968, REC-006524, REC-006551 (EX30-only lists) + carsbat EX30 VINs" }],

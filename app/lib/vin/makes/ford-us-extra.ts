@@ -404,6 +404,12 @@ export const fordEurope: MakeRule = {
       if (blk.body4) { const b = blk.body4[vin[3]]; if (b) { model = blk.model; series = b; } }
       else { model = blk.model; series = blk.series?.(y) ?? null; }
     }
+    // Transit (VH / VJ / VM, to 2013): position 9 F = Transit in Ford's VM workshop manual ("Model Range: F Transit");
+    // blocks TTF (Turkey) and GBF (Germany) on Pickles listings. Body D = bus, N = dual-cab chassis, X = van (manual + Pickles).
+    if (!model && (vin.slice(6, 9) === "TTF" || vin.slice(6, 9) === "GBF")) {
+      model = "Transit";
+      body = ({ D: "Bus", N: "Cab chassis (dual cab)", X: "Van" } as Record<string, string>)[vin[3]] ?? null; if (body) s.body = body;
+    }
     // Transit Custom (Ford Otosan, block TTG) — body letters Y and Z only appear on Transit Custom listings.
     if (!model && vin.slice(6, 9) === "TTG" && (vin[3] === "Y" || vin[3] === "Z")) { model = "Transit Custom"; series = "VN"; }
     if (model) s.model = model; if (series) s.series = series;

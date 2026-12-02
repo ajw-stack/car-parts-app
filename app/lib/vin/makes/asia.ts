@@ -26,6 +26,8 @@ const MAZDA: Record<string, Hit> = {
   ER: ["CX-7", "ER"],   // added 2026-11-22 (Pickles + autotrader)
   TB: ["CX-9", "TB"], TC: ["CX-9", "TC"], CU: ["Tribute", "CU"],
   NA: ["MX-5", "NA"], NB: ["MX-5", "NB"], NC: ["MX-5", "NC"], ND: ["MX-5", "ND"],
+  // Added 2026-12-02 (round 2): Pickles model codes + RAV ("CX-30A", "CX-8A") + Machter fitment (DY).
+  DM: ["CX-30", "DM"], KG: ["CX-8", "KG"], DY: ["Mazda2", "DY"],
   UR: ["BT-50", "UR"], UN: ["Bravo / BT-50", "UN — sold as the Bravo until late 2006, then the BT-50 (build date decides)"],
 };
 
@@ -41,7 +43,7 @@ const MAZDA: Record<string, Hit> = {
 // 8 = engine. Older carlines (KE, GJ, GL, BM, BN) use digit codes with the engine in 8.
 // Held back (single source): older-layout 3 = 2.5; S = 1.5 diesel; A = 1.5 petrol; H/S body;
 // position 9 transmission; plant letters; BT-50.
-const MAZDA_NEW_LAYOUT = new Set(["KF", "TC", "DK", "BP", "ND", "DJ", "DL"]);
+const MAZDA_NEW_LAYOUT = new Set(["KF", "TC", "DK", "BP", "ND", "DJ", "DL", "DM", "KG"]);
 const MAZDA_OLD_LAYOUT = new Set(["KE", "GJ", "GL", "BM", "BN"]);
 const MAZDA_DRIVE: Record<string, string> = { "2": "2WD", "4": "AWD" };
 const MAZDA_BODY: Record<string, string> = { W: "Wagon / SUV", H: "Hatch", S: "Sedan" };   // H/S added 2026-11-09 (recall lists + Cars4Us door counts)
@@ -85,6 +87,7 @@ const MAZDA_OLD_EXTRA: Record<string, Record<string, { name: string; litres: str
   GG: { "3": { name: "2.3L petrol (L3; the MPS 2.3 turbo is not ruled out — check)", litres: "2.3", fuel: "Petrol" } },
   GY: { "3": { name: "2.3L petrol (L3)", litres: "2.3", fuel: "Petrol" } },
   DE: { Y: { name: "1.5L petrol (ZY)", litres: "1.5", fuel: "Petrol" } },
+  DY: { Y: { name: "1.5L petrol (ZY)", litres: "1.5", fuel: "Petrol" } },
   BL: { F: { name: "2.0L petrol (LF)", litres: "2.0", fuel: "Petrol" }, L: { name: "2.5L petrol (L5)", litres: "2.5", fuel: "Petrol" } },
   ER: { "3": { name: "2.3L turbo petrol (L3, 4x4)", litres: "2.3", fuel: "Petrol" }, L: { name: "2.5L petrol (L5, FWD Classic)", litres: "2.5", fuel: "Petrol" } },
 };
@@ -443,6 +446,8 @@ const NISSAN: Record<string, Hit> = {
   N16: ["Pulsar", "N16"], C12: ["Pulsar", "C12"], B17: ["Pulsar", "B17"], K12: ["Micra", "K12"], K13: ["Micra", "K13"],
   L33: ["Altima", "L33"], Z33: ["350Z", "Z33"], Z34: ["370Z", "Z34"], Z50: ["Murano", "Z50"], Z51: ["Murano", "Z51"],
   F15: ["Juke", "F15"],
+  // Added 2026-12-02 (round 2): Pickles + RAV / recall lists (Qashqai J12), MMM Auto Centre (Tiida C11, Pulsar N15).
+  J12: ["Qashqai", "J12"], C11: ["Tiida", "C11"], N15: ["Pulsar", "N15"],
 };
 
 // Nissan international layout (added 2026-11-09): 4 body, 5 engine (meaningful only within one
@@ -485,6 +490,8 @@ const NISSAN_GROUP: Record<string, NV> = {
   "B17:BCA": { body: "Sedan", engine: "1.6L turbo petrol (MR16DDT)", litres: "1.6", fuel: "Petrol" },
   // Altima L33 BCA: sedan 2.5 QR25DE CVT FWD (Auto Xchange WA listing MNTBCAL33A0000597 + Machter fitment).
   "L33:BCA": { body: "Sedan", engine: "2.5L petrol (QR25DE), CVT", litres: "2.5", fuel: "Petrol", drive: "2WD" },
+  "J12:TAA": { body: "Wagon", engine: "1.3L turbo petrol (HR13DDT), CVT", litres: "1.3", fuel: "Petrol" },
+  "J12:TBA": { body: "Wagon", engine: "e-POWER (petrol series hybrid)", fuel: "Hybrid" },
   "K13:FBU": { body: "Hatch", engine: "1.2L petrol (HR12DE)", litres: "1.2", fuel: "Petrol" },
   "K13:FAU": { body: "Hatch", engine: "1.5L petrol (HR15DE)", litres: "1.5", fuel: "Petrol" },
 };
@@ -522,6 +529,24 @@ export const nissan: MakeRule = {
   checkDigit: "no", modelYear: "no",
   decode(vin) {
     const s: Partial<VinSummary> = { make: "Nissan" };
+    // X-Trail T33 (2022 on) moved to a new layout: chassis code in 4–6, variant in 7–8, a real check digit in 9.
+    // TB = e-POWER (Pickles + recall REC-006653, 13,794 VINs all JN1T33TB); JE/TD/TE = 2.5 petrol (Pickles + RAV).
+    if (vin.slice(3, 6) === "T33") {
+      Object.assign(s, { model: "X-Trail", series: "T33", body: "Wagon" });
+      const v = vin.slice(6, 8);
+      const e = v === "TB" ? { engine: "e-POWER (1.5 turbo petrol series hybrid)", fuel: "Hybrid" }
+        : ["JE", "TD", "TE"].includes(v) ? { engine: "2.5L petrol (PR25DD), CVT", engineLitres: "2.5", fuel: "Petrol" } : null;
+      if (e) Object.assign(s, e);
+      return {
+        segments: [
+          seg(4, 6, vin, "Chassis code (model / generation)", "X-Trail (T33)", { note: "From the T33 Nissan moved the chassis code to positions 4–6." }),
+          seg(7, 8, vin, "Variant", e?.engine ?? null, e ? {} : { note: "Not yet confirmed." }),
+          seg(10, 10, vin, "Model year", null, { status: "filler", note: "Fixed A on Australian-delivered Nissans — not a year." }),
+          seg(11, 11, vin, "Market code", null, { status: "filler", note: "Part of Nissan's market-destination code, not a plant." }),
+        ],
+        summary: s,
+      };
+    }
     const h = NISSAN[vin.slice(6, 9)];
     if (h) { s.model = h[0]; s.series = h[1]; }
     const v = nissanVariant(vin);
@@ -570,6 +595,9 @@ export const nissanUS: MakeRule = {
 const SUZUKI: Record<string, Hit> = {
   AZC: ["Swift", "AZ"], FZC: ["Swift", "FZ"], EZC: ["Swift", "EZ"], FJB: ["Jimny", "JB43 (Jimny / Sierra)"],
   JJC74: ["Jimny XL", "JC74 (5-door)"], JTA: ["Grand Vitara", "JT"], JTD: ["Grand Vitara", "JT"], ETD: ["Vitara", "ET"],
+  // Added 2026-12-02: GJB74 = Jimny JB74 (Pickles + 8 Jimny recall lists); ZCEDS = Swift 4th gen "UZ" (Pickles + RAV
+  // "UZ" + ANCAP), which carries a real check digit.
+  GJB74: ["Jimny", "JB74"], ZCEDS: ["Swift", "UZ (4th gen)"],
   EGC: ["Baleno", "EG"], EWB: ["Baleno", "EW"], LYD: ["Vitara", "LY"], JYA: ["S-Cross", "JY"], JYB: ["S-Cross", "JY"],
 };
 

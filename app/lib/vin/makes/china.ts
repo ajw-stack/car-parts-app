@@ -114,6 +114,8 @@ const MG: Record<string, Group> = {
   // Added 2026-11-09 from cars24.com.au listings (VIN + variant), one source each.
   LSJA36: { model: "MG5", body: "Sedan", single: true },
   LSJWS4: { model: "ZS", series: "2025 on", body: "SUV", single: true },
+  // Added 2026-12-02: Pickles + RAV "AS33" + carsales "Generation Name AS33".
+  LSJW94: { model: "HS", series: "2nd generation (AS33, 2024 on)", body: "SUV" },
   LSJWC4: { model: "QS", body: "SUV", single: true },
 };
 // MG position 7 = powertrain class (added 2026-11-09). Sources: Chinese MIIT type-approval filings
@@ -167,6 +169,8 @@ const GWM: Record<string, Group> = {
   LGWEF6A5: { model: "Haval H6", drive: "2WD", engine: "2.0 turbo petrol", body: "SUV", note: "Includes the H6 GT." },
   LGWEFUA5: { model: "Haval H6", series: "H6 Hybrid", drive: "2WD", fuel: "Hybrid", body: "SUV", single: true },
   LGWFF6A5: { model: "Haval H6", drive: "AWD", engine: "2.0 turbo petrol", body: "SUV", single: true },
+  // Added 2026-12-02: Pickles "B01 Ultra PHEV" + RAV "B01" (268 kW) + carsales; drive not proven.
+  LGWFFVA5: { model: "Haval H6", series: "H6 PHEV (B01)", fuel: "Plug-in hybrid", body: "SUV" },
   LGWFF8A6: { model: "Haval H9", drive: "4x4", engine: "2.0 turbo petrol", body: "SUV", single: true },
   LGWFGSA6: { model: "Tank 500", series: "Tank 500 Hybrid", drive: "4x4", fuel: "Hybrid", body: "SUV", single: true },
 };

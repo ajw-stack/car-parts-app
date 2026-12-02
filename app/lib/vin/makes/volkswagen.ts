@@ -8,6 +8,8 @@ import { seg, filler, type MakeRule, type VinSegment, type VinSummary } from "..
 import { resolveModelYear } from "../modelYear";
 
 export const VW_PLATFORM: Record<string, string> = {
+  // Added 2026-12-02: EB = ID. Buzz (dealer listings + RAV "TYPE EB"); WMI WV2 = people mover, WV1 = Cargo.
+  EB: "ID. Buzz (EB)",
   "13": "Scirocco 3", "14": "Caddy 1", "15": "Golf Cabriolet (Mk1)", "16": "Jetta 6 (1B)",
   "17": "Golf 1", "19": "Golf 2 (early)", "1C": "New Beetle", "1E": "Golf 3 Cabriolet", "1F": "Eos",
   "1G": "Golf / Jetta 2 (late)", "1H": "Golf / Vento 3", "1J": "Golf / Bora 4", "1K": "Golf / Jetta 5 or 6",
@@ -142,10 +144,13 @@ export const AUDI_PLATFORM: Record<string, string> = {
   "8T": "A5 (8T)", "8F": "A5 Cabriolet (8F)", F5: "A5 (F5)", FU: "A5 (B10)",
   "4B": "A6 (C5)", "4F": "A6 (C6)", "4G": "A6 / A7 (C7)", "4A": "100 / A6 (C4)",
   F2: "A6 / A7 (C8)",   // added 2026-11-28: AU WUAZZZF2… RS 6/7 C8 VINs + Audi's 2024 NHTSA VIN sheet (A6/S6/A7/S7 = F2)
-  "4E": "A8 (D3)", "4H": "A8 (D4)", "4N": "A8 (D5)",
+  // 2026-12-02: A8 D5 VINs carry F8 (AU listing + an EU dealer listing); 4N was never seen on a D5 VIN, so it is removed.
+  "4E": "A8 (D3)", "4H": "A8 (D4)", F8: "A8 / S8 (D5)",
   "8U": "Q3 (8U)", F3: "Q3 (F3)", FJ: "Q3 (3rd generation)", GA: "Q2 (GA)",
   "8R": "Q5 (8R)", FY: "Q5 (FY)", GU: "Q5 (3rd generation)", "4L": "Q7 (4L)", "4M": "Q7 (4M)", F1: "Q8 (4M)",
   FZ: "Q4 e-tron (FZ)", GE: "e-tron / Q8 e-tron (GE)",
+  // Added 2026-12-02: dealer listings + RAV type codes "FW" / "GF".
+  FW: "e-tron GT (FW)", GF: "Q6 e-tron (GF)",
   "8N": "TT (8N)", "8J": "TT (8J)", FV: "TT (FV)", "42": "R8 (42)", FX: "R8 (4S)",
   // Audit 2026-11-28 vs real AU VINs (Pickles, Autosports Group, MyMoto, Grays, automarkets; scratchpad audit_vag/findings.txt).
   // Corrected: 8Y→GY, 8W→F4, 4A is the C4 (C8 A6 = F2), 4M is Q7 only (Q8 = F1), 4S→FX. 4N (A8 D5) is suspect (one
