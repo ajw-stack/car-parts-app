@@ -14317,5 +14317,32 @@
     "year": 2023,
     "description": "i30 Sedan CN7 (2026-12-03)",
     "user_supplied": false
+  },
+  {
+    "vin": "KNAE551CMJ6004644",
+    "make": "Kia",
+    "source": "Recall REC-001594 'KIA SPORTAGE, STINGER' VIN list + NHTSA vPIC 'Stinger GT2 3.3 TGDI'",
+    "model": "Stinger",
+    "year": 2018,
+    "description": "Kia Stinger (round 4, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAE151AMJ6005547",
+    "make": "Kia",
+    "source": "Recall REC-001594 VIN list + NHTSA vPIC 'Stinger 2.0 TGDI'",
+    "model": "Stinger",
+    "year": 2018,
+    "description": "Kia Stinger (round 4, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAJC524885779890",
+    "make": "Kia",
+    "source": "partsclub.com.au wrecker listing 'Sorento BL DIESEL, 2.5, TURBO'",
+    "model": "Sorento",
+    "year": 2008,
+    "description": "Kia Sorento (round 4, 2026-12-03)",
+    "user_supplied": false
   }
 ]

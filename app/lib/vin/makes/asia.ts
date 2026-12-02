@@ -727,7 +727,9 @@ function kiaLine(vin: string): Hit | null {
   // KNAE + a DIGIT at position 5 is not a Seltos (demoted 2026-12-03): those VINs (KNAE1/2/3/5…, MY2017–19) appear only on
   // recall REC-001594 "SPORTAGE, STINGER 2016 - 2019" (likely Stinger CK; not yet two-sourced). Seltos VINs are KNAEP / KNAER
   // (recalls REC-000792, REC-005506, REC-006395, REC-005962).
-  if (l === "E") return /[0-9]/.test(vin[4]) ? null : ["Seltos", "Seltos"];
+  // Proven 2026-12-03: NHTSA vPIC decodes KNAE551CMJ6004644 "Stinger GT2 3.3 TGDI" / KNAE151AMJ6005547 "Stinger 2.0 TGDI",
+  // and those patterns fill recall REC-001594 (Sportage is KNAP, so the KNAE VINs there are the Stingers).
+  if (l === "E") return /[0-9]/.test(vin[4]) ? ["Stinger", "CK"] : ["Seltos", "Seltos"];
   if (l === "B") return ["Picanto", "JA"];
   return null;
 }
@@ -748,6 +750,8 @@ function kiaEngine(vin: string, year: number | null): Eng | null {
       return ({ "4": E("1.4L petrol", "1.4", "Petrol"), "7": E("1.0L turbo petrol", "1.0", "Petrol"),
       ...(y >= 2019 && y <= 2020 ? { "1": E("1.0L turbo petrol (T-GDi, G3LE)", "1.0", "Petrol") } : {}) } as Record<string, Eng>)[c] ?? null;
     case "KNAE":
+      // Stinger CK (KNAE + digit): C = 3.3 T-GDi V6, A = 2.0 T-GDi (NHTSA vPIC decodes + AU recall REC-001594 counts), 2026-12-03.
+      if (/[0-9]/.test(vin[4])) return ({ C: E("3.3L twin-turbo V6 petrol (T-GDi)", "3.3", "Petrol"), A: E("2.0L turbo petrol (T-GDi)", "2.0", "Petrol") } as Record<string, Eng>)[c] ?? null;
       // Seltos SP3 (MY2026 on): 1 = 1.6 petrol hybrid (RAV VTA-066461 "SP3 … HEV - Petrol Power 112" + drive.com.au
       // listing; carsauce: the 2026 range is hybrid-only) — added 2026-11-20.
       if (y >= 2026) return c === "1" ? E("1.6L petrol hybrid", "1.6", "Hybrid") : null;
@@ -756,13 +760,19 @@ function kiaEngine(vin: string, year: number | null): Eng | null {
         : null;
     case "KNAF":
       if (y >= 2019) return ({ C: E("2.0L petrol", "2.0", "Petrol"), "7": E("1.6L turbo petrol (GT)", "1.6", "Petrol") } as Record<string, Eng>)[c] ?? null;      // Cerato BD
-      if (y >= 2013) return ({ "7": E("2.0L petrol", "2.0", "Petrol"), "6": E("1.8L petrol", "1.8", "Petrol") } as Record<string, Eng>)[c] ?? null; // Cerato YD
+      // KNAFU6 + 2 in MY2013 is still the TD (recall REC-006105 TD list: every VIN KNAFU612; vPIC "2.0 MPI Theta II").
+      if (y === 2013 && vin.startsWith("KNAFU6") && c === "2") return E("2.0L petrol (G4KD)", "2.0", "Petrol");
+      // YD: 6 = 1.8 (catcar G4NB + vPIC "Forte 1.8"); 7 = 2.0 MPi (catcar G4NA + vPIC); 8 = 2.0 GDi Nu G4NC (catcar + vPIC
+      // KNAFX618MF5421531 "2.0 DOHC GDI Nu") — 8 added 2026-12-03.
+      if (y >= 2013) return ({ "7": E("2.0L petrol", "2.0", "Petrol"), "6": E("1.8L petrol", "1.8", "Petrol"), "8": E("2.0L petrol (GDi, G4NC)", "2.0", "Petrol") } as Record<string, Eng>)[c] ?? null; // Cerato YD
       // Cerato TD (2009–2013): 2 = 2.0 petrol G4KD (recall REC-006105 "all variants": 18,832 of 18,832 VINs carry 2;
       // australiancar.reviews TD review) — added 2026-11-20.
       if (y >= 2009) return c === "2" ? E("2.0L petrol (G4KD)", "2.0", "Petrol") : null;
       return null;
     // Sorento XM (KNAKU): 4 = 2.2 CRDi D4HB (catcar factory record KNAKU814SE5440157 + AU listings with KNAKU814 VINs all
     // diesel: shopforcars, carsguide, caradvice), added 2026-12-03.
+    // Sorento BL (KNAJC): 4 = 2.5 CRDi D4CB (catcar + partsclub wrecker listing KNAJC524885779890 "DIESEL, 2.5, TURBO, BL"), 2026-12-03.
+    case "KNAJ": return vin[4] === "C" && c === "4" ? E("2.5L turbo diesel (CRDi, D4CB)", "2.5", "Diesel") : null;
     case "KNAK": return vin[4] === "U" && c === "4" ? E("2.2L turbo diesel (CRDi, D4HB)", "2.2", "Diesel") : null;
     case "KNAN": return ({ A: E("1.6L turbo petrol hybrid", "1.6", "Hybrid"), B: E("2.2L turbo diesel", "2.2", "Diesel"), "3": E("3.5L V6 petrol", "3.5", "Petrol") } as Record<string, Eng>)[c] ?? null;
     case "KNAP":
