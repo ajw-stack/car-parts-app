@@ -14137,5 +14137,32 @@
     "year": null,
     "description": "LAND ROVER RANGE ROVER VELAR AND DEFENDER 2022 - 2023 (recall VIN list; build range per recall title 2022-2023; trim/year not stated per VIN) [2026-12-02: listing said Defender; SALYA = Velar per Pickles x9 + Velar-only recall + RAV; Defenders are SALEA]",
     "user_supplied": false
+  },
+  {
+    "vin": "TMAHC51ALJJ000015",
+    "make": "Hyundai",
+    "source": "Recall VIN lists REC-006573 + REC-005606 (vehiclerecalls.gov.au) 'HYUNDAI i30N (PD)'",
+    "model": "i30",
+    "year": 2018,
+    "description": "i30 N PD hatch, Czech-built, 2.0 turbo",
+    "user_supplied": false
+  },
+  {
+    "vin": "TMAHCH1ALKJ001461",
+    "make": "Hyundai",
+    "source": "Pickles listing 'Hyundai,i30,PDe.3 MY19 N Fastback Performance' + recall REC-006573",
+    "model": "i30",
+    "year": 2019,
+    "description": "i30 N PD Fastback, Czech-built",
+    "user_supplied": false
+  },
+  {
+    "vin": "TMAH151DVSJ242107",
+    "make": "Hyundai",
+    "source": "Pickles listing 'Hyundai,i30,PDe.V6 MY25 N Line,Hatchback,1.5 Ltr'",
+    "model": "i30",
+    "year": 2025,
+    "description": "i30 PD N Line 1.5 hatch, Czech-built MY25",
+    "user_supplied": false
   }
 ]

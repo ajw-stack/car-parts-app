@@ -661,6 +661,11 @@ function hyundaiLine(vin: string): Hit | null {
   if (vin.startsWith("KMF") && vin[3] === "Y") return ["Staria Load", "US4"];
   // KMFW = iLoad TQ van (the iMax people mover is KMHW…: both in recall REC-006247).
   if (vin.startsWith("KMFW")) return ["iLoad", "TQ"];
+  // TMAH (Nošovice, Czech Republic) = i30 PD, added 2026-12-03. Position 5 C = i30 N (body 5 hatch, H Fastback): recall VIN
+  // lists REC-006573 + REC-005606 "i30N (PD)" (~8,000 VINs, all TMAHC5… / TMAHCH…) + Pickles TMAHCH1ALKJ001461 "PDe.3 MY19
+  // N Fastback". Other position-5 values = the Czech-built MY25 i30 N Line 1.5 (Pickles TMAH151DVSJ242107 "PDe.V6 MY25
+  // N Line ... 1.5 Ltr") + the Elroco catalogue (only Czech-built non-N i30 PD in Australia = N Line 1.5).
+  if (vin.startsWith("TMAH") && (vin[5] === "5" || vin[5] === "H")) return ["i30", "PD"];
   // TMAJ (Nošovice, Czech Republic): position 5 U = ix35 LM, 2 / 3 = Tucson TL (Pickles + Grays + recalls REC-000603,
   // REC-005583, REC-006298).
   if (vin.startsWith("TMAJ")) return vin[4] === "U" ? ["ix35", "LM"] : vin[4] === "2" || vin[4] === "3" ? ["Tucson", "TL"] : null;
@@ -771,6 +776,9 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
   // Staria Load (KMFY): 1 = 2.2 CRDi diesel (Cranbourne Hyundai + Pennant Hills Hyundai stock, VIN + spec).
   if (pre === "KMFY") return c === "1" ? E("2.2L turbo diesel (CRDi)", "2.2", "Diesel") : null;
   if (pre === "KMHH" && vin[5] === "5") return c === "E" ? E("2.0L petrol", "2.0", "Petrol") : c === "C" ? E("1.6L turbo petrol", "1.6", "Petrol") : null;   // i30 PD
+  // i30 PD Czech-built (TMAH): A = 2.0 turbo (i30 N; recalls REC-006573/005606 + catalogue: the N is 2.0 turbo only);
+  // D = 1.5 petrol (Pickles TMAH151D… "1.5 Ltr" + catalogue Czech N Line 1.5).
+  if (pre === "TMAH") return vin[4] === "C" && c === "A" ? E("2.0L turbo petrol (i30 N)", "2.0", "Petrol") : vin[4] !== "C" && c === "D" ? E("1.5L petrol", "1.5", "Petrol") : null;
   if (pre === "KMHR") return c === "2" ? E("1.6L petrol", "1.6", "Petrol") : null;   // Venue
   if (pre === "KMHJ" || pre === "TMAJ") {                        // ix35 (to 2015) / Tucson TL
     return ({
@@ -796,6 +804,7 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
 // VIN lists naming the variant. A band can cover several adjacent trims; it is not an exact trim.
 function hyundaiTrim(vin: string, year: number | null): string | null {
   const pre = vin.slice(0, 4), c = vin[4], y = year ?? 0;
+  if (pre === "TMAH") return c === "C" ? "N / N Premium" : y >= 2024 ? "N Line / N Line Premium" : null;
   if (pre === "KMHD" && vin[5] !== "4") {
     // C = SLX (recall REC-003052 "FD i30 SX and SLX" VIN ranges + FD factory manual "C Super Deluxe (GLS)").
     if (/[A-Z]/.test(c)) return ({ B: "SX", C: "SLX (some SR)" } as Record<string, string>)[c] ?? null;   // i30 FD
@@ -866,7 +875,8 @@ function koreanDecode(
     if (h) { s.model = h[0]; s.series = h[1]; }
     // Body 5 = five doors; on SUV-only model lines it is the SUV body, not a hatch (Sorento BL "5", 2026-12-02).
     const suv = !!h && /^(Sorento|Sportage|Santa Fe|Tucson|ix35|Kona|Venue|Seltos)/.test(h[0]);
-    const body = vin[5] === "5" && suv ? "5-door SUV" : BODY_HK[vin[5]] ?? null; s.body = body;
+    // TMAH body H = i30 N Fastback (Pickles TMAHCH… "N Fastback" + catalogue i30 PD N Fastback, Czech-built).
+    const body = vin.startsWith("TMAH") && vin[5] === "H" ? "Fastback (5-door liftback)" : vin[5] === "5" && suv ? "5-door SUV" : BODY_HK[vin[5]] ?? null; s.body = body;
     const rs = RESTRAINT_HK[vin[6]] ?? null; s.restraint = rs;
     const y = resolveModelYear(vin[9], 1981); s.modelYear = y;
     const plant = plants[vin[10]] ?? null; s.plant = plant;
