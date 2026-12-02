@@ -14272,5 +14272,23 @@
     "year": 2014,
     "description": "Kia Sorento (engine round 2026-12-03)",
     "user_supplied": false
+  },
+  {
+    "vin": "KMHJC81BWSU355600",
+    "make": "Hyundai",
+    "source": "Hubba Cars listing 'Premium N Line AWD 1.6 L Petrol'",
+    "model": "Tucson",
+    "year": 2025,
+    "description": "Hyundai Tucson NX4 (engine round 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHJC81DMSU360894",
+    "make": "Hyundai",
+    "source": "Prestige Used Cars Perth listing '2.0L petrol, 6 SP Automatic, FWD'",
+    "model": "Tucson",
+    "year": 2025,
+    "description": "Hyundai Tucson NX4 (engine round 2026-12-03)",
+    "user_supplied": false
   }
 ]

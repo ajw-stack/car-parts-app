@@ -733,7 +733,10 @@ function kiaEngine(vin: string, year: number | null): Eng | null {
   switch (line) {
     case "KNAB": return ({ "2": E("1.2L petrol", "1.2", "Petrol") } as Record<string, Eng>)[c] ?? null;
     // 1 = 1.0 T-GDi on MY19–20 Rio GT-Line (Pickles engine G3LE + easyauto123 + autotrader) — added 2026-11-22.
-    case "KNAD": return ({ "4": E("1.4L petrol", "1.4", "Petrol"), "7": E("1.0L turbo petrol", "1.0", "Petrol"),
+    // Rio UB (position 5 N): 2 = 1.4 G4FA, 3 = 1.6 GDI G4FD (catcar factory records + Bunnings Basco "Rio UB DN512, DN312 ...
+    // 1.4L G4FA" / "DN513, DN413, DN313 ... 1.6L G4FD"), 2026-12-03.
+    case "KNAD": if (vin[4] === "N") return ({ "2": E("1.4L petrol (Gamma, G4FA)", "1.4", "Petrol"), "3": E("1.6L petrol (Gamma GDI, G4FD)", "1.6", "Petrol") } as Record<string, Eng>)[c] ?? null;
+      return ({ "4": E("1.4L petrol", "1.4", "Petrol"), "7": E("1.0L turbo petrol", "1.0", "Petrol"),
       ...(y >= 2019 && y <= 2020 ? { "1": E("1.0L turbo petrol (T-GDi, G3LE)", "1.0", "Petrol") } : {}) } as Record<string, Eng>)[c] ?? null;
     case "KNAE":
       // Seltos SP3 (MY2026 on): 1 = 1.6 petrol hybrid (RAV VTA-066461 "SP3 … HEV - Petrol Power 112" + drive.com.au
@@ -799,7 +802,15 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
   if (pre === "TMAH") return vin[4] === "C" && c === "A" ? E("2.0L turbo petrol (i30 N)", "2.0", "Petrol") : vin[4] !== "C" && c === "D" ? E("1.5L petrol", "1.5", "Petrol") : null;
   if (pre === "KMHR") return c === "2" ? E("1.6L petrol", "1.6", "Petrol") : null;   // Venue
   // Tucson NX4 hybrid: 1 = 1.6 T-GDi hybrid (Ralph D'Silva Hyundai KMHJB811SSU272795 + Morley Ford KMHJB811MTU410351), 2026-12-03.
-  if (pre === "KMHJ" && y >= 2022) return c === "1" ? E("1.6L turbo petrol hybrid (T-GDi)", "1.6", "Hybrid") : null;
+  // B = 1.6 T-GDi petrol (Hubba Cars KMHJC81BWSU355600 + Steinborner Barossa N Line AWD 1.6); D = 2.0 MPi petrol (Prestige
+  // Used Cars Perth KMHJC81DMSU360894 "2.0L petrol" + Llewellyn Motors KMHJC81DMSU361888) — 2026-12-03.
+  if (pre === "KMHJ" && y >= 2022) return ({ "1": E("1.6L turbo petrol hybrid (T-GDi)", "1.6", "Hybrid"), B: E("1.6L turbo petrol (T-GDi)", "1.6", "Petrol"), D: E("2.0L petrol (MPi)", "2.0", "Petrol") } as Record<string, Eng>)[c] ?? null;
+  // Accent RB (KMHCT51D, 2011–2016): D = 1.6 Gamma MPI G4FC (catcar KMHCT51DLCU002700 + Machter fitment "CT51D ... G4FC").
+  if (pre === "KMHC" && vin.slice(4, 7) === "T51" && y >= 2011 && y <= 2016 && c === "D") return E("1.6L petrol (Gamma MPI, G4FC)", "1.6", "Petrol");
+  // Santa Fe DM (KMHS, MY2013–2018): X = 2.2 CRDi D4HB (catcar + Bunnings Basco "DM SU81X, DM ST81X ... 2.2L Diesel D4HB").
+  if (pre === "KMHS" && y >= 2013 && y <= 2018 && c === "X") return E("2.2L turbo diesel (CRDi, D4HB)", "2.2", "Diesel");
+  // iLoad TQ (KMFW): K = 2.5 CRDi D4CB (catcar + Bunnings Basco "TQ WBX7K ... 2.5L Diesel D4CB").
+  if (pre === "KMFW" && c === "K") return E("2.5L turbo diesel (CRDi, D4CB)", "2.5", "Diesel");
   // ix35 / Tucson LM to MY2015: B = 2.0 Theta II G4KD (catcar KMHJT81BLDU531807 + TMAJU81BMDJ376056 + Wikibooks), 2026-12-03.
   if ((pre === "KMHJ" || pre === "TMAJ") && y > 0 && y <= 2015 && c === "B") return E("2.0L petrol (Theta II, G4KD)", "2.0", "Petrol");
   if (pre === "KMHJ" || pre === "TMAJ") {                        // ix35 (to 2015) / Tucson TL
