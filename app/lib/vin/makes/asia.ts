@@ -658,7 +658,9 @@ function hyundaiLine(vin: string): Hit | null {
     // KMHL from MY2020 with position 5 N/R/W = i30 Sedan (CN7), added 2026-12-03: recalls REC-005500 "i30 Sedan (CN7)",
     // REC-006714 "i30 Sedan HEV (CN7)", REC-006244 / REC-005607 "i30 Sedan N", REC-005935 "i30 1.6T (CN7) Sedan" + Pickles
     // listings "Hyundai,i30,CN7…,Sedan". KMHL5… is the Sonata N Line (DN8) and earlier KMHL years are other models: not decoded.
-    if (l === "L") { const y = resolveModelYear(vin[9], 1980) ?? 0; return y >= 2020 && "NRW".includes(vin[4]) ? ["i30 Sedan", "CN7"] : null; }
+    // KMHL MY2011–2015 with position 5 B/C = i40 VF (catcar factory records "i40 12" for KMHLB41D… / KMHLC41U… + recall
+    // REC-006041 listing i40 (VF) + totalengines.com.au "Active LB41D 06/2012-05/2015 2.0L G4NC"), added 2026-12-03.
+    if (l === "L") { const y = resolveModelYear(vin[9], 1980) ?? 0; return y >= 2020 && "NRW".includes(vin[4]) ? ["i30 Sedan", "CN7"] : y >= 2011 && y <= 2015 && "BC".includes(vin[4]) ? ["i40", "VF"] : null; }
     // KMHT = Veloster FS, MY2012–2017 (added 2026-12-03): catcar.info factory records for KMHTC61DVDU082602 / KMHTC61EMDU088041
     // + Wikibooks Hyundai VIN (Veloster). Later years not confirmed.
     if (l === "T") { const y = resolveModelYear(vin[9], 1980) ?? 0; return y >= 2012 && y <= 2017 ? ["Veloster", "FS"] : null; }
@@ -817,7 +819,10 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
   // recalls REC-006244 / REC-005607) — 2026-12-03.
   if (pre === "KMHL" && y >= 2020 && "NRW".includes(vin[4])) return ({ G: E("2.0L petrol (MPi, Smartstream)", "2.0", "Petrol"), J: E("1.6L petrol hybrid (GDi)", "1.6", "Hybrid"), F: E("1.6L turbo petrol (T-GDi)", "1.6", "Petrol"), K: E("2.0L turbo petrol (i30 Sedan N)", "2.0", "Petrol") } as Record<string, Eng>)[c] ?? null;
   // Accent RB (KMHCT51D, 2011–2016): D = 1.6 Gamma MPI G4FC (catcar KMHCT51DLCU002700 + Machter fitment "CT51D ... G4FC").
-  if (pre === "KMHC" && vin.slice(4, 7) === "T51" && y >= 2011 && y <= 2016 && c === "D") return E("1.6L petrol (Gamma MPI, G4FC)", "1.6", "Petrol");
+  // i40 VF (KMHL B/C, MY2011–2015): D = 2.0 Nu GDi G4NC (catcar engine numbers G4NCCU…/G4NCDU… + totalengines "LB41D … G4NC").
+  if (pre === "KMHL" && y >= 2011 && y <= 2015 && "BC".includes(vin[4]) && c === "D") return E("2.0L petrol (Nu GDi, G4NC)", "2.0", "Petrol");
+  // Accent RB sedan (KMHCT41D): same 1.6 G4FC (catcar G4FCDU388466 + Machter/Basco "CT41D … G4FC"), 2026-12-03.
+  if (pre === "KMHC" && (vin.slice(4, 7) === "T51" || vin.slice(4, 7) === "T41") && y >= 2011 && y <= 2016 && c === "D") return E("1.6L petrol (Gamma MPI, G4FC)", "1.6", "Petrol");
   // Santa Fe DM (KMHS, MY2013–2018): X = 2.2 CRDi D4HB (catcar + Bunnings Basco "DM SU81X, DM ST81X ... 2.2L Diesel D4HB").
   if (pre === "KMHS" && y >= 2013 && y <= 2018 && c === "X") return E("2.2L turbo diesel (CRDi, D4HB)", "2.2", "Diesel");
   // iLoad TQ (KMFW): K = 2.5 CRDi D4CB (catcar + Bunnings Basco "TQ WBX7K ... 2.5L Diesel D4CB").
