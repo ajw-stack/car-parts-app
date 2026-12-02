@@ -37,6 +37,46 @@ function fordMonth(letter: string, year: number | null): string | null {
   return null;
 }
 
+// Series from the BUILD date (positions 11–12). Added 2026-12-03.
+// Each entry = first build month of that series. Sources: published series start dates (Wikipedia Ford Falcon /
+// Fairlane / LTD / Territory articles, recall build ranges REC-000300 SZ Territory and the AU/AUII and FG II recalls)
+// cross-checked against the Elroco catalogue's own build-date bands and 66 real AU listings (Pickles/Grays: VIN +
+// stated series + build plate). Because the VIN month can differ from the build plate by ~1 month and several
+// start months are disputed by 1–3 months, any build date within WINDOW months of a changeover is shown as a
+// two-way label ("BA / BF") instead of a guess. MkII/Series II updates are folded into the main series where the
+// start month is not settled.
+type SeriesBand = [startYm: number, label: string];
+const ym = (y: number, m: number) => y * 12 + (m - 1);
+const FORD_SERIES: Record<string, SeriesBand[]> = {
+  // Falcon sedan (SW) and wagon (WA). The wagon stayed on BF until 2010 while sedans moved to FG in 2008.
+  SW: [[ym(1988, 3), "EA"], [ym(1991, 7), "EB"], [ym(1993, 8), "ED"], [ym(1994, 8), "EF"], [ym(1996, 10), "EL"],
+       [ym(1998, 8), "AU"], [ym(2002, 9), "BA"], [ym(2005, 10), "BF"], [ym(2008, 2), "FG"], [ym(2014, 10), "FG X"]],
+  WA: [[ym(1988, 3), "EA"], [ym(1991, 7), "EB"], [ym(1993, 8), "ED"], [ym(1994, 8), "EF"], [ym(1996, 10), "EL"],
+       [ym(1998, 8), "AU"], [ym(2002, 9), "BA"], [ym(2005, 10), "BF"]],
+  // Falcon utility / cab chassis: own series names XF/XG/XH until the AU ute (mid-1999).
+  CM: [[ym(1984, 10), "XF"], [ym(1993, 3), "XG"], [ym(1996, 4), "XH"], [ym(1999, 6), "AU"], [ym(2002, 10), "BA"],
+       [ym(2005, 10), "BF"], [ym(2008, 4), "FG"], [ym(2014, 10), "FG X"]],
+  // Long wheelbase: Fairlane (N-series) and LTD (D-series) share the body code, so both names are shown.
+  LW: [[ym(1988, 6), "NA Fairlane / DA LTD"], [ym(1991, 8), "NC Fairlane / DC LTD"], [ym(1995, 3), "NF Fairlane / DF LTD"],
+       [ym(1996, 9), "NL Fairlane / DL LTD"], [ym(1999, 3), "AU Fairlane / AU LTD"], [ym(2003, 7), "BA Fairlane / BA LTD"],
+       [ym(2005, 10), "BF Fairlane / BF LTD"]],
+  AT: [[ym(2004, 4), "SX"], [ym(2005, 10), "SY"], [ym(2009, 5), "SY MkII"], [ym(2011, 3), "SZ"], [ym(2014, 10), "SZ MkII"]],
+};
+const SERIES_WINDOW = 3;
+function fordSeries(body: string, year: number | null, monthName: string | null): string | null {
+  const bands = FORD_SERIES[body];
+  if (!bands || !year || !monthName) return null;
+  const t = ym(year, MONTHS.indexOf(monthName) + 1);
+  if (t < bands[0][0] - SERIES_WINDOW) return null;
+  let i = 0;
+  while (i + 1 < bands.length && bands[i + 1][0] <= t) i++;
+  // Near the next changeover, or near this series' own start: show both.
+  if (i + 1 < bands.length && bands[i + 1][0] - t <= SERIES_WINDOW) return `${bands[i][1]} / ${bands[i + 1][1]}`;
+  if (i > 0 && t - bands[i][0] < SERIES_WINDOW) return `${bands[i - 1][1]} / ${bands[i][1]}`;
+  if (i === 0 && t < bands[0][0]) return null;
+  return bands[i][1];
+}
+
 export const fordAustralia: MakeRule = {
   id: "ford-australia", make: "Ford", wmis: ["6FP"],
   // South African Rangers also use 6FP but in the Ford-of-Europe layout (XX at 5–6) — those go to fordEurope.
@@ -53,6 +93,8 @@ export const fordAustralia: MakeRule = {
     const year = cands.length === 1 ? cands[0] : null;
     s.modelYear = year;
     const month = fordMonth(vin[11], year);
+    const series = fordSeries(vin.slice(8, 10), year, month);
+    if (series) s.series = series;
     return {
       segments: [
         filler(4, 6, vin, "Filler (AAA) on every Ford Australia VIN."),
@@ -63,6 +105,9 @@ export const fordAustralia: MakeRule = {
         }),
         seg(11, 11, vin, "Build year", year ? String(year) : null, { note: "Build year, not a model year." }),
         seg(12, 12, vin, "Build month", month, { note: "Ford's VIN month code; it can differ from the build plate by about one month." }),
+        seg(11, 12, vin, "Series (from build date)", series, {
+          note: series ? "Read from the build month and year. Near a series changeover both series are shown, because the VIN month can be a month off the build plate." : "Series not decoded for this body and build date.",
+        }),
         seg(13, 17, vin, "Production sequence number", vin.slice(12), { status: "standard" }),
       ],
       summary: { ...s, serial: vin.slice(12) },
