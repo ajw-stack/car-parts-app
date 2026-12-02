@@ -722,7 +722,10 @@ function kiaLine(vin: string): Hit | null {
   }
   if (l === "N") return ["Carnival", "KA4"];
   if (l === "R") return ["Sorento", "MQ4"];
-  if (l === "E") return ["Seltos", "Seltos"];
+  // KNAE + a DIGIT at position 5 is not a Seltos (demoted 2026-12-03): those VINs (KNAE1/2/3/5…, MY2017–19) appear only on
+  // recall REC-001594 "SPORTAGE, STINGER 2016 - 2019" (likely Stinger CK; not yet two-sourced). Seltos VINs are KNAEP / KNAER
+  // (recalls REC-000792, REC-005506, REC-006395, REC-005962).
+  if (l === "E") return /[0-9]/.test(vin[4]) ? null : ["Seltos", "Seltos"];
   if (l === "B") return ["Picanto", "JA"];
   return null;
 }
