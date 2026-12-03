@@ -14470,5 +14470,194 @@
     "year": 2024,
     "description": "Kia EV9 (round 5, 2026-12-03)",
     "user_supplied": false
+  },
+  {
+    "vin": "KMHDB51DMBU318472",
+    "make": "Hyundai",
+    "source": "catcar 1600 GAMMA MPI + Grays i30 SX 1591cc",
+    "model": "i30",
+    "year": 2011,
+    "description": "Hyundai i30 (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHDB51SMCU395542",
+    "make": "Hyundai",
+    "source": "catcar 1600 U2 TCI DIESEL",
+    "model": "i30",
+    "year": 2012,
+    "description": "Hyundai i30 (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAFW412MD5648981",
+    "make": "Kia",
+    "source": "catcar CERATO 08 2000 THETA 2 MPI",
+    "model": "Cerato",
+    "year": 2013,
+    "description": "Kia Cerato (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHCU51DMCU002693",
+    "make": "Hyundai",
+    "source": "catcar Gamma MPI + Machter CU51D G4FC",
+    "model": "Accent",
+    "year": 2012,
+    "description": "Hyundai Accent (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHCT51EMEU133020",
+    "make": "Hyundai",
+    "source": "catcar Gamma GDI + Machter CT51E G4FD",
+    "model": "Accent",
+    "year": 2014,
+    "description": "Hyundai Accent (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHCT51ULCU032253",
+    "make": "Hyundai",
+    "source": "catcar U2 diesel + Machter CT51U D4FB",
+    "model": "Accent",
+    "year": 2012,
+    "description": "Hyundai Accent (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAMB752386262262",
+    "make": "Kia",
+    "source": "catcar 2700 MU DOHC MPI",
+    "model": "Carnival",
+    "year": 2008,
+    "description": "Kia Carnival (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHWH81JMBU268472",
+    "make": "Hyundai",
+    "source": "catcar 2500 A SOHC TCI DIESEL",
+    "model": "iMax",
+    "year": 2011,
+    "description": "Hyundai iMax (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHWH81KMEU590591",
+    "make": "Hyundai",
+    "source": "catcar A2 TCI DIESEL",
+    "model": "iMax",
+    "year": 2014,
+    "description": "Hyundai iMax (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAKU813ME5440876",
+    "make": "Kia",
+    "source": "catcar 3500 LAMBDA 2 MPI",
+    "model": "Sorento",
+    "year": 2014,
+    "description": "Kia Sorento (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JHMFL5740PX200303",
+    "make": "Honda",
+    "source": "classic.com 2023 Civic Type R",
+    "model": "Civic",
+    "year": 2023,
+    "description": "Honda Civic (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JHMRZ3852PX201557",
+    "make": "Honda",
+    "source": "Pickles ZR-V VTi L, L15BY",
+    "model": "ZR-V",
+    "year": 2023,
+    "description": "Honda ZR-V (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHHA81BTRU019013",
+    "make": "Hyundai",
+    "source": "Pickles Kona SX2 G4NS 2.0",
+    "model": "Kona",
+    "year": 2024,
+    "description": "Hyundai Kona (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHHC811VTU229592",
+    "make": "Hyundai",
+    "source": "Pickles SX2.V3 Hybrid G4LLTU658640",
+    "model": "Kona",
+    "year": 2026,
+    "description": "Hyundai Kona (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHP3811SSU100768",
+    "make": "Hyundai",
+    "source": "Pickles Santa Fe MX5 G4FT hybrid",
+    "model": "Santa Fe",
+    "year": 2025,
+    "description": "Hyundai Santa Fe (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHST81BSDU022656",
+    "make": "Hyundai",
+    "source": "catcar SANTA FE 12 2400 THETA 2 GDI",
+    "model": "Santa Fe",
+    "year": 2013,
+    "description": "Hyundai Santa Fe (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAJP814MJ7576463",
+    "make": "Kia",
+    "source": "Pickles Soul PS MY18 Si",
+    "model": "Soul",
+    "year": 2018,
+    "description": "Kia Soul (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAC381AUR5165958",
+    "make": "Kia",
+    "source": "Pickles EV6 CV MY24 Air",
+    "model": "EV6",
+    "year": 2024,
+    "description": "Kia EV6 (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNACR811UP5019372",
+    "make": "Kia",
+    "source": "Pickles Niro SG2 EV",
+    "model": "Niro",
+    "year": 2023,
+    "description": "Kia Niro (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNACC81CVM5476368",
+    "make": "Kia",
+    "source": "Pickles Niro DE Hybrid",
+    "model": "Niro",
+    "year": 2021,
+    "description": "Kia Niro (round 6, 2026-12-03)",
+    "user_supplied": false
+  },
+  {
+    "vin": "TMAD231CMDJ006554",
+    "make": "Hyundai",
+    "source": "Pickles i30 GD SE 3-door G4FD",
+    "model": "i30",
+    "year": 2013,
+    "description": "Hyundai i30 (round 6, 2026-12-03)",
+    "user_supplied": false
   }
 ]

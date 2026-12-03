@@ -166,8 +166,8 @@ const HONDA_GRADE: Record<string, Record<string, [grade: string, engine: string 
   GK: { "575": ["VTi", "1.5L petrol"], "585": ["VTi", "1.5L petrol"], "586": ["VTi-S", "1.5L petrol"], "587": ["VTi-L", "1.5L petrol"] },
   RU: { "583": ["VTi", "1.8L petrol"], "585": ["VTi-S", "1.8L petrol"], "587": ["VTi-L / VTi-LX", "1.8L petrol"],
         "588": ["RS", "1.8L petrol"], "589": ["RS", "1.8L petrol"] },
-  RS: { "382": ["VTi X", null], "383": ["VTi X7", null], "385": ["VTi L", "1.5L turbo petrol"], "386": ["VTi L7", null],
-        "485": ["VTi L AWD", null], "488": ["VTi LX AWD", null], "588": ["e:HEV RS", "2.0L petrol hybrid (e:HEV)"] },  // engine added 2026-12-03: carexpert VIN pattern MRHRS588* + drive.com.au MRHRS5886RP022399 "RS e:HEV"
+  RS: { "382": ["VTi X", "1.5L turbo petrol"], "383": ["VTi X7", null], "385": ["VTi L", "1.5L turbo petrol"], "386": ["VTi L7", null],
+        "485": ["VTi L AWD", "1.5L turbo petrol"], "488": ["VTi LX AWD", "1.5L turbo petrol"], "588": ["e:HEV RS", "2.0L petrol hybrid (e:HEV)"] },  // engine added 2026-12-03: carexpert VIN pattern MRHRS588* + drive.com.au MRHRS5886RP022399 "RS e:HEV"
   CU: { "254": ["Accord Euro (base)", "2.4L petrol (K24Z3)"], "264": ["Accord Euro (base)", "2.4L petrol (K24Z3)"],
         "268": ["Luxury", "2.4L petrol (K24Z3)"] },
   // RC 183 removed 2026-11-20: a cars24 listing shows a 183 VIN as VTi-L, contradicting "VTi".
@@ -176,9 +176,14 @@ const HONDA_GRADE: Record<string, Record<string, [grade: string, engine: string 
   RW: { "184": ["VTi / VTi-L7 (2WD)", "1.5L turbo petrol"], "185": ["VTi-S / VTi X / VTi 7 / +Sport (2WD)", "1.5L turbo petrol"],
         "285": ["VTi-S / VTi-L / VTi-LX (AWD)", "1.5L turbo petrol"], "382": ["Vi (2WD)", "2.0L petrol"] },
   // City GM (added 2026-11-20; Autotrader + cars24): 654 VTi manual, 664 VTi, 668 VTi-L.
-  RZ: { "483": ["LX (e:HEV)", "2.0L petrol hybrid (e:HEV)"] },
+  // RZ 383 / 385 / 387 (2026-12-03; Pickles L15BY engine numbers + Toyota used stock): VTi X(+), VTi L(+), VTi LX.
+  RZ: { "483": ["LX (e:HEV)", "2.0L petrol hybrid (e:HEV)"], "383": ["VTi X / VTi X+", "1.5L turbo petrol"],
+        "385": ["VTi L / VTi L+", "1.5L turbo petrol"], "387": ["VTi LX", "1.5L turbo petrol"] },
   // Civic FL 186 = VTi LX hatch 1.5 turbo (Cars4Us JHMFL1860NX200901 + Noosa Mazda JHMFL1860NX200790), 2026-12-03.
-  FL: { "186": ["VTi LX", "1.5L turbo petrol"] },
+  FL: { "186": ["VTi LX", "1.5L turbo petrol"],
+        // 574 = Type R (FL5) 2.0T K20C1 manual (classic.com JHMFL5740PX200303 + 17vin "JHMFL574 … TYPE R … K20C1"); 488 = e:HEV
+        // LX 2.0 hybrid (Pickles JHMFL4880PX204668 LFC + Toyota used JHMFL4880RX208382 + hybrid-only recalls) — 2026-12-03.
+        "574": ["Type R", "2.0L turbo petrol (K20C1)"], "488": ["e:HEV LX", "2.0L petrol hybrid (e:HEV)"] },
   GM: { "654": ["VTi", "1.5L petrol"], "664": ["VTi", "1.5L petrol"], "668": ["VTi-L", "1.5L petrol"] },
 };
 // Position 9 became a real ISO check digit on newer lines (verified on recall VIN lists REC-006151,
