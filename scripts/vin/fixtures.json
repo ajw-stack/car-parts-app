@@ -14659,5 +14659,122 @@
     "year": 2013,
     "description": "Hyundai i30 (round 6, 2026-12-03)",
     "user_supplied": false
+  },
+  {
+    "vin": "KNAFE81AUS6077007",
+    "make": "Kia",
+    "source": "Pickles EV3 SV MY25 GT-Line Long Range",
+    "model": "EV3",
+    "year": 2025,
+    "description": "Kia EV3 (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAFE81AUS6093658",
+    "make": "Kia",
+    "source": "windsorkia.com.au 2025 Kia EV3 GT-LINE",
+    "model": "EV3",
+    "year": 2025,
+    "description": "Kia EV3 (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHDT41DMBU200493",
+    "make": "Hyundai",
+    "source": "catcar ELANTRA 06 2000 BETA MPI",
+    "model": "Elantra",
+    "year": 2011,
+    "description": "Hyundai Elantra (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAJC525885857828",
+    "make": "Kia",
+    "source": "catcar 3300 LAMBDA MPI",
+    "model": "Sorento",
+    "year": 2008,
+    "description": "Kia Sorento (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAJC526875663625",
+    "make": "Kia",
+    "source": "catcar 3800 CC MPI-DOHC",
+    "model": "Sorento",
+    "year": 2007,
+    "description": "Kia Sorento (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAPX81BST7478244",
+    "make": "Kia",
+    "source": "colcrawfordkia.com.au NQ5 PE MY26 GT-Line 1.6T",
+    "model": "Sportage",
+    "year": 2026,
+    "description": "Kia Sportage (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KMHSU81XSCU000256",
+    "make": "Hyundai",
+    "source": "catcar SANTA FE 12 2200 R diesel",
+    "model": "Santa Fe",
+    "year": 2012,
+    "description": "Hyundai Santa Fe (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAKU811MB5115538",
+    "make": "Kia",
+    "source": "catcar 2400 THETA 2 MPI",
+    "model": "Sorento",
+    "year": 2011,
+    "description": "Kia Sorento (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "MRHCR2640JP070048",
+    "make": "Honda",
+    "source": "Pickles engine K24W33000289",
+    "model": "Accord",
+    "year": 2018,
+    "description": "Honda Accord (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAMB764396321528",
+    "make": "Kia",
+    "source": "catcar 2900 J3 TCI DIESEL",
+    "model": "Carnival",
+    "year": 2009,
+    "description": "Kia Carnival (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "KNAJP814MH7414656",
+    "make": "Kia",
+    "source": "catcar SOUL 16 2000 NU MPI",
+    "model": "Soul",
+    "year": 2017,
+    "description": "Kia Soul (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JHMDC23101S200209",
+    "make": "Honda",
+    "source": "automarkets.com.au Integra Type R DC2",
+    "model": "Integra",
+    "year": 2001,
+    "description": "Honda Integra (round 7, 2026-12-05)",
+    "user_supplied": false
+  },
+  {
+    "vin": "JHMKA9620YC200045",
+    "make": "Honda",
+    "source": "b-parts.co.uk Legend III (KA9)",
+    "model": "Legend",
+    "year": 2000,
+    "description": "Honda Legend (round 7, 2026-12-05)",
+    "user_supplied": false
   }
 ]

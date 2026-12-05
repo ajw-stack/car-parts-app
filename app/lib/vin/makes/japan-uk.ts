@@ -135,6 +135,9 @@ const HONDA: Chassis = {
   // CK / CF = 6th-gen Accord (Thai-built for AU from late 1998): Honda press release 1998-08-19 (Ayutthaya exports to AU/NZ)
   // + recall REC-000587 (4,409 MRHCK VINs; every other model in it has its own prefix) — 2026-12-03. Engine not decoded.
   CK: ["Accord", "6th gen"], CF: ["Accord", "6th gen"],
+  // DC = Integra 3rd gen (automarkets JHMDC23101S200209 "Integra Type R DC2" + classic.com DC2 VINs); KA = Legend (classic.com
+  // JHMKA962… "Legend 3.5L V6" + b-parts "Legend III (KA9)" + recall REC-000587 lists Legend) — 2026-12-05.
+  DC: ["Integra", "DC (3rd gen)"], KA: ["Legend", "KA"],
   EG: ["Civic", "EG (5th gen)"], EK: ["Civic", "EK (6th gen)"],
 };
 // Honda plant letters (2026-11-09): P = Ayutthaya (Honda City 3A Thai service manual); C = Sayama,
@@ -166,7 +169,7 @@ const HONDA_GRADE: Record<string, Record<string, [grade: string, engine: string 
   GK: { "575": ["VTi", "1.5L petrol"], "585": ["VTi", "1.5L petrol"], "586": ["VTi-S", "1.5L petrol"], "587": ["VTi-L", "1.5L petrol"] },
   RU: { "583": ["VTi", "1.8L petrol"], "585": ["VTi-S", "1.8L petrol"], "587": ["VTi-L / VTi-LX", "1.8L petrol"],
         "588": ["RS", "1.8L petrol"], "589": ["RS", "1.8L petrol"] },
-  RS: { "382": ["VTi X", "1.5L turbo petrol"], "383": ["VTi X7", null], "385": ["VTi L", "1.5L turbo petrol"], "386": ["VTi L7", null],
+  RS: { "382": ["VTi X", "1.5L turbo petrol"], "383": ["VTi X7", "1.5L turbo petrol"], "385": ["VTi L", "1.5L turbo petrol"], "386": ["VTi L7", "1.5L turbo petrol"],
         "485": ["VTi L AWD", "1.5L turbo petrol"], "488": ["VTi LX AWD", "1.5L turbo petrol"], "588": ["e:HEV RS", "2.0L petrol hybrid (e:HEV)"] },  // engine added 2026-12-03: carexpert VIN pattern MRHRS588* + drive.com.au MRHRS5886RP022399 "RS e:HEV"
   CU: { "254": ["Accord Euro (base)", "2.4L petrol (K24Z3)"], "264": ["Accord Euro (base)", "2.4L petrol (K24Z3)"],
         "268": ["Luxury", "2.4L petrol (K24Z3)"] },
@@ -202,6 +205,8 @@ function hondaDetail(vin: string, s: Partial<VinSummary>): VinSegment[] {
   if (bt) s.transmission = /manual/.test(bt) ? "Manual" : "Automatic / CVT";
   const g = HONDA_GRADE[chassis]?.[vin.slice(5, 8)];
   if (chassis === "RC" && vin[5] === "1") Object.assign(s, { engine: "2.4L petrol (K24W)", engineLitres: "2.4", fuel: "Petrol", drive: "FWD" });
+  // Accord CR2 = 2.4L K24W (Pickles MRHCR2640JP070048 engine K24W… + partsclub "CR2 2.4L K24W" + Basco "CR2 2.4L K24W3"), 2026-12-05.
+  if (chassis === "CR" && vin[5] === "2" && !s.engine) Object.assign(s, { engine: "2.4L petrol (K24W)", engineLitres: "2.4", fuel: "Petrol" });
   // Odyssey RA 387 / 388 = 2.3L F23A (vPIC JHMRA3870WC200588 "F23A7 2.3" + carsales: AU 1st-gen Odyssey = 2.3i only);
   // the 7 vs 8 grade difference is unknown, so no trim — 2026-12-03.
   if (chassis === "RA" && (vin.slice(5, 8) === "387" || vin.slice(5, 8) === "388")) Object.assign(s, { engine: "2.3L petrol (F23A)", engineLitres: "2.3", fuel: "Petrol" });

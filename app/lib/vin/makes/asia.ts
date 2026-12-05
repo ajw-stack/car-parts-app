@@ -702,6 +702,9 @@ function kiaLine(vin: string): Hit | null {
   }
   if (!vin.startsWith("KNA")) return null;
   const l = vin[3];
+  // KNAF + letter at pos 5 + "81", MY2025+ = EV3 SV1 (Pickles KNAFE81AUS6077007 "EV3 SV MY25 GT-Line Long Range" + Windsor Kia
+  // KNAFE81AUS6093658 "2025 Kia EV3 GT-LINE" + carsbat EU KNAFD81A/KNAFE81A = EV3); Cerato BD has a digit at pos 5 — 2026-12-05.
+  if (l === "F" && /[A-Z]/.test(vin[4]) && vin.slice(5, 7) === "81" && (resolveModelYear(vin[9], 1981) ?? 0) >= 2025) return ["EV3", "SV1"];
   if (l === "F") return ["Cerato", "Cerato / Forte"];
   // KNAD also covers the earlier Rio UB (2011–2017): 'YB family' is only shown from MY2018; MY2017 straddles UB/YB;
   // earlier years leave the series undecoded (demoted 2026-12-03 — 2012–2016 Rios were wrongly labelled YB).
@@ -781,6 +784,7 @@ function kiaEngine(vin: string, year: number | null): Eng | null {
         ? ({ A: E("2.0L petrol", "2.0", "Petrol"), "2": E("1.6L turbo petrol", "1.6", "Petrol"), "7": E("1.6L turbo petrol", "1.6", "Petrol") } as Record<string, Eng>)[c] ?? null
         : null;
     case "KNAF":
+      if (/[A-Z]/.test(vin[4]) && vin.slice(5, 7) === "81" && y >= 2025) return E("Electric", "", "Electric");   // EV3
       if (y >= 2019) return ({ C: E("2.0L petrol", "2.0", "Petrol"), "7": E("1.6L turbo petrol (GT)", "1.6", "Petrol") } as Record<string, Eng>)[c] ?? null;      // Cerato BD
       // KNAFU6 + 2 in MY2013 is still the TD (recall REC-006105 TD list: every VIN KNAFU612; vPIC "2.0 MPI Theta II").
       // Also KNAFT / KNAFW + 2 at MY2013 = TD 2.0 G4KD (catcar KNAFW412MD5648981 "CERATO 08 … 2000 THETA 2" + REC-006105 TD list
@@ -796,15 +800,25 @@ function kiaEngine(vin: string, year: number | null): Eng | null {
     // Sorento XM (KNAKU): 4 = 2.2 CRDi D4HB (catcar factory record KNAKU814SE5440157 + AU listings with KNAKU814 VINs all
     // diesel: shopforcars, carsguide, caradvice), added 2026-12-03.
     // Sorento BL (KNAJC): 4 = 2.5 CRDi D4CB (catcar + partsclub wrecker listing KNAJC524885779890 "DIESEL, 2.5, TURBO, BL"), 2026-12-03.
-    case "KNAJ": return vin[4] === "C" && c === "4" ? E("2.5L turbo diesel (CRDi, D4CB)", "2.5", "Diesel") : null;
+    // Sorento BL 5 = 3.3 V6 Lambda G6DB, MY2007–2009 (catcar "3300 LAMBDA MPI" ×2 + nurbank.kz engine G6DB7H… + australiancar.reviews);
+    // 6 = 3.8 V6 G6DA, MY2006–2007 (catcar "3800 CC" ×2 + australiancar.reviews BL Series II 3.8 G6DA). Soul PS 4 = 2.0 Nu G4NA,
+    // MY2017–2019 (catcar "SOUL 16, 2000 NU MPI" + Pickles G4NA) — 2026-12-05.
+    case "KNAJ": if (vin[4] === "P") return c === "4" && y >= 2017 && y <= 2019 ? E("2.0L petrol (Nu MPi, G4NA)", "2.0", "Petrol") : null;
+      if (vin[4] !== "C") return null;
+      return c === "4" ? E("2.5L turbo diesel (CRDi, D4CB)", "2.5", "Diesel")
+        : c === "5" && y >= 2007 && y <= 2009 ? E("3.3L V6 petrol (Lambda, G6DB)", "3.3", "Petrol")
+        : c === "6" && y >= 2006 && y <= 2007 ? E("3.8L V6 petrol (Lambda, G6DA)", "3.8", "Petrol") : null;
     // Sorento XM 3 = 3.5 V6 Lambda II G6DC, MY2012–2014 (catcar "3500 LAMBDA 2 MPI" ×3 + Pickles KNAKU813MD5393614 G6DC), 2026-12-03.
     case "KNAK": return vin[4] === "U" && c === "4" ? E("2.2L turbo diesel (CRDi, D4HB)", "2.2", "Diesel")
-      : vin[4] === "U" && c === "3" && y >= 2012 && y <= 2014 ? E("3.5L V6 petrol (Lambda II, G6DC)", "3.5", "Petrol") : null;
+      : vin[4] === "U" && c === "3" && y >= 2012 && y <= 2014 ? E("3.5L V6 petrol (Lambda II, G6DC)", "3.5", "Petrol")
+      // XM 1 = 2.4 Theta II MPi G4KE, MY2010–2013 (catcar "2400 THETA 2 MPI" ×2 + haicj.com "KNAKU811 … G4KE"), 2026-12-05.
+      : vin[4] === "U" && c === "1" && y >= 2010 && y <= 2013 ? E("2.4L petrol (Theta II MPi, G4KE)", "2.4", "Petrol") : null;
     case "KNAN": return ({ A: E("1.6L turbo petrol hybrid", "1.6", "Hybrid"), B: E("2.2L turbo diesel", "2.2", "Diesel"), "3": E("3.5L V6 petrol", "3.5", "Petrol") } as Record<string, Eng>)[c] ?? null;
     case "KNAP":
       // Sorento UM: B 2.2 diesel, 4 3.3 V6 (MY15–17), 5 3.5 V6 (MY18 on) — Autotrader + drive.com.au listings (2026-11-20).
       if (vin[4] === "H") return ({ B: E("2.2L turbo diesel", "2.2", "Diesel"), "4": E("3.3L V6 petrol", "3.3", "Petrol"), "5": E("3.5L V6 petrol", "3.5", "Petrol") } as Record<string, Eng>)[c] ?? null;
-      if (y >= 2022) return ({ C: E("2.0L turbo diesel", "2.0", "Diesel"), D: E("2.0L petrol", "2.0", "Petrol"), G: E("1.6L turbo petrol hybrid", "1.6", "Hybrid") } as Record<string, Eng>)[c] ?? null; // Sportage NQ5
+      // NQ5 B = 1.6 T-GDi G4FP (Pickles KNAPX81BWN… G4FP ×3 + Col Crawford Kia KNAPX81BST7478244 "1.6 petrol"), 2026-12-05.
+      if (y >= 2022) return ({ C: E("2.0L turbo diesel", "2.0", "Diesel"), D: E("2.0L petrol", "2.0", "Petrol"), G: E("1.6L turbo petrol hybrid", "1.6", "Hybrid"), B: E("1.6L turbo petrol (T-GDi, G4FP)", "1.6", "Petrol") } as Record<string, Eng>)[c] ?? null; // Sportage NQ5
       if (y >= 2016) return ({ A: E("2.0L petrol", "2.0", "Petrol"), C: E("2.4L petrol", "2.4", "Petrol"), "3": E("2.0L turbo diesel", "2.0", "Diesel") } as Record<string, Eng>)[c] ?? null; // Sportage QL
       // Sportage SL (MY2011–2015): 1 = 2.0 G4KD (4 Pickles KNAPB811 + partsclub), 2 = 2.4 G4KE (Pickles engine no. G4KEDH… +
       // catcar), 3 = 2.0 CRDi D4HA (Pickles engine no. D4HADZ… + catcar) — 2026-12-03.
@@ -822,6 +836,8 @@ function kiaEngine(vin: string, year: number | null): Eng | null {
       if (c === "3" && y >= 2006 && y <= 2010) return E("3.8L V6 petrol (Lambda, G6DA)", "3.8", "Petrol");
       // VQ 2 = 2.7 V6 Mu G6EA, MY2006–2009 (catcar "2700 MU DOHC MPI" ×3 + Basco-family "Carnival VQ MB752 … 2.7L G6EA"), 2026-12-03.
       if (c === "2" && y >= 2006 && y <= 2009) return E("2.7L V6 petrol (Mu, G6EA)", "2.7", "Petrol");
+      // VQ 4 = 2.9 CRDi J3 diesel, MY2009–2011 (catcar "2900 J3 TCI DIESEL" ×2 + australiancar.reviews Mar 2009–May 2011), 2026-12-05.
+      if (c === "4" && y >= 2009 && y <= 2011) return E("2.9L turbo diesel (CRDi, J3)", "2.9", "Diesel");
       return ({ "7": E("3.5L V6 petrol", "3.5", "Petrol") } as Record<string, Eng>)[c] ?? null;
     default: return null;
   }
@@ -848,7 +864,8 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
     return null;
   }
   // Elantra HD (to MY2010): D = 2.0 Beta G4GC (catcar KMHDT41DR7U266620 + Wikibooks + youcanic), added 2026-12-03.
-  if (pre === "KMHD" && vin[5] === "4" && y > 0 && y <= 2010) return c === "D" ? E("2.0L petrol (Beta, G4GC)", "2.0", "Petrol") : null;
+  // Extended to MY2011 2026-12-05 (catcar KMHDT41DMBU… "ELANTRA 06, 2000 BETA MPI" ×3 + Pickles G4GC + REC-005761 "Elantra (HD) 2009-2011").
+  if (pre === "KMHD" && vin[5] === "4" && y > 0 && y <= 2011) return c === "D" ? E("2.0L petrol (Beta, G4GC)", "2.0", "Petrol") : null;
   if (pre === "KMHD" && vin[5] === "4" && y >= 2016) {          // Elantra AD
     return ({ F: E("2.0L petrol (Nu)", "2.0", "Petrol"), B: E("1.6L turbo petrol", "1.6", "Petrol") } as Record<string, Eng>)[c] ?? null;
   }
@@ -889,7 +906,8 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
   if (pre === "KMHC" && y >= 2011 && y <= 2013 && c === "U") return E("1.6L turbo diesel (CRDi, D4FB)", "1.6", "Diesel");
   if (pre === "KMHC" && y >= 2014 && y <= 2019 && c === "E") return E("1.6L petrol (Gamma GDi, G4FD)", "1.6", "Petrol");
   // Santa Fe DM (KMHS, MY2013–2018): X = 2.2 CRDi D4HB (catcar + Bunnings Basco "DM SU81X, DM ST81X ... 2.2L Diesel D4HB").
-  if (pre === "KMHS" && y >= 2013 && y <= 2018 && c === "X") return E("2.2L turbo diesel (CRDi, D4HB)", "2.2", "Diesel");
+  // MY2012 KMHSU/KMHST 81X = DM too (catcar KMHSU81XSCU000256 "SANTA FE 12" built 06/2012 + REC-006041 DM list); KMHSH MY2012 = CM, excluded.
+  if (pre === "KMHS" && (y >= 2013 || (y === 2012 && "UT".includes(vin[4]))) && y <= 2018 && c === "X") return E("2.2L turbo diesel (CRDi, D4HB)", "2.2", "Diesel");
   // Santa Fe DM MY2016–2018: E = 3.3 V6 Lambda II MPi (Santa Fe 30 / Active X; Woodleys + Adelaide City Renault + Geoff King
   // listings with KMHSU81E… VINs + catcar 3300 Lambda 2) — 2026-12-03 (round-4 refutation withdrawn).
   if (pre === "KMHS" && y >= 2016 && y <= 2018 && c === "E") return E("3.3L V6 petrol (Lambda II MPi)", "3.3", "Petrol");
@@ -903,6 +921,8 @@ function hyundaiEngine(vin: string, year: number | null): Eng | null {
   if (pre === "KMHS" && y >= 2013 && y <= 2018 && c === "B") return E("2.4L petrol (Theta II GDi, G4KJ)", "2.4", "Petrol");
   // iLoad TQ (KMFW): K = 2.5 CRDi D4CB (catcar + Bunnings Basco "TQ WBX7K ... 2.5L Diesel D4CB").
   if (pre === "KMFW" && c === "K") return E("2.5L turbo diesel (CRDi, D4CB)", "2.5", "Diesel");
+  // iLoad J = 2.5 CRDi D4CB (A engine), MY2008–2012 (catcar ×4 + Pickles engine nos. D4CBB…), 2026-12-05.
+  if (pre === "KMFW" && c === "J" && y >= 2008 && y <= 2012) return E("2.5L turbo diesel (CRDi, D4CB)", "2.5", "Diesel");
   // ix35 / Tucson LM to MY2015: B = 2.0 Theta II G4KD (catcar KMHJT81BLDU531807 + TMAJU81BMDJ376056 + Wikibooks), 2026-12-03.
   if ((pre === "KMHJ" || pre === "TMAJ") && y > 0 && y <= 2015 && c === "B") return E("2.0L petrol (Theta II, G4KD)", "2.0", "Petrol");
   // ix35 LM: C = 2.4 MPi G4KE (Pickles engine no. G4KEAU… + catcar); G = 2.4 GDi G4KJ, MY2014–2015 (machter fitment
@@ -964,7 +984,8 @@ function kiaTrim(vin: string, year: number | null): string | null {
     case "KNAN": return t({ B: "S", C: "Si / Platinum / Sport+ / GT-Line" });     // Carnival KA4
     // Carnival YP: B = S, C = Si / SLi / Platinum (Grays, The Yard WA, Lin Autos, Car Matars, Daniels, Adelaide City GWM).
     case "KNAM": return y >= 2015 ? t({ B: "S", C: "Si / SLi / Platinum" }) : null;
-    case "KNAF": return y >= 2019 ? t({ "2": "S / Sport", "3": "Sport+", "4": "GT" }) : null; // Cerato BD
+    case "KNAF": if (/[A-Z]/.test(c) && vin.slice(5, 7) === "81" && y >= 2025) return c === "E" ? "GT-Line" : null;   // EV3
+      return y >= 2019 ? t({ "2": "S / Sport", "3": "Sport+", "4": "GT" }) : null; // Cerato BD
     case "KNAE":
       // Seltos SP3: B = S (drive.com.au + autotrader), E = GT-Line (Tynan Kia stock + autotrader; RAV) — L Sport and
       // C Sport+ not yet two-sourced.
