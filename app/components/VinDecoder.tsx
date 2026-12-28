@@ -1,7 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useState, useTransition } from "react";
-import type { DecodedVehicle, DecodeResult } from "../lib/vin/types";
+import type { DecodedVehicle, DecodeResult, VinDetails } from "../lib/vin/types";
 import type { VinBreakdown } from "../lib/vin/engine";
 import { supabase } from "../lib/supabaseClient";
 import { COMING_SOON, PLAN } from "../lib/billing/config";
@@ -20,6 +20,7 @@ export default function VinDecoder({ enableSave = false, onSaved }: Props) {
   const [vin, setVin] = useState("");
   const [vehicle, setVehicle] = useState<DecodedVehicle | null>(null);
   const [breakdown, setBreakdown] = useState<VinBreakdown | null>(null);
+  const [additional, setAdditional] = useState<VinDetails | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [gate, setGate] = useState<GateReason | null>(null);
   const [warning, setWarning] = useState<string | null>(null);
@@ -36,6 +37,7 @@ export default function VinDecoder({ enableSave = false, onSaved }: Props) {
     setWarning(null);
     setVehicle(null);
     setBreakdown(null);
+    setAdditional(null);
     setSaved(false);
     startDecode(async () => {
       const { data: { session } } = await supabase.auth.getSession();
@@ -43,6 +45,7 @@ export default function VinDecoder({ enableSave = false, onSaved }: Props) {
       const res = await fetch(`/api/vin/decode?vin=${encodeURIComponent(vin)}`, { headers });
       const data = (await res.json()) as GatedResult;
       if (data.breakdown?.valid) setBreakdown(data.breakdown);
+      if (data.additional) setAdditional(data.additional);
       if (!data.ok || !data.vehicle) {
         if (data.billing?.reason) setGate(data.billing.reason);
         setError(data.error ?? "Decode failed.");
@@ -192,6 +195,9 @@ export default function VinDecoder({ enableSave = false, onSaved }: Props) {
         </div>
       )}
 
+      {/* Saved precise details for this exact VIN */}
+      {additional && !gate && <AdditionalVinDetails details={additional} />}
+
       {/* Position-by-position breakdown */}
       {breakdown && <BreakdownTable breakdown={breakdown} />}
 
@@ -243,6 +249,40 @@ function Field({ label, value }: { label: string; value: string | null }) {
     <div className="bg-white px-5 py-3">
       <dt className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">{label}</dt>
       <dd className="mt-0.5 text-sm font-medium text-[#111827]">{value}</dd>
+    </div>
+  );
+}
+
+function formatDate(iso: string | null): string | null {
+  if (!iso) return null;
+  const ym = iso.match(/^(\d{4})-(\d{2})$/); // month only, as on a build plate
+  if (ym) return new Date(Number(ym[1]), Number(ym[2]) - 1, 1).toLocaleDateString("en-AU", { month: "short", year: "numeric" });
+  const d = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-AU", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+}
+
+function AdditionalVinDetails({ details }: { details: VinDetails }) {
+  const rows: [string, string | null][] = [
+    ["Description", details.description],
+    ["Model Code", details.modelCode],
+    ["Colour", details.colour],
+    ["Paint Code", details.paintCode],
+    ["Build Date", formatDate(details.buildDate)],
+    ["Compliance Date", formatDate(details.complianceDate)],
+    ["Warranty Start", formatDate(details.warrantyStart)],
+    ["Engine Number", details.engineNumber],
+    ...details.extra.map((e): [string, string] => [e.label, e.value]),
+  ];
+  return (
+    <div className="rounded-xl border border-gray-200 overflow-hidden">
+      <div className="bg-[#02070d] px-5 py-3">
+        <h3 className="text-sm font-bold text-white">Additional VIN details</h3>
+        <p className="text-xs text-white/50 mt-0.5">Details we hold on record for this exact VIN.</p>
+      </div>
+      <div className="grid grid-cols-2 gap-px bg-gray-100">
+        {rows.map(([label, value]) => <Field key={label} label={label} value={value} />)}
+      </div>
     </div>
   );
 }

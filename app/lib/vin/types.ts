@@ -26,9 +26,24 @@ export interface DecodedVehicle {
   rawErrors: string | null;
 }
 
+/** "Additional VIN details": precise facts saved for one exact VIN (every field optional). */
+export interface VinDetails {
+  description: string | null;
+  modelCode: string | null;
+  colour: string | null;
+  paintCode: string | null;
+  buildDate: string | null;      // 'YYYY-MM' or 'YYYY-MM-DD'
+  complianceDate: string | null; // 'YYYY-MM' or 'YYYY-MM-DD'
+  warrantyStart: string | null;  // ISO date
+  engineNumber: string | null;
+  extra: { label: string; value: string }[];
+}
+
 export interface DecodeResult {
   ok: boolean;
   vehicle?: DecodedVehicle;
+  /** Saved details for this exact VIN, if we hold any. */
+  additional?: VinDetails;
   /** Position-by-position breakdown (WMI first, then positions 4–17). */
   breakdown?: VinBreakdown;
   error?: string;

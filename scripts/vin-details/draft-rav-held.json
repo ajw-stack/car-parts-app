@@ -1,0 +1,915 @@
+[
+ {
+  "vin": "MA1NY2NWPS2D55935",
+  "facts": {
+   "Vehicle type approval": "VTA-065084",
+   "Build month (RAV)": "04/2025",
+   "Power (RAV)": "82 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=MA1NY2NWPS2D55935"
+ },
+ {
+  "vin": "MA1NH2ZFFS6B55019",
+  "facts": {
+   "Vehicle type approval": "VTA-060924",
+   "Build month (RAV)": "02/2025",
+   "Power (RAV)": "149 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=MA1NH2ZFFS6B55019"
+ },
+ {
+  "vin": "MA1TK4YGTT6077324",
+  "facts": {
+   "Vehicle type approval": "VTA-060829",
+   "Build month (RAV)": "10/2025",
+   "Power (RAV)": "129 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=MA1TK4YGTT6077324"
+ },
+ {
+  "vin": "MA1RE2VG2M2F11902",
+  "facts": {
+   "Vehicle type approval": "VTA-035403",
+   "Build month (RAV)": "06/2021"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=MA1RE2VG2M2F11902"
+ },
+ {
+  "vin": "MA1RC4XWPP2035134",
+  "facts": {
+   "Vehicle type approval": "VTA-035403",
+   "Build month (RAV)": "08/2022"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=MA1RC4XWPP2035134"
+ },
+ {
+  "vin": "MA1RE4VG2N2E12000",
+  "facts": {
+   "Vehicle type approval": "VTA-035403",
+   "Build month (RAV)": "05/2022"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=MA1RE4VG2N2E12000"
+ },
+ {
+  "vin": "KPT50B1ESMP078560",
+  "facts": {
+   "Vehicle type approval": "VTA-048879",
+   "Build month (RAV)": "11/2021",
+   "Power (RAV)": "149 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPT50B1ESMP078560"
+ },
+ {
+  "vin": "KPT50B1ESPP102355",
+  "facts": {
+   "Vehicle type approval": "VTA-048879",
+   "Build month (RAV)": "09/2023",
+   "Power (RAV)": "149 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPT50B1ESPP102355"
+ },
+ {
+  "vin": "KPAY61EESPP197338",
+  "facts": {
+   "Vehicle type approval": "VTA-049402",
+   "Build month (RAV)": "11/2022",
+   "Power (RAV)": "133 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPAY61EESPP197338"
+ },
+ {
+  "vin": "KPAYA1EESRP232372",
+  "facts": {
+   "Vehicle type approval": "VTA-049402",
+   "Build month (RAV)": "01/2024",
+   "Power (RAV)": "133 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPAYA1EESRP232372"
+ },
+ {
+  "vin": "KPT70A1YSPP086699",
+  "facts": {
+   "Vehicle type approval": "VTA-050361",
+   "Build month (RAV)": "02/2023",
+   "Power (RAV)": "120 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPT70A1YSPP086699"
+ },
+ {
+  "vin": "KPT70A1USMP065227",
+  "facts": {
+   "Vehicle type approval": "VTA-050361",
+   "Build month (RAV)": "12/2021",
+   "Power (RAV)": "100 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPT70A1USMP065227"
+ },
+ {
+  "vin": "KPTF0A1RSTP128827",
+  "facts": {
+   "Vehicle type approval": "VTA-064724",
+   "Build month (RAV)": "10/2025",
+   "Power (RAV)": "110 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPTF0A1RSTP128827"
+ },
+ {
+  "vin": "KPTF0A1YSTP134497",
+  "facts": {
+   "Vehicle type approval": "VTA-050361",
+   "Build month (RAV)": "12/2025",
+   "Power (RAV)": "120 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPTF0A1YSTP134497"
+ },
+ {
+  "vin": "KPT10A12STP027379",
+  "facts": {
+   "Vehicle type approval": "VTA-064204",
+   "Build month (RAV)": "12/2025",
+   "Power (RAV)": "152 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPT10A12STP027379"
+ },
+ {
+  "vin": "KPA1A1E3STP010477",
+  "facts": {
+   "Vehicle type approval": "VTA-065524",
+   "Build month (RAV)": "12/2025",
+   "Power (RAV)": "304 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KPA1A1E3STP010477"
+ },
+ {
+  "vin": "KMTG341AMPU118822",
+  "facts": {
+   "Vehicle type approval": "VTA-049012",
+   "Build month (RAV)": "12/2022",
+   "Power (RAV)": "179 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KMTG341AMPU118822"
+ },
+ {
+  "vin": "KMTG541EMSU159701",
+  "facts": {
+   "Vehicle type approval": "VTA-049012",
+   "Build month (RAV)": "03/2025",
+   "Power (RAV)": "274 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KMTG541EMSU159701"
+ },
+ {
+  "vin": "KMTGB41DSPU180863",
+  "facts": {
+   "Vehicle type approval": "VTA-050814",
+   "Build month (RAV)": "01/2023",
+   "Power (RAV)": "279 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KMTGB41DSPU180863"
+ },
+ {
+  "vin": "KMTGE411RNU001903",
+  "facts": {
+   "Vehicle type approval": "VTA-050814",
+   "Build month (RAV)": "01/2022",
+   "Power (RAV)": "272 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KMTGE411RNU001903"
+ },
+ {
+  "vin": "KMTHB61CSTU328462",
+  "facts": {
+   "Vehicle type approval": "VTA-050818",
+   "Build month (RAV)": "12/2025",
+   "Power (RAV)": "279 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KMTHB61CSTU328462"
+ },
+ {
+  "vin": "KMTMA81BSSU196598",
+  "facts": {
+   "Vehicle type approval": "VTA-051321",
+   "Build month (RAV)": "08/2024",
+   "Power (RAV)": "224 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KMTMA81BSSU196598"
+ },
+ {
+  "vin": "KMTMA811RSU009831",
+  "facts": {
+   "Vehicle type approval": "VTA-051321",
+   "Build month (RAV)": "03/2025",
+   "Power (RAV)": "360 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KMTMA811RSU009831"
+ },
+ {
+  "vin": "KMTKE81BRNU007132",
+  "facts": {
+   "Vehicle type approval": "VTA-060077",
+   "Build month (RAV)": "06/2022",
+   "Power (RAV)": "360 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=KMTKE81BRNU007132"
+ },
+ {
+  "vin": "HACAALB3XT1K05288",
+  "facts": {
+   "RAV model code": "AY5",
+   "Vehicle type approval": "VTA-065478",
+   "Power (RAV)": "150 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HACAALB3XT1K05288"
+ },
+ {
+  "vin": "HACAALB36S1K02175",
+  "facts": {
+   "RAV model code": "AY5",
+   "Vehicle type approval": "VTA-065478",
+   "Power (RAV)": "150 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HACAALB36S1K02175"
+ },
+ {
+  "vin": "HACAALB37T1K05247",
+  "facts": {
+   "RAV model code": "AY5",
+   "Vehicle type approval": "VTA-065478",
+   "Power (RAV)": "150 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HACAALB37T1K05247"
+ },
+ {
+  "vin": "HACAALB36T1K05384",
+  "facts": {
+   "RAV model code": "AY5",
+   "Vehicle type approval": "VTA-065478",
+   "Power (RAV)": "150 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HACAALB36T1K05384"
+ },
+ {
+  "vin": "HACAALB30T3F12587",
+  "facts": {
+   "RAV model code": "AY2",
+   "Vehicle type approval": "VTA-065886",
+   "Power (RAV)": "150 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HACAALB30T3F12587"
+ },
+ {
+  "vin": "HACAALB36T3F11931",
+  "facts": {
+   "RAV model code": "AY2",
+   "Vehicle type approval": "VTA-065886",
+   "Power (RAV)": "150 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HACAALB36T3F11931"
+ },
+ {
+  "vin": "HACAALB37T3F13574",
+  "facts": {
+   "RAV model code": "AY2",
+   "Vehicle type approval": "VTA-065886",
+   "Power (RAV)": "150 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HACAALB37T3F13574"
+ },
+ {
+  "vin": "HACAALB37T3F12151",
+  "facts": {
+   "RAV model code": "AY2",
+   "Vehicle type approval": "VTA-065886",
+   "Power (RAV)": "150 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HACAALB37T3F12151"
+ },
+ {
+  "vin": "HESCA2C41RS158844",
+  "facts": {
+   "RAV model code": "HC11",
+   "Vehicle type approval": "VTA-063797",
+   "Build month (RAV)": "07/2024",
+   "Power (RAV)": "315 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESCA2C41RS158844"
+ },
+ {
+  "vin": "HESCA2C49RS130273",
+  "facts": {
+   "RAV model code": "HC11",
+   "Vehicle type approval": "VTA-063797",
+   "Build month (RAV)": "06/2024",
+   "Power (RAV)": "315 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESCA2C49RS130273"
+ },
+ {
+  "vin": "HESCA2C44RS130259",
+  "facts": {
+   "RAV model code": "HC11",
+   "Vehicle type approval": "VTA-063797",
+   "Build month (RAV)": "06/2024",
+   "Power (RAV)": "315 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESCA2C44RS130259"
+ },
+ {
+  "vin": "HESCR1C47RS130243",
+  "facts": {
+   "RAV model code": "HC11",
+   "Vehicle type approval": "VTA-063797",
+   "Build month (RAV)": "06/2024",
+   "Power (RAV)": "200 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESCR1C47RS130243"
+ },
+ {
+  "vin": "HESCR1C45RS131049",
+  "facts": {
+   "RAV model code": "HC11",
+   "Vehicle type approval": "VTA-063797",
+   "Build month (RAV)": "06/2024",
+   "Power (RAV)": "200 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESCR1C45RS131049"
+ },
+ {
+  "vin": "HESCR1C40RS130276",
+  "facts": {
+   "RAV model code": "HC11",
+   "Vehicle type approval": "VTA-063797",
+   "Build month (RAV)": "06/2024",
+   "Power (RAV)": "200 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESCR1C40RS130276"
+ },
+ {
+  "vin": "HESXA2C4XRS160268",
+  "facts": {
+   "RAV model code": "HX11",
+   "Vehicle type approval": "VTA-063884",
+   "Build month (RAV)": "07/2024",
+   "Power (RAV)": "315 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESXA2C4XRS160268"
+ },
+ {
+  "vin": "HESXA2C48RS159846",
+  "facts": {
+   "RAV model code": "HX11",
+   "Vehicle type approval": "VTA-063884",
+   "Build month (RAV)": "07/2024",
+   "Power (RAV)": "315 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESXA2C48RS159846"
+ },
+ {
+  "vin": "HESXA2C40RS128848",
+  "facts": {
+   "RAV model code": "HX11",
+   "Vehicle type approval": "VTA-063884",
+   "Build month (RAV)": "06/2024",
+   "Power (RAV)": "315 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESXA2C40RS128848"
+ },
+ {
+  "vin": "HESXR1C4XRS159835",
+  "facts": {
+   "RAV model code": "HX11",
+   "Vehicle type approval": "VTA-063884",
+   "Build month (RAV)": "07/2024",
+   "Power (RAV)": "200 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESXR1C4XRS159835"
+ },
+ {
+  "vin": "HESXR1C44RS128838",
+  "facts": {
+   "RAV model code": "HX11",
+   "Vehicle type approval": "VTA-063884",
+   "Build month (RAV)": "06/2024",
+   "Power (RAV)": "200 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESXR1C44RS128838"
+ },
+ {
+  "vin": "HESXR1C49RS161852",
+  "facts": {
+   "RAV model code": "HX11",
+   "Vehicle type approval": "VTA-063884",
+   "Build month (RAV)": "07/2024",
+   "Power (RAV)": "200 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=HESXR1C49RS161852"
+ },
+ {
+  "vin": "L1NNSGHAXRB095247",
+  "facts": {
+   "RAV model code": "G6",
+   "Vehicle type approval": "VTA-064130",
+   "Power (RAV)": "190 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L1NNSGHAXRB095247"
+ },
+ {
+  "vin": "L1NNSGHA8SB138781",
+  "facts": {
+   "RAV model code": "G6",
+   "Vehicle type approval": "VTA-064130",
+   "Power (RAV)": "190 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L1NNSGHA8SB138781"
+ },
+ {
+  "vin": "L1NNSGHA7SB126590",
+  "facts": {
+   "RAV model code": "G6",
+   "Vehicle type approval": "VTA-064130",
+   "Power (RAV)": "190 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L1NNSGHA7SB126590"
+ },
+ {
+  "vin": "L1NNSGHA2SB137786",
+  "facts": {
+   "RAV model code": "G6",
+   "Vehicle type approval": "VTA-064130",
+   "Power (RAV)": "210 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L1NNSGHA2SB137786"
+ },
+ {
+  "vin": "L1NNSGHC5TB054744",
+  "facts": {
+   "RAV model code": "H93",
+   "Vehicle type approval": "VTA-066164",
+   "Power (RAV)": "395 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L1NNSGHC5TB054744"
+ },
+ {
+  "vin": "L1NNSGHC9TB051345",
+  "facts": {
+   "RAV model code": "H93",
+   "Vehicle type approval": "VTA-066164",
+   "Power (RAV)": "395 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L1NNSGHC9TB051345"
+ },
+ {
+  "vin": "L1NNSGHC2TB053504",
+  "facts": {
+   "RAV model code": "H93",
+   "Vehicle type approval": "VTA-066164",
+   "Power (RAV)": "395 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L1NNSGHC2TB053504"
+ },
+ {
+  "vin": "L1NNSGHC1TB051372",
+  "facts": {
+   "RAV model code": "H93",
+   "Vehicle type approval": "VTA-066164",
+   "Power (RAV)": "255 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L1NNSGHC1TB051372"
+ },
+ {
+  "vin": "L6TBX2019SF305314",
+  "facts": {
+   "RAV model code": "BXE",
+   "Vehicle type approval": "VTA-064018",
+   "Power (RAV)": "200 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TBX2019SF305314"
+ },
+ {
+  "vin": "L6TBX2019SF303272",
+  "facts": {
+   "RAV model code": "BXE",
+   "Vehicle type approval": "VTA-064018",
+   "Power (RAV)": "200 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TBX2019SF303272"
+ },
+ {
+  "vin": "L6TBX2013SF303350",
+  "facts": {
+   "RAV model code": "BXE",
+   "Vehicle type approval": "VTA-064018",
+   "Power (RAV)": "200 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TBX2013SF303350"
+ },
+ {
+  "vin": "L6TBX2039SF304729",
+  "facts": {
+   "RAV model code": "BXE",
+   "Vehicle type approval": "VTA-064018",
+   "Power (RAV)": "315 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TBX2039SF304729"
+ },
+ {
+  "vin": "L6TBX2SCXTF205075",
+  "facts": {
+   "RAV model code": "BXE",
+   "Vehicle type approval": "VTA-065155",
+   "Power (RAV)": "365 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TBX2SCXTF205075"
+ },
+ {
+  "vin": "L6TE21SB3VY028258",
+  "facts": {
+   "RAV model code": "E245",
+   "Vehicle type approval": "VTA-064481",
+   "Power (RAV)": "160 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TE21SB3VY028258"
+ },
+ {
+  "vin": "L6TE21SB9VY029107",
+  "facts": {
+   "RAV model code": "E245",
+   "Vehicle type approval": "VTA-064481",
+   "Power (RAV)": "160 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TE21SB9VY029107"
+ },
+ {
+  "vin": "L6TE21SBXVY028256",
+  "facts": {
+   "RAV model code": "E245",
+   "Vehicle type approval": "VTA-064481",
+   "Power (RAV)": "160 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TE21SBXVY028256"
+ },
+ {
+  "vin": "L6TE21SB6VY007551",
+  "facts": {
+   "RAV model code": "E245",
+   "Vehicle type approval": "VTA-064481",
+   "Power (RAV)": "160 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TE21SB6VY007551"
+ },
+ {
+  "vin": "L6TEF604XSP951893",
+  "facts": {
+   "RAV model code": "EF2",
+   "Vehicle type approval": "VTA-064361",
+   "Power (RAV)": "450 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TEF604XSP951893"
+ },
+ {
+  "vin": "L6TZA1S48TN015090",
+  "facts": {
+   "RAV model code": "G00",
+   "Vehicle type approval": "VTA-065421",
+   "Power (RAV)": "475 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TZA1S48TN015090"
+ },
+ {
+  "vin": "L6TZA1S42TN004909",
+  "facts": {
+   "RAV model code": "G00",
+   "Vehicle type approval": "VTA-065421",
+   "Power (RAV)": "475 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TZA1S42TN004909"
+ },
+ {
+  "vin": "L6TZA1S49TN035705",
+  "facts": {
+   "RAV model code": "G00",
+   "Vehicle type approval": "VTA-065421",
+   "Power (RAV)": "475 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TZA1S49TN035705"
+ },
+ {
+  "vin": "L6TZA1S54TN031344",
+  "facts": {
+   "RAV model code": "G00",
+   "Vehicle type approval": "VTA-065421",
+   "Power (RAV)": "310 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TZA1S54TN031344"
+ },
+ {
+  "vin": "L6TZA1S55TN009045",
+  "facts": {
+   "RAV model code": "G00",
+   "Vehicle type approval": "VTA-065421",
+   "Power (RAV)": "310 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=L6TZA1S55TN009045"
+ },
+ {
+  "vin": "LB3EH20F3VX010525",
+  "facts": {
+   "RAV model code": "E22H",
+   "Vehicle type approval": "VTA-066283",
+   "Power (RAV)": "85 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3EH20F3VX010525"
+ },
+ {
+  "vin": "LB3EH20F8VX004428",
+  "facts": {
+   "RAV model code": "E22H",
+   "Vehicle type approval": "VTA-066283",
+   "Power (RAV)": "85 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3EH20F8VX004428"
+ },
+ {
+  "vin": "LB3EH20F7VX000516",
+  "facts": {
+   "RAV model code": "E22H",
+   "Vehicle type approval": "VTA-066283",
+   "Power (RAV)": "85 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3EH20F7VX000516"
+ },
+ {
+  "vin": "LB3EH20F0VX009641",
+  "facts": {
+   "RAV model code": "E22H",
+   "Vehicle type approval": "VTA-066283",
+   "Power (RAV)": "60 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3EH20F0VX009641"
+ },
+ {
+  "vin": "LB3P11SD9VH316125",
+  "facts": {
+   "RAV model code": "P145",
+   "Vehicle type approval": "VTA-065413",
+   "Power (RAV)": "193 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3P11SD9VH316125"
+ },
+ {
+  "vin": "LB3P11SD0TH357840",
+  "facts": {
+   "RAV model code": "P145",
+   "Vehicle type approval": "VTA-065413",
+   "Power (RAV)": "193 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3P11SD0TH357840"
+ },
+ {
+  "vin": "LB3P11SD5VH310418",
+  "facts": {
+   "RAV model code": "P145",
+   "Vehicle type approval": "VTA-065413",
+   "Power (RAV)": "193 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3P11SD5VH310418"
+ },
+ {
+  "vin": "LB3P11SD4VH304867",
+  "facts": {
+   "RAV model code": "P145",
+   "Vehicle type approval": "VTA-065413",
+   "Power (RAV)": "193 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3P11SD4VH304867"
+ },
+ {
+  "vin": "LB3P11SP4VH314891",
+  "facts": {
+   "RAV model code": "P145",
+   "Vehicle type approval": "VTA-065413",
+   "Power (RAV)": "313 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3P11SP4VH314891"
+ },
+ {
+  "vin": "LB3P11SP7VH314996",
+  "facts": {
+   "RAV model code": "P145",
+   "Vehicle type approval": "VTA-065413",
+   "Power (RAV)": "313 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3P11SP7VH314996"
+ },
+ {
+  "vin": "LB3P11SP1VH314881",
+  "facts": {
+   "RAV model code": "P145",
+   "Vehicle type approval": "VTA-065413",
+   "Power (RAV)": "313 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LB3P11SP1VH314881"
+ },
+ {
+  "vin": "LFZ63AN52RD075131",
+  "facts": {
+   "RAV model code": "B11",
+   "Vehicle type approval": "VTA-064263",
+   "Power (RAV)": "160 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LFZ63AN52RD075131"
+ },
+ {
+  "vin": "LFZ93AN91SD112871",
+  "facts": {
+   "RAV model code": "B11",
+   "Vehicle type approval": "VTA-064263",
+   "Power (RAV)": "158 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LFZ93AN91SD112871"
+ },
+ {
+  "vin": "LFZ93AN97SD112888",
+  "facts": {
+   "RAV model code": "B11",
+   "Vehicle type approval": "VTA-064263",
+   "Power (RAV)": "158 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LFZ93AN97SD112888"
+ },
+ {
+  "vin": "LFZ93AN95SD112887",
+  "facts": {
+   "RAV model code": "B11",
+   "Vehicle type approval": "VTA-064263",
+   "Power (RAV)": "158 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LFZ93AN95SD112887"
+ },
+ {
+  "vin": "LFZA5AE26TE010066",
+  "facts": {
+   "RAV model code": "A12",
+   "Vehicle type approval": "VTA-065599",
+   "Power (RAV)": "160 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LFZA5AE26TE010066"
+ },
+ {
+  "vin": "LMGHT1L21T3284460",
+  "facts": {
+   "RAV model code": "A79",
+   "Vehicle type approval": "VTA-065570",
+   "Power (RAV)": "125 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGHT1L21T3284460"
+ },
+ {
+  "vin": "LMGHT1L23T3278966",
+  "facts": {
+   "RAV model code": "A79",
+   "Vehicle type approval": "VTA-065570",
+   "Power (RAV)": "125 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGHT1L23T3278966"
+ },
+ {
+  "vin": "LMGHT1L25T3284512",
+  "facts": {
+   "RAV model code": "A79",
+   "Vehicle type approval": "VTA-065570",
+   "Power (RAV)": "125 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGHT1L25T3284512"
+ },
+ {
+  "vin": "LMGHT1L26T3284504",
+  "facts": {
+   "RAV model code": "A79",
+   "Vehicle type approval": "VTA-065570",
+   "Power (RAV)": "125 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGHT1L26T3284504"
+ },
+ {
+  "vin": "LMGHT1L87T3273256",
+  "facts": {
+   "RAV model code": "A79",
+   "Vehicle type approval": "VTA-065570",
+   "Power (RAV)": "125 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGHT1L87T3273256"
+ },
+ {
+  "vin": "LMGHT1L82T3273293",
+  "facts": {
+   "RAV model code": "A79",
+   "Vehicle type approval": "VTA-065570",
+   "Power (RAV)": "125 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGHT1L82T3273293"
+ },
+ {
+  "vin": "LMGHT1L88T3273251",
+  "facts": {
+   "RAV model code": "A79",
+   "Vehicle type approval": "VTA-065570",
+   "Power (RAV)": "125 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGHT1L88T3273251"
+ },
+ {
+  "vin": "LMGMB1S52T1085829",
+  "facts": {
+   "RAV model code": "A88",
+   "Vehicle type approval": "VTA-065550"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGMB1S52T1085829"
+ },
+ {
+  "vin": "LMGMB1S85T1090114",
+  "facts": {
+   "RAV model code": "A88",
+   "Vehicle type approval": "VTA-065550"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGMB1S85T1090114"
+ },
+ {
+  "vin": "LMGMB1S80T1085435",
+  "facts": {
+   "RAV model code": "A88",
+   "Vehicle type approval": "VTA-065550"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGMB1S80T1085435"
+ },
+ {
+  "vin": "LMGMB1S88S1088453",
+  "facts": {
+   "RAV model code": "A88",
+   "Vehicle type approval": "VTA-065550"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGMB1S88S1088453"
+ },
+ {
+  "vin": "LMGMB1S85T1085785",
+  "facts": {
+   "RAV model code": "A88",
+   "Vehicle type approval": "VTA-065550"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LMGMB1S85T1085785"
+ },
+ {
+  "vin": "LS6C3E0M8SF604618",
+  "facts": {
+   "RAV model code": "C673",
+   "Vehicle type approval": "VTA-064127",
+   "Power (RAV)": "160 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LS6C3E0M8SF604618"
+ },
+ {
+  "vin": "LS6C3E0MXSF605298",
+  "facts": {
+   "RAV model code": "C673",
+   "Vehicle type approval": "VTA-064127",
+   "Power (RAV)": "160 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LS6C3E0MXSF605298"
+ },
+ {
+  "vin": "LS6C3E0M0SF606279",
+  "facts": {
+   "RAV model code": "C673",
+   "Vehicle type approval": "VTA-064127",
+   "Power (RAV)": "160 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LS6C3E0M0SF606279"
+ },
+ {
+  "vin": "LS6C3E1E4TK500059",
+  "facts": {
+   "RAV model code": "SC6501",
+   "Vehicle type approval": "VTA-065176",
+   "Power (RAV)": "252 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LS6C3E1E4TK500059"
+ },
+ {
+  "vin": "LS6C3G0Y5TK500188",
+  "facts": {
+   "RAV model code": "SC6501",
+   "Vehicle type approval": "VTA-065176",
+   "Power (RAV)": "440 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LS6C3G0Y5TK500188"
+ },
+ {
+  "vin": "LS6C3G0Y3TK500254",
+  "facts": {
+   "RAV model code": "SC6501",
+   "Vehicle type approval": "VTA-065176",
+   "Power (RAV)": "440 kW"
+  },
+  "source": "https://www.rover.infrastructure.gov.au/RAVPublicSearch?vinno=LS6C3G0Y3TK500254"
+ }
+]

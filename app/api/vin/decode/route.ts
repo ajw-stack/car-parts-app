@@ -5,6 +5,7 @@ import { decodeVinPositions } from "../../../lib/vin/engine";
 import { vinFingerprint } from "../../../lib/vinFingerprint";
 import type { DecodeResult } from "../../../lib/vin/types";
 import { getUserFromRequest, getBillingStatus, reasonMessage, recordDecode } from "../../../lib/billing/entitlement";
+import { getVinDetails } from "../../../lib/vin/vinDetails";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +30,9 @@ export async function GET(req: NextRequest) {
 
   const fp = vinFingerprint(vin);
 
+  // "Additional VIN details" saved for this exact VIN (looked up alongside the decode).
+  const additionalP = getVinDetails(vin);
+
   // Cache read
   const { data: cached } = await supabaseServer
     .from("vehicle_patterns")
@@ -50,14 +54,18 @@ export async function GET(req: NextRequest) {
     // Local rules win over whatever the cached vPIC-era record says.
     const local = vehicleFromBreakdown(breakdown);
     const merged = { ...cached.raw_json, ...Object.fromEntries(Object.entries(local).filter(([, v]) => v != null)), vin };
+    const additional = await additionalP;
     await recordDecode(user.id, vin);
-    return NextResponse.json<DecodeResult>({ ok: true, vehicle: merged, breakdown });
+    return NextResponse.json<DecodeResult>({ ok: true, vehicle: merged, breakdown, additional });
   }
 
   // Cache miss — decode via NHTSA
   const result = await decodeVin(vin);
+  const additional = await additionalP;
   if (!result.ok || !result.vehicle) {
-    return NextResponse.json<DecodeResult>({ ok: false, error: result.error, breakdown: result.breakdown }, { status: 422 });
+    // The decoder could not place this VIN, but saved details are still worth showing.
+    if (additional) await recordDecode(user.id, vin);
+    return NextResponse.json<DecodeResult>({ ok: false, error: result.error, breakdown: result.breakdown, additional }, { status: 422 });
   }
 
   // Store in patterns cache (fire-and-forget)
@@ -70,5 +78,5 @@ export async function GET(req: NextRequest) {
     .then(() => {});
 
   await recordDecode(user.id, vin);
-  return NextResponse.json<DecodeResult>(result);
+  return NextResponse.json<DecodeResult>({ ...result, additional });
 }
